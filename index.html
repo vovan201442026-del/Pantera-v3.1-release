@@ -7,20 +7,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pantera 6Б">
+<meta name="apple-mobile-web-app-title" content="Vesper 6Б">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>definitely pantera</title>
+<title>Vesper</title>
 
 <style>
 :root{--bg:#f7f5f0;--panel:#fff;--line:#d9d5cb;--tx:#121212;--mut:#666;--ac:#121212;--me:#f4f1e9;--link:#326891;
---news:"Times New Roman",Times,"Liberation Serif",Georgia,serif;--serif:Georgia,"Times New Roman",Times,serif;--mast:"UnifrakturMaguntia","Old English Text MT",Georgia,serif;--sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
+--news:"Playfair Display","Times New Roman",Times,"Liberation Serif",Georgia,serif;--serif:"PT Serif","Times New Roman",Times,"Liberation Serif",Georgia,serif;--mast:"Playfair Display","Times New Roman",Times,"Liberation Serif",Georgia,serif;--sans:"PT Serif","Times New Roman",Times,"Liberation Serif",Georgia,serif}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--tx);font-family:var(--serif);font-size:17px;line-height:1.5}
 button,input{font:inherit;color:inherit}
 .hide{display:none!important}
 #gate{height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
 .box{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--tx);padding:30px 28px}
-h1{margin:0;font:700 36px/1.1 var(--news);letter-spacing:-.01em;text-align:center;color:var(--tx)}
+h1{margin:0;font:700 40px/1.1 var(--mast);letter-spacing:-.01em;text-align:center;color:var(--tx)}
 .sub{margin:10px 0 24px;padding:8px 0 0;border-top:3px double var(--tx);text-align:center;color:var(--mut);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 label{display:block;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
 input{width:100%;padding:11px 12px;background:var(--panel);border:1px solid #999;border-radius:0;margin-bottom:16px;outline:none;font-family:var(--serif)}
@@ -29,7 +29,7 @@ input:focus{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
 .err{color:#a32020;font:14px var(--sans);min-height:20px;margin:0 0 10px}
 #app{height:100%;display:flex;flex-direction:column;max-width:780px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--panel)}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 8px;border-bottom:3px double var(--tx)}
-header b{font:700 26px/1 var(--news);letter-spacing:-.01em}
+header b{font:700 26px/1 var(--mast);letter-spacing:-.01em}
 header span{color:var(--mut);font:13px var(--sans);margin-left:12px}
 header button{background:none;border:1px solid var(--tx);padding:6px 12px;cursor:pointer;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase}
 #dl{padding:6px 20px;border-bottom:1px solid var(--line);font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -91,8 +91,8 @@ header button{padding:5px 8px;font-size:10px}
 #news h3{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:16px 0 4px}
 #news ul{margin:0;padding-left:20px}#news li{font-size:15px;margin:2px 0}
 .beta{margin:0 0 16px;padding:6px 10px;border:1px solid var(--tx);text-align:center;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.logo{display:block;width:88px;height:88px;object-fit:contain;margin:0 auto 10px}
-.hl{width:32px;height:32px;object-fit:contain;margin-right:10px}
+.logo{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto 12px;border-radius:22%}
+.hl{width:34px;height:34px;object-fit:contain;margin-right:10px;border-radius:22%;vertical-align:middle}
 header>div:first-child{display:flex;align-items:center}
 .pl{margin-top:6px;border:1px solid var(--tx);padding:10px 12px}
 .pl b{display:block;font:600 14px var(--sans);margin-bottom:8px}
@@ -195,7 +195,7 @@ html.hasbg #msgs{background-image:linear-gradient(color-mix(in srgb,var(--panel)
 #app #tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;text-transform:none;letter-spacing:0;font:600 11px var(--sans);border-right:0;padding:7px 4px 6px}
 #app #tabs button::before{content:attr(data-i);font-size:20px;line-height:1}
 #app #tabs button.on{box-shadow:none;color:var(--acc,var(--tx))}
-html.kb #tabs,body:has(#f :focus) #tabs{display:none}
+html.kb #tabs{display:none}body:has(#f :focus) #tabs{display:none}
 #stbar{display:flex;gap:12px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--line);flex:none;-webkit-overflow-scrolling:touch}
 #stbar::-webkit-scrollbar{display:none}
 .stit{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:none;width:58px;font:11px var(--sans);color:var(--mut);position:relative}
@@ -275,11 +275,60 @@ html.ios #app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 html.ios #gate{height:var(--vvh,100%);overflow:auto}
 html.ios.kb form#f{padding-bottom:10px}
 
+.m.ai{border-left:3px solid var(--link)}.m.ai .n{color:var(--link)}.m.ai .aitx{white-space:pre-wrap}#aiclr{margin-left:auto}
+#setv{padding:6px 0}#setv .lh{padding-left:20px}
+#setv button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 20px;font:600 15px var(--sans);color:var(--tx);cursor:pointer;min-height:48px}
+#setv button::after{content:"›";float:right;color:var(--mut)}
+#setv button.hide{display:none!important}
+.aic{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}.aic button{border:1px solid var(--line);background:none;padding:8px 12px;border-radius:18px;font:600 13px var(--sans);color:var(--tx);cursor:pointer}
+@keyframes v32{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#sp32{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#f4f0e8);padding:24px;text-align:center}
+#sp32 .bx{max-width:360px;animation:v32 .7s ease both}#sp32 h1{font:700 52px/1.05 var(--mast);margin:12px 0 6px}#sp32 p{margin:6px 0 18px;font:16px/1.5 var(--serif)}
+#sp32 button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid var(--tx);background:var(--tx);color:var(--bg,#f4f0e8);font:700 15px var(--sans);border-radius:26px;cursor:pointer}#sp32 button.g{background:none;color:var(--tx)}
+#tst32{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9998;background:var(--tx);color:var(--bg,#f4f0e8);padding:10px 16px;border-radius:22px;font:600 14px var(--sans);max-width:86%;text-align:center}
+@media (prefers-reduced-motion:reduce){#sp32 .bx{animation:none}}
+@keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lst:not(.hide){animation:vIn .22s ease}
+.cf32{position:fixed;top:-30px;z-index:9997;font-size:22px;pointer-events:none;animation:cf32 2.2s ease-in forwards}
+@keyframes cf32{to{transform:translateY(105vh) rotate(540deg)}}
+.dots32::after{content:"";animation:dt32 1.2s steps(4) infinite}
+@keyframes dt32{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.aitx code{background:rgba(127,127,127,.2);padding:0 4px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.lst:not(.hide){animation:none}.cf32{display:none}}
+.ovl32{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--tx);padding:24px;text-align:center;overflow:auto;box-sizing:border-box}
+.ovl32 .bx{width:100%;max-width:360px}.ovl32 h1{font:700 38px/1.1 var(--mast);margin:8px 0}.ovl32 p{margin:6px 0 14px;font:15px/1.5 var(--serif)}
+.ovl32 input,.ovl32 textarea{width:100%;box-sizing:border-box;padding:12px;font:18px var(--serif);border:1px solid var(--tx);background:none;color:var(--tx);text-align:center;border-radius:12px}
+.ovl32 textarea{text-align:left;min-height:46vh;font-size:16px;resize:none}
+.ovl32 button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid var(--tx);background:var(--tx);color:var(--bg);font:700 15px var(--sans);border-radius:26px;cursor:pointer}.ovl32 button.g{background:none;color:var(--tx)}
+.st32{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.st32 div{border:1px solid var(--line);border-radius:14px;padding:12px}.st32 b{display:block;font:700 30px var(--mast)}.st32 span{font:13px var(--sans);color:var(--mut)}
+.av32{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 19px var(--sans);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.row{gap:12px;padding:10px 0;transition:background .15s}.row:active{background:var(--me)}.row b{font-size:15px}
+form#f{align-items:center;gap:4px;padding-left:8px;padding-right:8px}
+form#f .clip{border:0!important;background:none!important;font-size:21px!important;width:40px!important;height:44px;padding:0!important;flex:none;order:1}
+form#f #stk{order:2}form#f #clip{order:3}form#f input#tx{order:4;height:44px;border-radius:22px;padding:0 14px;min-width:0;flex:1 1 0}
+form#f #mic{order:5;width:auto!important;min-width:40px;padding:0 6px!important;letter-spacing:0!important;text-transform:none!important;font-size:21px!important}
+form#f button[type=submit]{order:6;width:44px;height:44px;border-radius:50%;padding:0!important;font-size:18px!important;display:flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+body.min32 #tick,body.min32 #stbar{display:none}.qd32{padding:10px 20px;font:italic 14px/1.4 var(--serif);color:var(--mut);border-bottom:1px solid var(--line)}
+#msgs .m{border-radius:var(--rad32,0px)}
+.bub32 #msgs .m{border-left:0!important;border-radius:max(var(--rad32,0px),16px)}
+html #msgs .m.me{background:var(--mebg,var(--me))}
+html[data-pat=grid] #msgs{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+html[data-pat=lines] #msgs{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px}
+html[data-pat=dots] #msgs{background-image:radial-gradient(var(--line) 1.5px,transparent 1.5px);background-size:20px 20px}
+html .av32{width:var(--av32,46px);height:var(--av32,46px);font-size:calc(var(--av32,46px)*.42)}
+.den32 .row{padding:5px 0!important}
+.nomo32 *,.nomo32 *::before,.nomo32 *::after{animation:none!important;transition:none!important}
+html.navflat32 #app #tabs{margin:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line);padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs button::before{font-size:26px!important}
+.cz32 label{display:block;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 6px;text-align:left}
+.cz32 .rw{display:flex;gap:8px;flex-wrap:wrap}.cz32 .rw button{flex:1 1 auto;width:auto;margin:0;padding:10px 12px;font-size:13px}
+.cz32 .rw button.on{outline:3px solid var(--link);outline-offset:1px}.cz32 input[type=range]{padding:0;border:0}.cz32 input[type=color]{width:60px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px}
+.cz32 .sw2{flex:none;width:34px!important;height:34px;padding:0!important;border-radius:50%;border:2px solid var(--line)}
 </style></head><body>
 
 <div id="gate"><div class="box">
  <img data-logo class="logo" alt="">
- <h1>definitely pantera</h1><p class="sub">Закрытый чат 6Б класса</p>
+ <h1>Vesper</h1><p class="sub">Закрытый чат 6Б класса</p>
  <p class="beta">Мессенджер в раннем тестировании</p>
  <p class="err" id="err"></p>
  <div id="s1">
@@ -295,26 +344,26 @@ html.ios.kb form#f{padding-bottom:10px}
 </div></div>
 
 <div id="app" class="hide">
- <header><div><img data-logo class="hl" alt=""><b>Definitely Pantera</b><span id="who"></span></div><div class="hb"><button id="pf" type="button">Профиль</button><button id="giftbtn" type="button">🐾 Магазин</button><button id="pv" type="button">Данные</button><button id="snd" type="button">Звук</button><button id="th" type="button">Тема</button><button id="out">Выйти</button></div></header>
+ <header><div><img data-logo class="hl" alt=""><b>Vesper</b><span id="who"></span></div><div class="hb"><button id="pf" type="button">Профиль</button><button id="giftbtn" type="button">🪙 Магазин</button><button id="pv" type="button">Данные</button><button id="snd" type="button">Звук</button><button id="th" type="button">Тема</button><button id="out">Выйти</button></div></header>
  <div id="tick"><div id="tickin"></div></div>
  <div id="dl"></div>
- <div id="tools"><button id="sq" type="button">Поиск</button><button id="sty" type="button">Стиль</button><button id="plb" type="button" class="hide">Плеер</button><button id="adb" type="button" class="hide">Админ</button><span class="alp">3.1-BETA</span><span id="onl"></span></div>
+ <div id="tools"><button id="sq" type="button">Поиск</button><button id="sty" type="button">Стиль</button><button id="aib" type="button">✨ Vesper AI</button><button id="more32" type="button" title="Ещё">⋯</button><button id="plb" type="button" class="hide">Плеер</button><button id="adb" type="button" class="hide">Админ</button><span class="alp">3.2</span><span id="onl"></span></div>
  <div id="ann" class="hide"><span id="anntx"></span><button id="annx" type="button">✕</button></div>
  <div id="gv" class="hide"><span id="gvtx"></span><button id="gvb" type="button" class="pbtn">Участвовать</button></div>
  <div id="stbar"></div><input type="file" id="stfile" accept="image/*" class="hide">
  <div id="sbar" class="hide"><input id="sin" type="text" placeholder="Поиск по сообщениям (Esc — закрыть)" autocomplete="off"><span id="scnt"></span></div>
- <nav id="tabs"><button data-t="group" data-i="💬" class="on">Общий чат</button><button data-t="dms" data-i="✉️">Личные</button><button data-t="members" data-i="👥">Участники</button><button data-t="hw" data-i="📚">ДЗ</button></nav>
- <div id="thead" class="hide"><button id="back" type="button">&larr; Назад</button><span id="ttl"></span><button id="callA" type="button" class="hide" title="Аудиозвонок">📞</button><button id="callV" type="button" class="hide" title="Видеозвонок">🎥</button></div>
+ <nav id="tabs"><button data-t="group" data-i="💬" class="on">Общий чат</button><button data-t="dms" data-i="✉️" >Личные</button><button data-t="members" data-i="👥">Участники</button><button data-t="hw" data-i="📚">ДЗ</button></nav>
+ <div id="thead" class="hide"><button id="back" type="button">&larr; Назад</button><span id="ttl"></span><button id="callA" type="button" class="hide" title="Аудиозвонок">📞</button><button id="callV" type="button" class="hide" title="Видеозвонок">🎥</button><button id="aiclr" type="button" class="hide">Очистить</button></div>
  <div id="chatv"><div id="msgs"></div>
  <div id="rbar" class="hide"><span id="rtxt"></span><button id="rdel" type="button">&#10005;</button></div>
  <div id="emop" class="hide"></div>
  <div id="pend" class="hide"><span id="pname"></span><button id="pdel" type="button">Убрать</button></div>
- <form id="f"><button type="button" class="clip" id="mic" title="Голосовое сообщение" style="width:auto;padding:0 12px!important;font-size:11px!important;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Голос</button><button type="button" class="clip" id="em" title="Эмодзи">&#9786;</button><button type="button" class="clip" id="stk" title="Стикеры">🐾</button><button type="button" class="clip" id="clip" title="Прикрепить файл или фото">+</button><input type="file" id="fi" class="hide"><input id="tx" type="text" placeholder="Сообщение" maxlength="1000" autocomplete="off"><button type="submit">Отправить</button></form>
+ <form id="f"><button type="button" class="clip" id="mic" title="Голосовое сообщение" style="width:auto;padding:0 12px!important;font-size:11px!important;font-weight:600;letter-spacing:.06em;text-transform:uppercase">🎤</button><button type="button" class="clip" id="em" title="Эмодзи">&#9786;</button><button type="button" class="clip" id="stk" title="Стикеры">🎭</button><button type="button" class="clip" id="clip" title="Прикрепить файл или фото">+</button><input type="file" id="fi" class="hide"><input id="tx" type="text" placeholder="Сообщение" maxlength="1000" autocomplete="off"><button type="submit" aria-label="Отправить">➤</button></form>
 <div id="typing" class="typing hide"></div>
 <div id="cc" class="hide" style="text-align:right;padding:0 20px;font:11px var(--sans);color:var(--mut)"></div>
 <div id="stkp" class="hide"></div>
 </div>
-<div id="dmlist" class="lst hide"></div><div id="members" class="lst hide"></div>
+<input id="flt32" type="search" placeholder="Поиск по чатам" class="hide" style="margin:6px 20px 0;width:calc(100% - 40px);padding:10px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--tx);font:15px var(--serif)"><div id="dmlist" class="lst hide"></div><div id="members" class="lst hide"></div><div id="setv" class="lst hide"><div class="lh">Ещё</div><button id="stat32" type="button">📊 Мой Vesper</button><button id="ach32" type="button">🏆 Достижения</button><button id="lck32" type="button">🔒 Замок приложения</button><button id="note32" type="button">📝 Личный блокнот</button><button id="inst32" type="button">📲 Установить приложение</button><button id="upd32" type="button">🔄 Обновить приложение</button><button id="shr32" type="button">📤 Поделиться Vesper</button><button id="min32" type="button">🧘 Минимализм: выкл</button><button id="vib32" type="button">📳 Вибрация: вкл</button><button id="aut32" type="button">🌙 Авто-тема ночью: выкл</button><button id="dnd32" type="button">🔕 Не беспокоить</button><button id="sup32" type="button">🛠 Сведения для поддержки</button><button id="nws" type="button">Что нового и какие телефоны подходят</button></div>
 <div id="hw" class="lst hide"><div class="lh">Домашнее задание класса</div>
  <div id="schp"></div>
  <div id="hwf"><label for="hs">Предмет</label><input id="hs" type="text" maxlength="30"><label for="ht">Что задали</label><input id="ht" type="text" maxlength="200"><label for="hd">К какому числу</label><input id="hd" type="date"><button class="btn" id="ha" type="button">Добавить</button></div>
@@ -324,7 +373,7 @@ html.ios.kb form#f{padding-bottom:10px}
 
 <div id="consent" class="hide"><div class="box wide">
  <img data-logo class="logo" alt="">
- <h1 style="font-size:28px">definitely pantera</h1>
+ <h1 style="font-size:28px">Vesper</h1>
  <p class="sub">Согласие на обработку персональных данных</p>
  <p class="cv" id="cver"></p>
  <div id="cwarn" class="cw ph hide"></div>
@@ -342,7 +391,7 @@ html.ios.kb form#f{padding-bottom:10px}
   <label for="pe-st">Статус</label><input id="pe-st" type="text" maxlength="40" list="stlist" autocomplete="off">
   <datalist id="stlist"><option value="Свободен"><option value="На уроке"><option value="Делаю ДЗ"><option value="Занят"><option value="Не беспокоить"><option value="Играю"><option value="Слушаю музыку"></datalist>
   <label for="pe-mood">Настроение</label><select id="pe-mood"><option value=""></option><option>😀</option><option>😎</option><option>😴</option><option>🤔</option><option>🔥</option><option>🎧</option><option>📚</option><option>⚽</option></select>
-  <label for="pe-frame">Рамка аватарки</label><select id="pe-frame"><option value="">Без рамки</option><option value="gold">Золото</option><option value="neon">Неон</option><option value="winter">Зима</option><option value="autumn">Осень</option><option value="panther">Пантера</option><option value="fire">Огонь</option><option value="rose">Роза</option></select>
+  <label for="pe-frame">Рамка аватарки</label><select id="pe-frame"><option value="">Без рамки</option><option value="gold">Золото</option><option value="neon">Неон</option><option value="winter">Зима</option><option value="autumn">Осень</option><option value="panther">Бархат</option><option value="fire">Огонь</option><option value="rose">Роза</option></select>
    <label for="pe-bd">День рождения (ДД.ММ, необязательно)</label><input id="pe-bd" type="text" maxlength="5" placeholder="05.03" autocomplete="off">
    <label for="pe-bio">О себе</label><textarea id="pe-bio" maxlength="200"></textarea>
   <label for="pe-subj">Любимый предмет</label><input id="pe-subj" type="text" maxlength="40" autocomplete="off">
@@ -362,14 +411,14 @@ html.ios.kb form#f{padding-bottom:10px}
 <div id="stp" class="hide"><div class="box">
  <h2 style="font:400 26px var(--mast);margin:0 0 12px">Стиль</h2>
  <label>Акцентный цвет</label><div id="swr" style="display:flex;gap:10px;margin-bottom:18px"></div>
- <label>Тема</label><div id="thr" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button type="button" class="ffb" data-th="light">☀ Светлая</button><button type="button" class="ffb" data-th="dark">☾ Тёмная</button><button type="button" class="ffb" data-th="winter">❄ Зимняя</button><button type="button" class="ffb" data-th="autumn">🍂 Осенняя</button><button type="button" class="ffb hide" id="thpan" data-th="panther">🐆 Пантера</button></div>
+ <label>Тема</label><div id="thr" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button type="button" class="ffb" data-th="light">☀ Светлая</button><button type="button" class="ffb" data-th="dark">☾ Тёмная</button><button type="button" class="ffb" data-th="winter">❄ Зимняя</button><button type="button" class="ffb" data-th="autumn">🍂 Осенняя</button><button type="button" class="ffb hide" id="thpan" data-th="panther">🖤 Бархат</button></div>
  <label>Фон чата</label><div style="display:flex;gap:8px;margin-bottom:16px"><button type="button" class="ffb" id="bgpick">Выбрать фото</button><button type="button" class="ffb" id="bgdel">Убрать</button></div><input type="file" id="bgfile" accept="image/*" class="hide">
  <label>Размер текста: <span id="fsv"></span></label><input id="fsz" type="range" min="14" max="22" step="1" style="padding:0;border:0">
  <label>Шрифт чата</label><div style="display:flex;gap:8px;margin-bottom:16px"><button type="button" class="ffb" data-f="">Газетный</button><button type="button" class="ffb" data-f="sans">Простой</button><button type="button" class="ffb" data-f="mono">Моно</button></div>
  <label class="chk"><input type="checkbox" id="cmpc"><span>Компактные сообщения</span></label>
- <button class="btn" id="stc" type="button" style="margin-top:8px">Готово</button>
+ <button class="btn alt" id="st2b" type="button" style="margin-top:8px">Ещё оформление ✨</button><button class="btn" id="stc" type="button" style="margin-top:8px">Готово</button>
 </div></div>
-<div id="call" class="hide"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted class="hide"></video><div id="cinfo"><b id="cnm"></b><span id="cst"></span></div><div id="cbtns"><button id="cmute" type="button">🎤</button><button id="ccam" type="button" class="hide">📷</button><button id="cend" type="button">Завершить</button></div></div>
+<div id="call" class="hide"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted class="hide"></video><div id="cinfo"><b id="cnm"></b><span id="cst"></span></div><div id="cbtns"><button id="cmute" type="button">🎤</button><button id="ccam" type="button" class="hide">📷</button><button id="cflip" type="button" class="hide">🔄</button><button id="cend" type="button">Завершить</button></div></div>
 <div id="cin" class="hide"><b id="cinn"></b><span id="cint"></span><div><button id="cacc" type="button" class="btn">Ответить</button><button id="cdec" type="button" class="btn alt">Отклонить</button></div></div>
 <div id="schm" class="hide"><div class="box">
  <h2 style="font:400 26px var(--mast);margin:0 0 12px">Расписание</h2>
@@ -388,13 +437,13 @@ html.ios.kb form#f{padding-bottom:10px}
  <label for="tkin">Бегущая строка новостей</label>
  <input id="tkin" type="text" maxlength="140" placeholder="Текст новости" autocomplete="off" style="margin-bottom:8px">
  <div class="plr"><button class="btn" id="tkadd" type="button">Добавить новость</button><button class="btn" id="tkclr" type="button">Очистить новости</button></div>
- <label>Розыгрыш панткоинов (приз каждому победителю · число победителей)</label>
- <div class="plr"><input id="gvamt" type="number" min="1" placeholder="🐾 приз" style="margin:0;flex:1 1 40%"><input id="gvwin" type="number" min="1" value="1" placeholder="Победителей" style="margin:0;flex:1 1 40%"></div>
+ <label>Розыгрыш коинов (приз каждому победителю · число победителей)</label>
+ <div class="plr"><input id="gvamt" type="number" min="1" placeholder="🪙 приз" style="margin:0;flex:1 1 40%"><input id="gvwin" type="number" min="1" value="1" placeholder="Победителей" style="margin:0;flex:1 1 40%"></div>
  <div class="plr"><button class="btn" id="gvstart" type="button">Запустить розыгрыш</button><button class="btn" id="gvdraw" type="button">Подвести итоги</button></div>
  <div class="plr"><button class="btn" id="adx" type="button">Закрыть</button></div>
 </div></div>
 <div id="gift" class="hide"><div class="box">
- <h2 style="font:400 26px var(--mast);margin:0 0 4px">Магазин 🐾</h2>
+ <h2 style="font:400 26px var(--mast);margin:0 0 4px">Магазин 🪙</h2>
  <div id="giftbal" style="font:600 14px var(--sans);margin:0 0 12px;color:var(--mut)"></div>
   <button class="btn" id="dailyb" type="button" style="margin-bottom:12px"></button>
  <div id="giftlist"></div>
@@ -410,9 +459,10 @@ html.ios.kb form#f{padding-bottom:10px}
  <div class="plr"><button class="btn" id="pladd" type="button">Добавить песни</button><button class="btn" id="plx" type="button">Закрыть</button></div>
 </div></div>
 <div id="news" class="hide"><div class="box">
- <h2>definitely pantera</h2><div class="sub" style="margin:6px 0 10px" id="nver"></div><p class="beta">Мессенджер в раннем тестировании: возможны ошибки, сообщайте о них</p>
-<h3>Версия 3.1</h3><ul><li>Звонки и видеозвонки в личных сообщениях: кнопки 📞 и 🎥 вверху диалога</li><li>Истории на 24 часа: полоска с аватарками сверху, как в Telegram</li><li>Нижнее меню с иконками, как в Telegram</li><li>Зимняя ❄ и осенняя 🍂 темы, свой фон чата из фото (Стиль)</li><li>Рамки вокруг аватарки (Профиль → Рамка аватарки)</li><li>Подарки можно «поставить» рядом с ником, у лимитных есть номер покупки; в магазине появились лимитные подарки</li><li>Переводы панткоинов между участниками (в профиле) и розыгрыши панткоинов от админа</li><li>Титулы и админка, которые выдаёт главный админ; расписание во вкладке «ДЗ»</li><li>🎁 Ежедневный бонус в магазине: 10 🐾 в день, за каждый день подряд чуть больше (до 15)</li><li>🎂 Дни рождения: укажи дату в профиле, и в этот день чат поздравит</li><li>🐾 «Пантера дня» и 🏆 топ панткоинов на вкладке «Участники»</li><li>Новые команды: /рулетка, /обнять Имя, /мяу, /топ</li></ul>
- <h3>Версия 3.0-beta (ранняя, только для тебя)</h3><ul><li>Стикеры 🐾 — кнопка рядом с эмодзи, 6 штук, ещё один разблокируется за панткоины</li><li>«Печатает...» — видно, когда собеседник набирает сообщение</li><li>Панткоины 🐾 — баланс в профиле; в профиле другого участника можно начислить монеты за доброе дело (с причиной)</li><li>Магазин 🐾 — тратишь панткоины на подарки (пока символические, без автоэффекта кроме отметки «куплено» и разблокировки стикера)</li><li>Это сырая бета: баланс и покупки считаются без защиты от гонки запросов — при двух пользователях не страшно, но не стресс-тестировано</li></ul>
+ <h2>Vesper</h2><div class="sub" style="margin:6px 0 10px" id="nver"></div><p class="beta">Мессенджер в раннем тестировании: возможны ошибки, сообщайте о них</p>
+<h3>Версия 3.2</h3><ul><li>Мессенджер теперь называется Vesper, а валюта — «коины» 🪙</li><li>✨ Vesper AI — помощник по учёбе: вкладка «Чаты» → «Vesper AI», кнопка «✨ Vesper AI» вверху или команда /веспер вопрос</li><li>Новые команды: /кальк 2+2*3, /средний 5 4 5 3, /до 31.05, /факт, /комплимент Имя</li><li>Кнопки-подсказки в чате с Vesper AI</li><li>Vesper AI знает твоё невыполненное ДЗ и умеет делать мини-тест по нему; ответы красиво выделяют главное</li><li>Игры: /кнб камень, /виселица (буква — /б а), таблица /рекорды; новое достижение «Чемпион»</li><li>Порядок: ночью (22:00–7:00) общий чат отдыхает, защита от флуда, команда /жалоба текст — жалоба уходит админу</li><li>🔒 Замок приложения (PIN) и 📝 личный блокнот: хранится только на твоём телефоне, зашифрован PIN-кодом</li><li>📊 «Мой Vesper» — твоя статистика: сообщения, победы, серия дней, коины</li><li>Плавные переходы, конфетти за достижения, лёгкая вибрация меню</li><li>Больше оформления: «Стиль» → «Ещё оформление» (свой цвет, пузыри или газета, узоры фона, плотность списка, размер аватарок, цвет моих сообщений, без анимаций, стиль нижнего меню, перенос настроек на другой телефон), поиск по чатам, горячие клавиши Esc и Ctrl+K</li><li>25 новых возможностей: команды /время, /конвертер 5 км в м, /процент 20 от 150, /пароль, /символы текст, /дата 31.05, /возраст 01.09.2014, /секундомер, /напомни 10 сделать ДЗ, /помодоро, /шаблон, /цитата, /случайное, /экспорт, /сегодня; цитата дня, «Не беспокоить», авто-тема ночью, минимализм, вибрация, установка и обновление приложения, статус сети</li><li>⚔️ Дуэль знаний: два одноклассника отвечают на одни и те же 5 вопросов (от Vesper AI по вашему ДЗ или из базы), побеждает быстрый и точный. Строка в «Чатах» или команда /дуэль</li><li>🏆 Достижения с наградой в коинах: кнопка «⋯» → «Достижения»</li><li>🎯 Игры: /число (угадай число, ответы командой /ч 50) и /викторина (вопросы задаёт Vesper AI)</li><li>В «ДЗ» у каждого задания кнопка «✨ Спросить» — вопрос Vesper AI уже подставлен</li><li>На вкладке «Общий чат» появляется точка, когда есть новое, а у «ДЗ» — число заданий со сроком сегодня или завтра</li><li>Объявления: крестик теперь значит «прочитал», админ видит счёт командой /прочитали</li><li>Звонки обновлены: шумо- и эхоподавление, экран не гаснет во время звонка, кнопка 🔄 переключает камеру, при пропаже связи звонок не обрывается сразу, а ждёт восстановления</li><li>Переписка с Vesper AI хранится только на твоём устройстве; кнопка «Очистить» стирает её</li><li>Vesper AI может ошибаться — важное проверяй, а личные данные ему не пиши</li></ul><h3>Какие телефоны подходят</h3><ul><li>iPhone и iPad: iOS 14.5 и новее. Уведомления в приложении на экране «Домой» работают с iOS 16.4</li><li>Android: Chrome 87 и новее (обычно Android 7 и выше). Если чат выглядит криво, обнови Chrome в Google Play</li><li>Открывай чат в самом Chrome или Safari: во встроенном браузере других приложений звонки и голосовые могут не работать</li></ul>
+<h3>Версия 3.1</h3><ul><li>Звонки и видеозвонки в личных сообщениях: кнопки 📞 и 🎥 вверху диалога</li><li>Истории на 24 часа: полоска с аватарками сверху, как в Telegram</li><li>Нижнее меню с иконками, как в Telegram</li><li>Зимняя ❄ и осенняя 🍂 темы, свой фон чата из фото (Стиль)</li><li>Рамки вокруг аватарки (Профиль → Рамка аватарки)</li><li>Подарки можно «поставить» рядом с ником, у лимитных есть номер покупки; в магазине появились лимитные подарки</li><li>Переводы коинов между участниками (в профиле) и розыгрыши коинов от админа</li><li>Титулы и админка, которые выдаёт главный админ; расписание во вкладке «ДЗ»</li><li>🎁 Ежедневный бонус в магазине: 10 🪙 в день, за каждый день подряд чуть больше (до 15)</li><li>🎂 Дни рождения: укажи дату в профиле, и в этот день чат поздравит</li><li>🪙 «Участник дня» и 🏆 топ коинов на вкладке «Участники»</li><li>Новые команды: /рулетка, /обнять Имя, /мяу, /топ</li></ul>
+ <h3>Версия 3.0-beta (ранняя, только для тебя)</h3><ul><li>Стикеры — кнопка рядом с эмодзи, 6 штук, ещё один разблокируется за коины</li><li>«Печатает...» — видно, когда собеседник набирает сообщение</li><li>Коины 🪙 — баланс в профиле; в профиле другого участника можно начислить монеты за доброе дело (с причиной)</li><li>Магазин 🪙 — тратишь коины на подарки (пока символические, без автоэффекта кроме отметки «куплено» и разблокировки стикера)</li><li>Это сырая бета: баланс и покупки считаются без защиты от гонки запросов — при двух пользователях не страшно, но не стресс-тестировано</li></ul>
  <h3>Версия 2.99</h3><ul><li>Кнопка «Копировать» под сообщением — копирует текст в буфер обмена</li><li>Счётчик символов у поля ввода, когда осталось меньше 150 до лимита</li><li>Лёгкая вибрация на новое сообщение (на телефонах, которые это поддерживают)</li><li>Напоминание: удалить своё сообщение (в т.ч. личное) можно кнопкой «Удалить» под ним — работает с обеих сторон переписки</li></ul>
  <h3>Версия 2.9+</h3><ul><li>Оптимизация для iPhone и iPad: клавиатура больше не перекрывает поле ввода и не сдвигает страницу</li><li>Учтены «чёлка», скруглённые углы и полоска «Домой» (safe area)</li><li>Нет автоувеличения экрана при вводе и двойного тапа, плавная прокрутка</li><li>Голосовые сообщения записываются в формате, который воспроизводится на iOS; звук уведомлений работает после первого касания</li><li>Уведомления в установленном приложении (экран «Домой»), чат обновляется сразу при возврате в приложение</li></ul>
   <h3>Версия 2.9</h3><ul><li>Метка PREMIUM рядом с именем администратора</li><li>Админ-панель: объявление-баннер для всех, сообщение от админа, статистика, конфетти всем</li><li>Админ-команды: /объявление, /снять, /всем, /стат</li><li>Исправлена ошибка 2.8: команды чата (/помощь, /кубик и другие) не срабатывали</li></ul>
@@ -430,16 +480,20 @@ html.ios.kb form#f{padding-bottom:10px}
  <button class="btn" id="nclose" style="margin-top:16px">Закрыть</button>
 </div></div>
 <script>
-const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAABG1klEQVR42u29eZwcdZ3//3xXVR+TCxIgISGBkHAmXIKIBwqeq6DoqpNd5Yt4ogiBZCZRULHTq4JAJuFwQbLq6vpzvzqz3n51UVQQQU4PICMq9xkgXEnI9FFV798f9anq7plJMkffXW8eQ46ZdFdXfd6v9+t9QyyxxBJLLLHEEkssscQSSyyxxBJLi4qCaDe29mNrN7ZmsBQkvjNt8mwzWNHzzWDFdyWW0gHZyYEwYODEh6bFnqkiIZjvDBTiOzV+kXZTfsni6xkkmMoxWMxHySE8gMPjcjEvVgDFUoRufBE0PgrNZ+npxmIJKln86O97mYqyADgA6EJ4QPq4MwSK+Fl2KABEyr+C15JkPcox2MFJoogHPIpwOxa/xOI6uZiHypnB8IMWS+OsPcuwZAAv+rseFiCcCLwNeDnKIpKGDXgo8Et8Pi59PByDQAcCgGawyKKs4kiEm3CYQr5MmQULG3DMn/NsQ7gR6MfnZ7KOzTEQNIHiD2DJskDx9QymMIO3IZyK8noS7I4Anvny8REURZiCRY6N2LyGNFtZg8YgMDZx2gjJVH2uIM0UchQREhWM0jVfABbTSPA2hLdR4CldzfcQNsglbCyPI8RAUD+qLxKotp7DHBJ8GOF0HA5GABcoGFsPYv6zIhO2nQJTWMp2zpeLOU8HsQ1MxNLuDED7sWUZnq7gDaT4NS4ejB4sqjx3+ChgY5MACuQQ+vG5Svq4NWIE/XGMoNbPDkCXM580Z6CcQYo5FAHXWHmwdnFW1bCBF4FDpI+nQ5cwvss7l9aPnG6MrPqZ2Cg6JmUVwEaw8VByeECaBB9AuFlX8391JYfLAJ4Iqv3YcRqxiorfHdxPWYanPeypq/gSaf5CggsQ5jCEZ5TfMmAuu3yePkqamcC/ts3ZjhnArv1GEVTPZw55/o7NDGPXJ/K5FMVHsEkZRgBfw+cSWcej4cEtD07FMgE/3wT4FITVfAi4gCQLKQAeHmAhE3p+Hgks8vyBGbyWNSgSuIbxnW9XBrDGWOY8byPNDHOAJgpqghjXIWQESc7G5k5dxSo9nbQM4Gk/tmrMBiZi9UVQGcDTXl7HKq7H4esICxnCxUMR7AkqP4BNEbB4BUMcKoKSiZ9TewPAUlQC/+8txq+vDtqLcSYCINiLFJcym99rD2+UZcYt6N5lnCEWSlWZMoCnZ7GH9vIVLG4gwesoRFTfmYTil7+ZRxoHlzfFbkCbA4Cq8SFXMx3lBFzj11fTPQpjBEO42ByDzXXay1d1OXvJAF7oy8bHaCdWH2P1V/LPdHEbac7CRymYYK1U8QwKgg8Irzd/EwcB25YBLDPX7nEkDvMMhay+MgYpJ4cCvgk0fZwUt2kPb5cBPAGNy1BHUf4Mjgzg6ZnM1F6+SpIfYLOIIVyoOliHDCBIJirH6WqmSxY/Buh2BYAl5sFanEDC0L9aiphU1BAuFgtJ8FNdTZ+ewRTJ4mumfWoqJqn4lknBubqaE5jGzaT5OEV8iobu1/IZeSg2c/A5BCCOA7RvDCCkd8eZ39XnQQsOrjnMSXrYjet1BS+XLG6nuwTajS1ZfMni6yo+hfArLA5hCBfBqird31kcIIHg86o4DtCmAKAgksXXXqbic7Sx/fVTvPAwB7GBY0lwo/ZwVie7BBHl72W2ruKHpLgYn0TNrf6OT/YrABiM04DtxwBCWuezFKuG/v9Y2EARDyVNmq/oKq7RlXRJFl/7OyNLEEX5s7jaw/FY3ESSdzGEayr1rbqf6cAgHB7XbbSvC2CZ/x9FEjH+f6Oot42PkscjxRk4/FZ7OEiW4bV7XEAzWCjIAJ72cCYO12FxADk8Y/UbAcpiVP5A5rJPdJ2xtF0MAOCIpvC4xUS1h3BxOA6HG3UFJ0sWt12nEYX+PgK6in8nzVX4pCiYaspGPg0fH4cuLA4wbkAcCGwrAMgajPc5xOR9m+MBCw55PJTZJPip9rJSskFxcjtZIe03hT1nMpNV/IQUnySPh49iNcXn9LEBi0OBUsYoltYHAAUxgbY0wiKT922eBxwUDwU1AynWaS9XIUFrcTuAgGZwZBmenstCpnMdSd5ucvt20wAxxvkQDoxVvN0YQBgAfJF5wLymYgClwxfUDORwSXMmvfxQlzNDsvitXEKsGRzJ4movx5DgBmyOJofbkCj/rlwy38QBQkYQy6jSekGq0J+zmY9DyqSZmhHIggrCIVy6eCcW1+k5vFeu4JFQkSbKgFBgzThArwqdcZHy93AKDv8F7EY+CvY1G00MAWA/E6uIMwFtAwChPycsxAaK+E3NZEIQSHEscIP28G7J8qcdgYCCkEEYRKLPOoiyBCUbNT+ZHx1zzGTsr70z5V/BaTh8Ex8LH6/Bwb5dMwBlH/ZjL2BTPCCkXQAgFI+DWia0EwYHEywEfq3n8j7Jcq1mcIwCSqiIksUnu2Pl1m5s5jEdi6koKSwcfBIIFkmgACTwcfHwKWBRJEWOJFslS26nr2369Q04BMqyFJFluNrLJ3C4Gg818/jspr7jgVnYDWVPYFOs6u3jAoST4Ra3VI2XYFPEw2EmSX6kvZwqWX4wQglX0oUyF5v5wGKUOQiLUOYB04HdgVkIM4AEio2NjSIUwQzODEiwjQt4FMhR4BntZTOwFeVJ4AGEp4D78XiEAk+LsI1RZulpLytJsA7XqL60QOxI8XGwKLIPcE+cCmwXABiIaNw+TRkA3BUIuPjYpLH5rvbyMeBe4BgTsFoKLATmY9E1bKxpKZylZV9S9uvw98K8gjANiz1NZLzyZ4sADNHFE7qKh/G5B4s/IdxFjkdJ8nGSfIECvqm3bJX77WNj4bGwwnWMpXUBIEoBnkECmGeUQFrq0YYdaxYJbL6JDyTLlNwnHHut5PHNjMPSZ9QoBiK7ulllqhCyAi37Xvi6FkIXFouxWYzwBhQooCTYjM1eFExRr7SYEomJA8TSJgwgtHRdTEXYva5dgNUPUmnEYHImGChImaKFg0tHHuqJKEL5v5QR9zUYme6ZoaphZaPNXrgtqfrl52VehesYSwsDwBqD6Wl2x2XKhMd/NgsIlH7vTErBq3M1w2Ei7LCQlr6/PnsaFyAGgLaIAQC47AF0xY+0bhDVmhKcj1nxo9yxtFYl4GBkpWbiQESiY4llpPKHEY/pEG95ag8A6I5+t5tZFxFzgFh2LIHK76Yr6TKEIDYWLQ0AG6MauBllFC+WWEZ3YYIY0TSEqfF5aQcAKNG7mRVeXiyxjFT/8HRMjQBgTcwAhovTog93RvwoYxmjsUiiFSVVsbQ8AEAqfnSxjMkFsHCwYgBoLxcAk9uNJZZd2X8BCkEQMJZWB4Clkc8fP9BYxqL+QSwgYWIAcUNQiwPAxvgBxhJL7AJoHP2PJZZOjgHEEkssHQsAEpd1xjIO8WPXsd0AoBg/uljGcE4wqcBtQNwR2EYxgFz86GIZx3lx45swujgt+kALMZbHsstTAoKHD7HBaA8GsDQaCDoUP7pYxuQCgIsfM4D2AICN0TyAZyoecSyxjG7/QdiCx1YgWJASS2vHADQo7nw6fnSx7BICgiDgS3iGMcbmovUBQATFY/aI8daxxDLcAQhYQJrp2KpmK1IsrQkAmsEii6erORCHz5lR1XEhUyw7Un/BwyPFHIp8VsLewFhalAEMBjsBcLmaBHvgmR01scSyYxCwyOPjsEp7OF6yuK28nbk2t6gVrH83tgzgaQ+nkuL/I9+EK6ljadZIgE8SiyL3Mo2XAQXWoBLPk2wNBqCKsATVc9kdiy/jxVQulnGygAIeaQ5hK+dIFp81MQtoHRdgmVnr7PBZUszHxW+J5ZSxNFc8oICPcJ6ewxzW4GkmPkNNDwCawWIAX3s4CIuzyMfKH8sEz7mHT5qZOKwWQePhIK3AAMLAH3yWBF348SKQWCbMAmzy+Fh8XHvZjwH8mAU0MQBE1v9THIrFv5BHzcrrWGKZGAT4KCmmoZwvxCyguRnA0ijtdzYpUtGqylhimTgEWORRLE7TT7MwZgFNCgCqiCzD03OYA7zP9P7F1j+WarAAjxRTcDlLiDNKzfnhwzRNgveTZmZc9BNLVc98ME7mVF3ODMnidvLOwKYDAAUhi6cZkigfNnn/WPljqZ4b4OKRYi5J3glApnPZZfMxgG4sAeVFjsPhMIrmocUSS3UtjeJzmvmTHwNAs4lNtyn29Rp0PIIjMvIrLiGdqLqN9tWIBa+CTRHB5rW6gkWS7dxgoNVcpwSRgYj+v9WovlXHC/CjbIODkMCq+HKwsKNRkx6Kaw5xLCMeZdn9EcRs6LNIDrufgpTd9/qBgY9LijQOpzS9MayhNFdDTQYhi7KVl2OzGBetG/1XfBJY2EAOxeUphC1AHsVGSAJpYBoWu5MwfqNLMHSK6Fqlg9U+uA8WNglsLMPfiuTx2IzyAkIOJQV0IaRRZpJkChaQN1yhPgFfMVd7MnBZp7oBzdZRZwE+yptIYjFUp66/sGPM4048/gPlFnweZne2mYNhmS+H7eyOx0I8jsTiNficQIL52EAB8PE6DggCK68ksM19GKLIrXjcCNyCcB85nmAvtksWX7ux2RuHWSR4kdnkOBzhXdicikUCrw4gICYboByn5zBHsjylinRal6A01zkKin+0h9+S4kQKeNQ+/++RxKbA99jKabJhfDsHdDkzcDgei/cjvIckaWPJOqNvQfFwjOK73IPyLYQfy6X8Y9wv1cObsfkBytRo/Gs9gL/ISdLHL7QfW5Y1JOYUM4AQffV85pDnSDPH1ar58bWwKfIMytmygaKeQYK5eGR3YAkUWIbFEoRBVK5kC/Bz4Ofay5cp0IPFB7CxKeC1bflySNXT2BR4BI+L2Mw35VvBCG5VhDXYDKIsQXd4PzMIgwhLsCXLr3Ql36aLM8nVhf352FgUeRXwi05cPts8LsAy4zEWOBiHmcb/r70FSGCT4w5Zx2btxt4lAxDDGspYC90BUEkf9wAf1lV8HY/1pDmWfF1YTP0pv4OF4lNkHR4XyXqeA9AMDuBL4GHvehy3AQbtNv0fL/ErfM6sS1BOoiVzr4wAocOkeSjqEqNaypF1TP+FVmnzRKvBBFQG8Ez2wtJubFnLTUzhdRTYQBLbfJb28C19EyxVnkE5WS5ltaznOe3HVhDJ4kp2Aoq0BJUsPsqzJg8jdXj6lnkyh2qGtGTxO60qsHkAoLT0Y3HdH4FFQaqgoJLFlwE87caWLDlZy8fJ80VS2G2x0NQ3PrPPQ7i8Udbyv5rBUYLejWrcQ7w6+uAS2fzZbGdB5JLEANAA2WgOj3KQ6fqXOh0BUHav6osO4Kki2o0t67iAAp8zacPW3VATuEuC8gQF3irruVszOJLFrYrih625Vl2ZkhhQS6IsrriOGADqKxFtFPZGCdc61F79g/faSxVhoHpWWgRlAF/7sWUtXyLH1aRxTMFL66m/ZYp7XD4gl/M3PYOEZKsIaN3RiVxkXEC/jp8NPGZXuKIxANTzdAU3XVczHWWPOpJlyxzhpZzNLAHVKgKPgLIR1W5sXFaS446ymEBrWf8UNi5flHX8Ws8gMd506RgYoBi1PxoL6lhyreYk7EMHijVRhR3ta8JXUfK79kbYu64ugIePwx5M4QgFMdmIqjMbuZI8HmfimfamVgkKBrlymxx3so0LtRubDdV1ZcLgoanHf23dS8CDk7awGp+j6rrRTAAQLlUQ0NG+IEjlaDe2dmNrBsf8ao3pJrikgWSdVcMnAXicIqARFa12TKAfWy7jDjy+Qdqk0FqHAQB8KrT6Um3wyhgl2cLhWBzVoA7QqWO6FYpEZzw8390mA7IDvRDQMEvSbI92zHUAplDHA1P9Vi5JPLZSkA0Ud5YCMghvlReHSOMtYTgg4r2aIcMytoYPs8oUVzXgNReT5/1YTDM0t5l9To8UNjmulfX8RjNYkq2B+xKMf/NVeB8pHIYaWEC1tPTcTTGTABZLUVmGZ0qFdYcGcgkJgpJxIWe6HR5ie1hhWJOzVWsA0AyWCL6u5P04nI3PfhUHVykyne3aw1Zgk1nf/TQwCDyKy0M4PCNZXhoe3NFubOZhaQbY0oA7EA6ISDOfrZwucKVmcMhWl+aGLaeS5UHt5SekOLVO1W6TsfxB8tJmHVCTCLlmsOjG1/OZQ4GPmvFvjYhNBSxkI7ZmENZUKLsfXetWZuGzEIu9gf0RFgFzUPZB2IOtdCGkUIQkgoeyH8/pan6GxZflYl5spp6DXR4+k9P2tJezSXPlDkdzyrCvkDoG9mIbypPayz3A34A7Ef6Oxz9kPUMMGHTswSnzjqWuMBBUHn5KV/Id4AWjrNWl6YORP/gdPE6lmVtQw2q/IvfzLL8DqGaWpJyBieBqD58nzR7kGmT91QyiyVIAIAvay2yUgxAOA17GVo4E9sdmNolhTy+cbDC6Ws+ji8PYwrGa4SSocgC1VgAQ0n49jz0o8gUK+HjGJozmJQaqpFEEN+j1trCYhsOBWBwYFV8UcLG4T3u5Bfgdyh+ALvNa9aXF5Swgx1rJ8uGwpLWq7zOAbzINt1NgMw574jetGxBU/Hn8Rr5FLtzPWGXr70gWV3t4Mw6faOjiF6GgK+nC4lXA8cDrgMOwmUOiTMm96PyWq7wYwyWjhhdB2YpHF29kC+8W4bu1uJ/VZwBrzMcqshDYzYx2kFEOrOzwT8ErKEW0DBwsLBxsDsHmEOCD5MmjbGoYMQoWR3ik+JCu5HrJ8l/VTncJQRxA1rFZexjE5nVm2Unz9QqU6uRvAoI8/UAVlT9glq6ew74I34xMh9Qd/G3TFvwGLP6MzUEkjJK75tc8XnRuiTTAGpUF7+hdgqCvj8VxwHebpd5gbGirbDUFLP4kjpMF2GbWjmVAwSeHSx4PIYUzLLbQmICgj8M1upKTZAPFsNS1au9gGocQNtY53z3+exFEQe4Ng5hVtfwDeLqcvUjxIxLMa+DORzHtWvNxOAgXZQiXAp4ZSEvFuR3dAI5Ni8DCZ1NzPeQxBK54lPsRbmIKFoq3w/luGpGk4CsYCeUa8PDKZuppBApBEMxGUTNZp7F2z0eANA4/1FX8n7DUtWp75ZdEBS+DTez/KxaCy2bgQcMGJw0AJoUW0v4FpPkFDi9rirZpzxgkMQPMAqUP+atGZ1tHOdfsRCfCf5MgQYEh1PCoNc1RDDamCLQM4OlqPkaO75Dk2F3x3FHpkJYFSgIypGZZk5pYgTTF7H8xkVuLBDbf1l4OYStZ2UAxav01vvyEXv/JII/MtkmCnUal07qTnxHziWSC90LxowKdCQNAmP4VCQao6SregrABh/0M+7Ob4rlrdF/9sjMZjIkLbb+1g+jXru6Oz1P4LJfLeCDMqjWHpzc27hJM6jkBh2N4PcJ0BM94bTZKwihy6c8wC4s5wJ7AFJTZCPui7I6wGzZd2JRq4koBltIDaKRvrEZ9UggFbkdYI5fy83If1lhznzXBzw4Hhch1KA29iNJL2sP/kOI9E5p6FEboZRjg6g5A15sAvQ6bf/K8Qy7j/+k1JHjCvOIOPm/0mcuHpoAfZlN0NfOA84DlCOA2XPnVTG7CxKXEKHvICjCxq80oW4DHgScQtqFsR3gGj83YvIAwZAK6oGWvYmFjUaDIrXIZT9Yku1RrAAhRfLIXrivpwmUaaXbHY18s5uBzFHAIwqEo80gwBTuKtGrDWYGakWEBLF2Pz1V4/Eou54XRKG75XR1VQbqx2ZePYfEV/Oioje8zOoDLY8DzKNsIphGGQOKUWa9pwAIcdh93VYNGWYC/4vE+Wc9fRlX2IGceJW5H/cw9HILFacBHSDKnKUamhW5O0gBlEPB7Frgf4W6UjQgPUOAJHB7kWbaF044mw4SaSfnHffDKp9/sJMhVauwYLDsM/fg7K37Q1UwH5gGL8Tka+Cdsjm/Q5PjR6LaQMtatwMMINwI3IfwFl4e4jE2jHv4MM8gxiwJLsHgFwtuxOWZCI0JCpXTJUmAdDkVZz9DOgm0MsTc+l2Lzr8bHtcalJAkElxzKtQi/xOcOEjzBCzw1WoZEl5Miyd7AYixeic8bgONJkaJI0O/faMqvKA6Cx1aEn+FxAxZ/w+Y+LuHxHbl3o57/sHR8YBQ9qPyz34wDR6W+972MEgMsNb9uNNNghv98LyuxWYtLs2wHCubVOlhR9KQAKJuBR8zYay2jgFOAvYC9cJhieg4mymzUpOZyJJknX+b5aI5i2XMsP7yhxdFejsHhjnEDQAg6FhYJc1oC6/28ocKbzR2wzNUlgT1R9sFhepROKxJMSy550o1WfvB5GOUdZozbSJZmZj6yBN2Zy9Pq4tQZbYIbWDYgMmoFzmAxiDATizw2C3Ely3rt4SwSLJ7Q4a2+2MZ39XEj2mtjsSc2e1YcbY2CP2FO2TdZDmuCn0OMO5KiyBuB/+HjOEBxJwfTIShZeYcZR6ITeNcgZVuISpZsbGZiMXPUgFgp7qDGxxfzmZul1sEjicMQX5E+7tEzmMJc4wAMovTjI8OCvFnaVuqGxpG/OIiUuQn+TpuHejkG4dfAjAaUB4/PqmCCoMNtdhhhrsa1l4Zx3s92jpN/59kdVZSFRUy6gteS4Jcoqardwx193hJPkSZ+Vh5pbPJ8U/r40M78dUwTEAPQRM1rzQ8AFcq+ZAyKniHNdmZRYDeELixmAkci9OCwT5NY/+YQH580FkVu5jneKt9g6/DgUkT9z+FYUvwMYXYDC22aEwYsBJ9rUP4Xm8dwKZJiK3me3GlcRctmRrQBKFQNADSDxVKEgaBuYNSA1AvMJ8XeeByBssA0WcwDdgP2AKYDKRPLxgSNtCnqA5rRihX5Ay7dsp7Ho1RtqPwreAcJvo2wW6z8O5AUpZJfNTWAwiaE51CeAO4BHsPmHjyeZBqPS9gsNDxmALsMdLcdAEQFHsNaZ7Ubm4UswudwlCOBY7BYiM9+2EzDIVwCVuk3avQVFglZsfLvBARS2OR5EJ/XcBmbyJj6+pW8ngTXmbHXsfLv7B6WKlLDKE+po9WivCdgO/AoysNY3AHcgc2f5GIeGoX92rtivS0dBNRubIN2YYgLXckBCMchnAC8Ep8DSJhin+inCPP7XkXjR6lijTKf2e5Y1deoEEp2Ct4eLkIaj5eAUtrV5nkDqLueN1Dy5zsPJEqByVJHRrEstlE6oxbCFGwOxuJgLN5iioS2aS9/R7gN+AM+t8k67g1nSYSB7Wbo+qsaAyj3N3UVRwAnobwd4SgcpkYbYYdX9e06OKRl1YSlXoEaxiqaVv3taHPt6FWCwX1ySZNgiI/IOr4RBgOjX3u5hi7OYDtFJGpoHWas8KOF526HuVrhQtORpehjPZ+W6WklKpQusB3hDoSfAD+TS/nbcJ1paQAoyyufjMVylDeQJFHmR3llkwB2bsG0rBcgvJnhDl4rQuOQNWhHgEB4x3zuQ5lLiqmmR17Les19BJspCNvYIOv5uHZjM4Af9imQQcgxHY9fk+YYtptKCipewyEJ5NkEDOGwf0etxQwVd2el6Lt2QUMwCJuI7Oh1C7yE8BuKXCGXcV2zgoBMQPl7SbHWIF6g9GEt9dgV3jYNlqXtLEWKwJPAwwQtqHeh/Bn4KGlOb9ikmHpapKDKL8M0LuEF9ifBhSR5V2koleEDLh4ul9DHZ6MHKaWhrGFkWlexN8J/4vDWyP0qvQa4XEGKL/IiQ6S5ihSn1Wkjc+PuciAe8FHAQVmKsJRgKvACHOO2lsqD1ZzxsQFCaK4sbBIRMwhYWquWAkfKv5zFJPkrgoMfKaTs9FBjil/sMroURPefQbgbuBWPexD+iM3jcilbK16ihwUIG5FoZbTVlgczqPLzEA6UPtOCC2gvp2HxPnwWonjY3IHL1bKe28J4jKH+SebzJlnPz01wlrImnG6U0/FZBHhYDOLxVVnPb8ve52RS/Kzp5xRONujXhc0Q/yHrOKPiW8tJMZV9cKPA9fHA4djsXTEgxCs70zuPmwQQYpPAYws2S+USHmumeYDjCQIG8dAUr8LBoWAo5M6UPqBDFg6WsfDPU+BOhOtxuRXYKJfx5Ch3Lai3DuoHLMnyqPZwIWkuYgi3TYNVEjUdFTkeeFAzpMmSlz6+DXxbl5NiCxKt3+7HZmMwTx+AfbmGLj6oKzhTsnxVwYpWd13KADCgGdI8iRfW8GsGh+ew5Ury+Jzc1vEWxcdGyPM8edZot6lnfB7fBLTzwAPm68cAeg5zsDiEIV5lgtvHkmQPLDMsxTPsYHQwECCBi0eCGRQ5Cngs2oLdUgwgtDI9vJ0kPx0xwEGj8Z82CfOdwMrfj3ADcC3KH2Qdjw5nFmHtwGhFFdFY5i2ksPgDCY4kb2rT2++AqrmjmylyklzGHZFlyuOzAdf0UDjGuhfM9/cizdUkeA8FXGwciqxhHf8W1gXwHAny+FyDa8a8Vb5GLx/B5j9MBMdqUwBw6cJhiI/JOr42vIJylErVEf0pupJ9zEivt6G8HpvFUX9HMWIGdoWboHg42BQ5UdZzQ7PMAhwfAIQ/t5zpONxFmv0omIQJxso7kV85iMVP8fgFL3G7bGB7hcKHewHGWDQRuR89vAyHP+DjmG1u0pYg4CAoW/A5n818Y0ctqNrLVIRuhM+TYH9ykSVSklgU+R1KRvq4fodv18OewGdwWBlFZ9rzvgaFUzl+Kus4JQya7qqCbxgb9YdVW05hO8egnIxyCg6HRobPj2YI+qRJkudetnIMG4IKw2aqHBx/EHAlJ5Dg/+IwNwosFXkC4ee4DOBxg1xJvpw9AJOqkiobI9VDF33GFWhXPzUINSWAIvcEd44/4bPJDE7bB+G1CKeQ4CA8RhusEboTAL9G+Cke92LzDD42sD8+J2JzCkn2Id/GWZawf8LnCRIczYU8zRpkIsG48jLgCvawnBQJTsTifcDJJMoaw1wex2WZrOPm1p8HELaffpK9mcJb8ZmNw33Y3CgX8cwIpZ/M6KzhSFyqcvsxUzil7UEAlIQZRxUORwFIGm+zRDtHb5UOB24koWwUe+XfuTTDVJ5aB1d9E3h+YzUpePlsgAowWMFckryWIotJsIkcP5creKrZgn8TAoByJjBanKCWzRFhZJsnmc4Mfk+Cw5pmnlwtrRfDiqJ0zFHoMBLtl9VmlIZdhfUX7VwBWPL7V8g6Lg+ZZPXfZnQw2JXOtCQAlAXnAsUbRKtl6cfshqxgEQl+j8Vcim0OApXKPFkfvRqv0VrKv52rZT2fHKvfP+m3VYQBLDYiLEWbdRIQrXoQooxE0Or6K9Pt1ikgEMt4lD/Hf0kfp5cXR8U3p1Jajv5Fq7av4HaKvAN4gQQ2Wn1qF0sLK3+er0fKvyZW/rYBAABZhqcZHLmMGynwZnyeJIUTg0BHK35QeTcFhxxXy1o+Gim/xMrfNi5AxTPvx5ZleLqSA0jwfRIcYbIDNsRzBDpIAhcwART4gvTx+Zj2dwAAVMQEPs1u+PwnSf6ZXNS6GQ/C6ATKn8TB5yVczgmbbmLl7xAAgBEzCi5AWIOFRbGNawVixQ+3OFoUuAefD0sft9cq1RcDQLOfB9M3EFUrOlxNkkMZ6uCJN+3r7XskDLB7XMF2PitXsa3Z6uxjAGjE6TgBR27A1eXMIM2FCGeZAQ0u7V740v6q72FhkwIKDKKslLX8cjgLjKWDAaA8LgCgPbwZhwtJ8HKKBKWvxMNGW8ziB5WPaYQi21EuYzsXhVa/XoVoMQC01KkJyjOjYRn7cgYWq0mybxkQSMwImlzxxVj8oLGpH58vhOu8YsofA8D42MCZzGQqH0f4JEkWREAwlpFmsdRL7YNeBwuHFJj5Dz/G4zLp43dghqEsi61+DADjYQP9WLLMAMF5zMTjoyifIMmisvmGcZygsdY+mBaZAPLkEPrx+Yr0cXsI5iwZfZFsU3yIcMDNxlH0ahwzMGIAqBcQBEM1/hmLD+LzBlKIYQW+mQ0f9xfUQ/Uts1dYgSKPAANYfF0u4a+RYjXpfP2wMW6sqccIJJqkSUg688xVAoEBg2OB07B4Ozb7Y0FprEkstXoQZqTWVoRfInwX5dpwMGzTW/zhY8VWczBwFB4HALMJpjc8B9yLcB9F/iqX80L088Fcx4Z+Punw8yf0Y5WjsfYyFZvjgXfj87G2HZPVDL5+EguXDSgXSh8PN5Ni7PLcZKKak1kIp2LzfuBlOKQqNjCENj4YIroJuAX4Ecr/k3VsbnRMIz7Y5dSsjGZqD58ixcVtPie/8QBQ4DeyjjdqxhT2ZPGaObgXzsc0exc+iMUaEuxnJjRBadhKuZYFszPtsi6VIk8C38HiSrmYR8IzWG/QiwFgOAgAbGcxyl1AKmYANdWmYE7/dj4q6/l6s5fxRlOqBxH24xpSfMTEjMLg8Vi3YQXBziRQ4DmEtTzFevkWubDBrV6fKY52l8ugGRbpcQFJ0mZNVKz8tTRARRSLz+lyZgC+Nun9VoKBoJLFZ1++QRcfYQjXBIwdkzmSXXzacOmtjYcyhAvMIsGFzOEmXcWrTKu7pVqf+xADwLCAjvZyLA7vNzv5YupfW/W3cPFJsxCH8yVr9hs2o4RFZSvI0sUHzNJVZ8Ip42CXoBMBgcXRWNygq1gl2SAmFTHSGADqCvX/hhNth4ulHiCQx8dhha7iKBkILGBTGoeVvIIkF5gdDE6VPn8ABAV8PBxSXKqrGNCVdEkWP5qwHQNAHR5wD28kwT+RMxteYqkPBPgoDml81oWuWFNd4ZJoK+W/Ravbq+2qhExiCJcU78Xm59rDnrUGxBgAzAPWfmzgQoPIsfWvLwTYFPBI8XpdxftN/0ZTAHDZVuxjsHgLebSGrmHABoZwSXIiNr/WHhZIFr9WINDxAKD92JLF5zZOIcUrKMZpvwa5XmJ2E35RP8k0lqBNEhAM9zF0k0Sox2JPwSGHS4IjsPiFnsfMWoFAzAA2Guvv85kR+dtY6hsLcPFJsT8pzmuagGA2UvgTo/7R+tyPAASSLKVIv2ZIM4hUOzvQ0QAQWf8/0E2Kl1OIff+Gg0AOnwSrtIeXNdoV0AyWgGoPeyIsxgOzmJa6gkCaN7GVb8kAHgNY1WRGHQsACsJGVE8njfB5U54R5/wbDQGgZgLAlaHyN9wVSLEnysyGVIWEMYE0y7SHT8kyvGoyo85lAP2mqGMWp9HFoRTN4sxYGi02eTzSvIYFfEIGqnvgJySFBs+KCIOkDhdpLydWkxl15IFXDdoxTTvw+RRj6990TKCIj82/6aeYT3/touBjlCGEfEMhwDf9BMK39Xz2Ykl1CoU60+KtwRZBUT5AF/ubcs7Y+jdTLMBDSTCLApeKoCxtgPplTVB4Gk8CT2JBwwLFQZDUJcV8hrhIsvjVqJfouEOvIKzB0+WkEFbgxta/SUEgdAX+VXs4RZbVPyAoBFZWsuSAv2OjDa0REWxyeCT5ULVcgc6zehlj/ROcSoqDYt+/6RFbgXUNrA0Iz8ZvsBpeIiZmw4WF0qdnkJjsPbE66yxVWP9Pm8KT2Po3r9gU8eliMSkukCw+/XU/s775/w/JkcMyjkAj3aMCHmmOZjofmOw96SzLF1r/JMti699C8YA8Hgl6tIfjw3bZur29qcCT9dyHz49JImjDZxOKcV0zuprpLJt4G3XHHP7I+ndjo/TgobHtbxEICNaCOAhX6DUkGEQaUhuQ5CKKeFimXqGRoBi0US/A44MCSmZisYDOsX7dWCIo+3ISSY4yqb+46q81ICBsFnoZf2N5vWsDwrZcuZi/4PMVUthNxAKW60q6WIM3EVDsHAAIWzqVlWZwU1z331piUcDH4vPaw4K6zw0YMLUIBT5Pjn+QxGkoCJR6Jw5EeJfIxFhARwCAdgc1/7qC1+BwQlzz35IsIJgbkGA34GrFzOar29sHBkOuZAvwPny2Y2OZTUaN9G0VOMuAoR8DwM6sv9CD0wQPLZaJuwJBbcDJrOSjMoBn5jjUzxXox5Y+7sTlVFObpw3sIrUpoDi8hq28eiIThNoeAKKBDj0chMPJNR7oEEs9YKCIj8VFej5z6K5vmbDJQjiyjh9R5GM42IjpE2yM+CQA4bSJ+VXtLmEJqfAhkqSM3xbH/1tX/YMy4TR7kGtMmbBkcTWDI+v5OgU+R7qh8QCLIqCcpBmmyMD4goFtDQAKYhB7BnC6WdwQ5/3bwRXI4ZHiNO3lHbKsvq5ABQis40sM8VW6cMxy2foDootPgvls5bUA4ykMam9lCG/ENrpJMdesAo8BoD3QXYzvfYV+mt3YWJ8x2hWSNXUlj3I2OX5omEAjFpv4ZkbxKbELUC7d+BoclE/gx4U/becKFPFIs5ACn69Wd9z4LiFY+c0APj6nUuC2BqUHLVxAeINmSI5ns1DbAoB2m7LfHo7D5hgKQJz6az9XII+HwznRToF6dwwG+XeR9QxRoBuXp+qeaRIDAHAQW1kKZWvuOpoBBDfn9LpNc42l/k83qOhw8PlKeOjrXSYcpQev4BGKnG6uTKlnZkBxSWEhHDce3W5LAFCCLb96LrsD746tf5uzgAIuXbyGFzm3USPEovTg5VxLkYtMuXA9WUAoJwIwODbwaU8GEJZEWvwzaWbj4dVtnHMsjQIBH4eMfpYFUdluvSUMCs4gS44/ksSuG/NU4wYox+rppMeaDmxXFyBojxQ+aFYyx9LuEOChpNiNIdYKaCPWi0XlwlkKKGfhRzUnWoc3FwM1C9mTRcYQdh4AhJV/9LIUi1fH9L+DWEAwLmuZruSkRu0UCMuTZT23UGQDqboFBIM4V/B+R45Vv9uRAZRWOaUa3LEVS53R39QGWFze0PVi3YaBumTI8XTdmoY0Wlty+PiUpZ0ka6rClPca1Y8LfzqHBVgU8UlzAGk+06ARYkFqsBtLruQZ4FISdXQDguUlS0NXuKMAQLuxBZRbeBWJeNlHx4JAHh+bFbqKxSxrUECw37CAJF8nxyYc7Jp3DZZmFi8wsYjOAgCWGLpn0U0Cidt+OxQCgrkBXfisb1hAUFD6seTLPI/Ff5pSXb8Onx2UuXomM8EswekEAFAQ06CRRnm7qYyKrX9nQkDYLPQO7aG7YUtGN0YxiK9TYAgLu6augBiIEfaiizkArOkQAIh8vS0ch80iimaCeiydzQSEL+tKuhoREJQsPhlE1nI/Pr8hATVmpcFntrFxmAWwK/bTPgqyMer7fycJIC79jWMBQbPQIpRzGxUQjBRQ+F5kpWtNhoPhYHPH8sNtAwCSxTU94f8U0/9YjAQVgjbn6WrmNaRluN9Y/BTXUeCFmrsBJQCYDZTiYu0MAJF/dxuHIxyCG9P/WAir45Q0u+FxfkNahgVVReRCnsTnzjoEA8P5l9M6hwGEKOfzFtJYcfFPLBWuQJAW/Kh+ikMb0iewJupN+b2pCNAaf2bQTgKAEFGFN0e/iyWWUB18lCRpilzQkLTg0mgnxR/rVpw2xua3lgcAk/7zdRV7oxxnJqPE9D+WcmWwyeGT4L3ay2EMjH989qRkowEAm79SpFCXBaPaIQAQtf76vJIU0/FMJjSWWCoVQnFIoHxW6j3COxsBwGbgcaP+TbGZqn0spfAmLBTi6r9YdsAC8vhYAQuo52oxIahBkC/zPLAJi6ZZTdfSABBV/wXpv9fhmV0tscSyIxaQxMHnAoC6xgI0QoOtdXpXv+0BIBp4cBsLgYON/9+s9N+jvYqTvAaNwJ6MKbbIozi8p94sgGVRm/pzNe8NDKYR5oBSALJNXQDLYN3RJEk29dafJLYZEVXfYZG1OWA+SWzSJqvdShCgeCSwUc42ClKf89Id3bvHhnGCan/CsCHuWaBUIdvWMQDhlc0UWBmhLjaQ58cU+D42Yh5Sq4KATwqLAr8ix7dbjtWIWagpvE9Xsbcsw9N6DI0rlao/X9N306gj8Anj5rQ1Awj9nGNM7L/ZrL9HAsHnFlnHu6SP9+JzKoIbPaZWo/1JLIqskT7eIuv4APADUtBCxVeCj0eaGcD7gVKhTr04SG1fPxwK8lRbxwBUTf7/LPZAOaIp6//VXJHyoILoclKylv/G4wKSdR4bPfnP4pHCJsc3ZS1ZzZDUbmyUBwzsthKYBRN0fT6iZ5AgO76FmpOU3Wt4pxRBcClg8QIAS9qVAYRBlQSHYDMTH206/79E9GcJKJuChZJM5xJy3NIyIKD4OFgUeJgkKzSDxZOoDOABs1uOx4Sjw5IsYSpvNiu+aqsLg1E14Nyy01F9gxO86gu4Jgawpl0BYEnkUx1GskkpaOiPwULNkJQBPJaiksVH+LQpWmoNsRE8PiMX8yJgscFwLuHgJnW/du0+WijCRwEYqPl5DZt0ZtRI/YMTF9QYPMM6ngczmaiNYwAgLGlyfxOUPXmO3YBgYmw3tvTxOzz+pwWalzySCHnu4FV8TzNYZPEEVFfSBextPqO02LmxKSDAW7SHBTVPCa6JGMBuNWNMEk0FfizsQmzbGAClBqCDmrYBSEwjisUsEhwYuS5LotLQSyngmt4FbWJlESzWm62zVlR/4bAvyrwWZQBhMHAqwttqrQ8iqGZIA3vVDDBLY8HvNaBjtyUARA1AZ5BAObDJOwB9EggWC0PXRbKmJfVS7sTnWlJNOsBU8bGxyfMQ2/mJgpDFiyroPPYlQbop4y9jVxmAd1cYlWq/SajsW9gDmF/D8xoS/nvH+g9akwGEtnIaewPzTPmPNO0RC4Y1vhwor8yyJLADVzcxgCkOIGyQq9hGv7nm0pSZI42Nac0KR8GmCMDr9NPsGwFztSUMWFvMx2KGmVUoNfg8FkXA54/AmBaEtiYAhDfUZiE2XU1tgSRC5YOAUmtomHoqcB0F/kGizjvlxxZQsinwEkW+U3Htg1FA69CWjyD5eKToosCba6YTpYE1h5GsGdtTLASfzRS4H4CBdt0LsKSCgja3BSplAg7VTzJNssHCiDD1JFeSR+iv09z48Vy3Z6bY/kqu4JFw56KClE3VWWKuuJVjSSGYnVQzN6DE+l42jMNW19UMztC98u88q2rOWFsCQAm/9216z1MiANiTBHsCpSamgeg4fJ8cPlLzgZHju/JAfmSKZKwoAAPKFnZH2bcNJjCFbsDxeiYzJYtf9dLgcDuRcHTNAqZhAFC5HRhzdWOrpwEXtgjNVBxmYJtMQCghRZvO3Sgbccxyy2aIWwT0fxsOvzWWxDcHS4zazEeY28TtV2MHaA+fBLPp4hUVLmY1bmXGxE2GmAccVsOKVcvkaG4E4Pqx/qNWlFJV1V4tUoXmYwPC4vL7LqDajS1ZXITrcZpkoIngkwB8bpWLS/Tf3Puw8PegsvVrrT6BKaTPJ1S4mNU5q8FrubyWJNPxa3C/FMXGosALFLjZAIDXvgBQqqqaasJ/zX0ANcr6HraTn7q+aQaahHTS4lcjzsmSCACWRsPYWl1KbtqxNYsDwNui5vVaAHaQrblTruApVUTG2HTUav3cUQ2A+cNM013f3BBQygQcYPxLj+wIMLuZIs9jMxOvwZ8oqJLzgOtGUYjw94e1aAHQaIfKMvbycF3ODMmyJQrUTuZlA0X0NMM0tvJ6Q//tGly/mr6TXyqI8f/HNKyldbsBgyj01JZwARTBM1bzPGaIlPbUhUEnWcsm4HaD5H4Dr9XHQfB4kGncDURDLaMCrGCi7iEtWQK84ziAYjMbi6UAdFdBN5ZhKQgv8WoSzMfFrwFgagTYws8r4jXtDADMw0ZIthTFFGbjBrvbo0wAlCK2wu+aYLBJGK+4VbIUtBs7soThNc9jAbCoqQuwJvK5EwgOh1QzDiBBQvVfauguBYDtczfTGDTVmtr+APAEXcD0FklDCT4+CZJRILB8IGUpqHkTRUPBGwlWgdw8QhEGowzAYhymtHAJ8M7iNC+rysspIgN4eg5zsHiXSTXWhv7bgMUPwgWo43FdWhcAckiL0U/fLG08YoRihQskC2zEYzNWQ9OBFgVcPG4Zxf8P5UgTPWqfIacSdW4ebFjZ5D5byOoc3kuKWXh4NaL/DgWKJExVycbxnRun5R9a613zocMVK1ogKTyjvfwZmzeZdFF9mUA4+MPlcXYzDSXldLI0g+Fg2k00ctMO0AxJEQqTDASGsZL/U8NEqU8SiwI3y0Xca87QuNyMdpkJ2AoSRpqXajfJqKx2uMVQbjb1gNqQ++kAFrdLlu1REUso2cgqLm2bDEClmwbKHrzIHuZZTAxL+rEli89+vBKbYymiNaL/4TP4dsUZ6ggASJNH2V4qUG2ZA7aA/Zg14rulBptbGj7fUI3/X3YNoTXUlcxCWdw2GYBKF0CxmIGYQO1EKwJDGu7TY0aQ16b5J2jVfhblx8MAuv0BQLLkgGcRmmbN0i4PmIfiMBPPuAHdFQU24aG5iyJbsBswJCRoj/VRbq0AJShlACz2R5hjMgDttYUp2B8o2KMA9FhfIqjs9PVTvAKbd5LHr8l9KjVrfU/WsbkiW9POACCgUc+28GKL2SDPRGyPGgXQfABZz+MI/6h7lZ2adlKP50nyV2B4O2lYx7bUtLR6tJtINLthDwPQ45cQyF0+Z6x/LTIlpdy/smFyfmkrymDUX73VVEBpCx2y4JjswHc0j/fPdY8DiMn/w99J8eIOA2DCIS3kdk3EpwZhpqHy41LcyPr38GocTqqp9Q+mSF0r6/mLZrDMhOYOAYAlER19usUYgGVs6pLQwlYEAksH7k9RRKC+DACEuyWLH61dL0nIBo5owwBguWUFn70n+SprsGtm/YNz5KIo64BJrTezWvxxPdZy1xwEz/bTDNNGWNjQ57b4oykIqt/zkajJ59ZRDGM4xzAJLGq7AOBIrZg2Id9/AE9X8q+keLOx/rVI43qksChyE+v4jWawzLDWDgQAeKCliKiYngBhDs+zCKgsCQ4LgvLchx8VBNUjDhDsMCrg4nPXMItfusatLETargR4NJAeV4m5KsISVM9ldywuNhWSteMoAQP7ooBOdsV5a88D8Hmo4aWz44UAxSeBQ8LMCCx7gGELp1zJM2ACgfXIcARZasHnGWwTACwvABqMCoAOxCFVk5725npKxXH9/DIzL8Hm86TZ1zT91EK3Qut/vazj2sn4/q0NAKGltPkHHluwWmrbrm/u+lEAw6MYmomqM+sXCCwFAP8qfbw0Yp5cqWz5sKabXVgbGbNSRdS/l2NxOJs8Xs1cNzWpZDHN5IOTB+HWBIDwY09jM8KDTbwafMdXH9ac72iznnB33YadlAKAgfVfs5MAYCsMYJn8/SiO7ceC+2AWfmzAIoFv8gjVvyaPNBYuP5A+rg+BpyMBwNQCOCZ3/pcWm0wTxgEODilcRSagVHxzFy5Eu15qDUnBYJU/jvrtbHRvD2j7AGAAcNvH9LMnGCXcyhdJc5TpybdqclUWQpEhUnxOg4V4VTF47VDJdWfLbaULS4KDQZGVzkupM/A+PJ7FrkNnoGLjAraZJ19WARhOyNXz2QvfBADb1/8PYx3P7PKW9WPLDbi6greQoIdcTal/4Pu7XCIXcS/9ZTMaOxYASj30d7RUIFCiKcG7UzRTgteUKVT4uyt4GnikDkU3io3gsoW86QDsLztca6Khlguw2aOtw38SMYDHhwPhsDiNJcvwdAVzSfC1aCxdbai/TxKHHBuBizWDxbLqsd3WBYDSSO278HiyLpaymkGmIJi2dPhziCYFB0ex9u5Nyf9/kCfZPIp9twwAHEbCzDNsVwgozQZ8eoc/ogiDiGZwsPk2DgtqGPVXkzfysThL1jPE4ORnFbYFAJSN1N4G3NpSAypKJadLR/1+Kep+Tx2uJswA3CcDeDtsKhEObLFg68T8bJchlE3mOYz8rGsiv389ad5IHrdm7FPxSWPjcaVcyg3VCvy1TwygtHPtf4cR6OZ3AwI7ejgwso0zpJ4ed5vv1OM5DQ4DnxJABHJ43cuTGwHKsA2H54yy6zDq70gWV1dyDinOJoeL1GyojkcSmzz3MMTntBt7LLv+OgsAiMaD/4ocBaymWq21c2I3rCS4IhMQWp4ED+OSw6pha3CpBPivo347XMMOi9s8ABjmW57gAbYN/6SR8q/gvSS5nKKZI1xLt8wnj/JhuYptLEGlBmegpQEgXOcsl/EAcBOJJtmss2ulswwDmMsWMyS0vCQ4rMKbwoMoj9eYegdtpTZ/G2bxidqu08ztgBLgcBryPcNdoTLlfxNJvoNnvPLa3QuPBDYuK6WP28Muw1q8UTukAcPZAN8pW8DRCvbGJ4GNbXoCykuCA0ZgSZYCwt9qVhJcsjRb2M7DI2jvYNR1eRB2m00B3jEM3F3uCpUp/9Ek6AeSNe2GVFy6cMjxX7KOqzWDU22/v70AIPSfC/yEPM9ht4gbEFoc35QED/e9M9Gzub+GDEANuDzECbwApX6EYRzhkA4oAQ5atROmGGowKjZzdRVHkOBnWMykWLOIf5jvd8hzB8IntRt70tOJ2x0AomzAlTyD8n2S5kY2/4WH81uXDqfew+TvNSy/DfsSHpZleJoZdh6eLitbDn/Xrv5/sFzzeTz+AsBMrMjywy+wmEsRz8RjaqP8Ae1/lALvkT5eYgkqNea07THTrTRP76sUataHXe0HHrZ1HqQnBGXNo5YEC3+vQ/ntvQaKKt/jxGjtysFtPAQkODnBSrY/Sx9PazdJ2UBRV/AGElyLzTyKeDVN9znYKM/j8U65gkdq6fe3HQCUBQP/iMe1pKKCleZnAMp8XsFsQ/tHZgKUxyhQqFEmICx9DfzeshFYZUNAphCuAdO2TQGGGYDrTX9GQVfwDpL8FGHPmhoVxTdFbDnyvFvW8ada+/3txwDKA1Y2F7VIOVBQEmwzE9+MoR4cJRNg8SiwuQZxgHCwpOJx3wg3JBNlxecA89uaAQTTkEG5TrL42stHSPJ9lCkU8WtI+8Ncgo/L++Vyrg/jDvULfLTLMwxTN5dyI0V+ThKb5q8MDFNPQSpwtCm0U3gJqdHswyAD8BI2jwCjZwA8DsQm1bYZgHAbsst9rOMP2stFJPkaHgm8miu/hYXi8wFZzw/rrfztxQAqb+5ncHGhyQeFhIsdfbMnYOOwVGDoByp/j+YFV5v2CpuYGmQAKtS7NHj1QBIGCmjT0xJowQ308jW6OM+M29aaRvsdLGyG8OiWtfy3iQO59f7wbQUAEQtYz19wuYY0VlNnBEqZgCUjKHilEj5c9Si8RADwiGTJjVgDVgpCLm3b2H9I/wuA8C84fJjtZidj7fL8QYmv8iIFTpY+fqAn4MgN9Vf+9mQAS8zikBQZ8jxqoqvNmb/WCAAO0kzQ412RCSip3p+r7oOH67DDycrDx0uVgpCHdsQUIGFaTXP8wb10SWHj8QBF3iTr+a1mGqf8bQkAksVnKSJf5lmUFQbL/SY9dGL4ySJeZCFQmQkYiH7uUROFr8XzuquCbVCWATiX3VHTA6BtPwaslpRfUTy6cCjyW17iNXIZdzSK9rd9DECW4Wk/tvTxA4b4LmkctLE3eidEXHFMqm0UNhO5AC5bqzz8VMww8EdGfCcTZVRmI8xp8xqAsrBLjSi/hZDGJsc3eZi3ylVs0u5golCjP7TVto+zO6gNwOZc8jxCAqcpXQE1w0HCfYGjpQLTbEJ4poqpwDAF6FPgHyPiD6WU6gEkSbb9GPDacYqA8ltspcAnpI8PyQCFaozzjgFgV3AuKGtA+ngal4+guFiGjDWn/Vk0iklSQ8cLKI+ZoJ1W7ckr28jzBFCZAlwSpQAPabGBq80D6oLQhYPLrfgcL2u5RjNYoXvVLJdqtfNzEMHXE3DkMq6jwFkksI3XrU2k+GJmygVjwvuHHY7+qNvxkartCShVvj2Gz/MjCHCnZACqr/g+wfIOGyFPji+Q4wRZy13aH6R0pcnS0la7PxO5AVczOHIZG8jzRRMP8Jro0IQ9AfP1DBIiw4aDbIwSgJurGnkI2MTjsoHiiBRgKQOwsCMyANWi+w4WSWyKXEuRV0sfn5cryU92f18MAJM971lc7ceWdVxAjiuZggPjXP9USwYQcJIFTDElwZlRUoEW91UtGFeq6ds8PO4wrAdg/7bfAzB5xS/RfeUhinxI1vJWuYw/aj92s1H+jgQAAJbhaze29HEO27mGLhIGBLThEBD0BHQho/QEDERH7aEq8w5QMwWofBZBCD4vMBth77ZfBDpZxU9jI7xAji+xnZfLWr6pIKHVlyZvoe4YABBQBkzX4Do+wXa+SpoE4DdBYNAjAVhmNsCSURVuEwV8qGJXoGUCgFT4/2EG4EBsuuIMwDAfv1zxYStFrsTnaOnjc/LvPBuOEmtmq18uTic9PwHVrFnskOVM7eVZEnwWD/Bq2O899gN28Ii/6zfb5uBR4AUsZpkFkZNTfRfwedIo/cgMQLAJGNwIdDpZgjvuYJEA8rxInv/G5XK5PGBR2o1NP75Ia/VMOJ32JCMQCNyBz+kqBrH4KimmU2hQx1upVvEIoHJMeGkR6ja2sh1hVoUXPxGYsbAo4uPzoFH6kT0AcOywK+g8aw8+gmOyR1DgATy+g/At6QvWqGk3NktQyeK14p3qSGQXUBkIRmDJWv6bHMfjcWOUkKv/YQuz+3N1OakRY8IDxcwDz1XlkAWv8RKMMv++NHv+oI4j/wHFd1GUBBZpHARwuR6X9wNHSB+fl7Xcr93YYUFPq9D9mAEM14Mg2p2ULHdpD+fhcCMuWvegVykTMJ8U84H7QxtvNiFbksXTXjZhccSkioE0+nxPs50Xy228KiKCmh6ARVH/QTvvAtZolLyNg4VjRra7/IMiP0H4nvRxe/QP+rHZaCx+G0hHA4ARVzM4bOVL2Fh4DXmwYU/AVDzmAvezDIuwB7+UFXjWRO8nHgMQM4PA40nZwPZQ6Q0TCF49xVw89mzLESBqKi/UePUJBDuKiTxInv9F+BE+N8p6hoJ/gtCNxQB+s+bzYwCYyFkIBm54uprXkOBE8qZGvlH0M5gKuxT4fUUmYElUDPT8pBWypNRbAEYFGo9DSeCYWXhWG6h8aOUtbCwc49PnAY+NePwan5+R4Da52LCiSmvvM9CeA1E6mwGUdgu+y1QFeA28J+GC6SU7+Qmvqmqx4/txcFkPgNWyCi8Igh1ZeQ8o8hwF7kT4JRa/YQr3SJZCuVEIYyHtZu1jABgplYsvG1nwUpoSvNTQcY+s+V6pNn9uFUKUYenxXEP/PcWsnC69z8Et1AOwY4X3gQI5itxDkZtQfoPFbbLWbP8tt/QDRukH2l/pYwAINaEUvZ3VFAc+AKFpUNrQoyDhqDOEA6uwLbhUetzDTMJMQKVMiX62WVWeqD6ipPAKFMhT5G4K3IbFTSh3yDr+XvHPFWEAi40oWbQTLH0MADuKAQSI/zjC0ZMKrlUPAqLAU0UZ6UxSKDMnDVQSAc0MEkwDniODRLMHgp9xaa4S1pF+fMJQ9TwuLn/D5WZ8fk+C2+WSkZuOI2ofFOsodK7SxwAw3OdVbsDilIYe+mBCsCDcAUAGm/JxUXNx2cZQ1a5RyeOSM+6GkqW8CnCjcYeC9Fhj7odvciPB4M5kWbTe5Sny3IzFz4Gb2co/ZENlc5dmcFiKhkG8iNrHRc0xAJTHABSEJN8ix0pSzCdPkdJUWKmD2gN4WNjkKWDzzfL4RNl48IL2chNJDsalCCQn+J4uDg5F7qGPZyrSgGFMxOf7FLgAmxQerrkftVAfrfi/GEsvUU4+kAIeRe6iyA3Adfj8QdZXui7ajU03RAqfbcoRcM3nBnf6DYim8fZyHBb/Q5L5uIYg1oMPWAaGA//1I7KOb5S5JtE1kkVZzQEot5NkN3JlFnJXT1Qj6i+RYhV4t6zlh6O9l7kfH8LmazhYFKn2TKBSMjKEWavsqwD4PIZwG3A9cANrubvcJTKLTIPVJllUiEeXxAAwWRBYzTzgXJSTUBYhUTBsdD960vwDxeJphDsocoVcxi/Da9nhNa7klThcBbzMLLQcu8oFar6JIl+Q9Vy1y/fq4dXY9OLzamAvLOyqfG4p4xvKSwjbCHYRP4hyCz6/xedeudwsLCmn9YNomR8fSwwA1QWB6KDlmE+B6aYqPNw+LBEZtlCK5teSQkvFn8v/Pvw3lvFug7ufBzZLH08Pv4adAtUZJJjO0SgHoKQjJlEJLWFKT0x0oQg8iM89sp7nhlH/nd+P89kLl1n4QYbCrLUa+W+9YX8nZvUVBJMXEmDqEC1z/4aw2AIM8SjPD0/BaQaLpUgUrY+tfCw1BQFFtL/+QS/NYEVR6jH87KTfb6zvZRpe6nofMjjaHUzSiU9kzAAaAwQgFWO5ailr0PHS2bLrG59yTpA+qyKmT6Bp7kEsscQSSyyxxBJLLLHEEkssscQSSyxjl/8fOK8kFIBVdT4AAAAASUVORK5CYII=";
+const LOGO = "data:image/png;base64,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";
 document.querySelectorAll("img[data-logo]").forEach(i => i.src = LOGO);
 (function () { const l = document.createElement("link"); l.rel = "icon"; l.href = LOGO; document.head.appendChild(l); })();
 /* ===== НАСТРОЙКИ ===== */
 // Адрес твоей Firebase Realtime Database (без слэша на конце), например:
-// "https://definitely-pantera-default-rtdb.europe-west1.firebasedatabase.app"
+// "https://ИМЯ-ВАШЕЙ-БАЗЫ-default-rtdb.europe-west1.firebasedatabase.app"
 const DB_URL = "https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app";
 // SHA-256 от кода доступа (сам код в файле не хранится)
 const CODE_HASH = "a76c7ac79c84b46d4b969d3e2a52c7c63df84186f07c0239862c3d8ab5a857ba";
 const VIP_HASH = "252df6407b153620d3f3994c172a89f4eba2c55ac03418fb32176fbb3c2e652b";
+// Адрес прокси для Vesper AI (см. vesper-ai-worker.js). Пусто — Vesper AI выключен. Ключ API в этот файл НЕ вставляйте.
+const AI_ENDPOINT = "";
+// Адрес выдачи TURN-ключей для звонков (тот же воркер + /turn, см. vesper-ai-worker.js). Пусто — звонки только через STUN.
+const TURN_ENDPOINT = "";
 /* ===================== */
 
 /* ===== ОПЕРАТОР И СОГЛАСИЕ (заполняет оператор, пока в [скобках] — это не заполнено) ===== */
@@ -463,7 +517,7 @@ async function isVip(n) {
   return vipCache[k];
 }
 function badge() { const b = document.createElement("span"); b.className = "ck"; b.textContent = "\u2713"; b.title = "Подтверждён"; return b; }
-const VERSION = "3.1-beta";
+const VERSION = "3.2";
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (IS_IOS) document.documentElement.classList.add("ios");
 function pushN(title, body) {
@@ -581,6 +635,7 @@ async function refreshReacts(skip) {
 }
 async function poll() {
   const c = cur;
+  if (c.k === "ai") return;   // Vesper AI: переписка локальная, базу не опрашиваем
   const path = c.k === "group" ? "messages" : c.k === "dm" ? "dm/" + uid + "/" + c.peer : "inbox/" + uid;
   const map = c.k === "service" ? ((x, k) => ({ sys: true, text: x.text, ts: x.ts, _k: k })) : ((x, k) => Object.assign({}, x, { _k: k }));
   try {
@@ -646,7 +701,7 @@ async function fixDmMeta(peer, both) {
     const upd = {};
     if (!x) { upd["meta/" + uid + "/" + peer] = null; if (both) upd["meta/" + peer + "/" + uid] = null; delete myMeta[peer]; }
     else {
-      const prev = (x.text || (x.sticker ? "стикер 🐾" : "вложение")).slice(0, 50), from = x.uid || uid;
+      const prev = (x.text || (x.sticker ? "стикер" : "вложение")).slice(0, 50), from = x.uid || uid;
       const mine = { ts: x.ts, prev, from, nick: (myMeta[peer] && myMeta[peer].nick) || (cur.peer === peer ? cur.nick : "") };
       upd["meta/" + uid + "/" + peer] = mine; myMeta[peer] = mine;
       if (both) upd["meta/" + peer + "/" + uid] = { ts: x.ts, prev, from, nick: me };
@@ -655,7 +710,7 @@ async function fixDmMeta(peer, both) {
   } catch (e) {}
 }
 function setReply(m) {
-  replyTo = { nick: m.nick, text: String(m.text || (m.sticker ? "стикер 🐾" : "вложение")).slice(0, 60) };
+  replyTo = { nick: m.nick, text: String(m.text || (m.sticker ? "стикер" : "вложение")).slice(0, 60) };
   $("rtxt").textContent = "Ответ для " + m.nick + ": " + replyTo.text; $("rbar").classList.remove("hide"); $("tx").focus();
 }
 function clearReply() { replyTo = null; $("rbar").classList.add("hide"); }
@@ -692,7 +747,7 @@ async function toggleRec() {
   r.onstop = async () => {
     clearInterval(recTimer); stream.getTracks().forEach(t => t.stop());
     const dur = Math.round((Date.now() - recStart) / 1000), blob = new Blob(recChunks, { type: r.mimeType || mt || "audio/webm" });
-    rec = null; $("mic").textContent = "Голос";
+    rec = null; $("mic").textContent = "🎤";
     if (dur < 1) return;
     if (blob.size > 800 * 1024) { alert("Запись слишком большая"); return; }
     await sendVoice(blob, dur);
@@ -726,6 +781,9 @@ function renderHw() {
       due = diff < 0 ? "срок прошёл" : diff === 0 ? "сегодня" : diff === 1 ? "завтра" : "до " + d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }); }
     sm.textContent = due + " · добавил " + (h.nick || ""); g.append(b, t, sm);
     row.append(cb, g);
+    { const ask = document.createElement("button"); ask.type = "button"; ask.textContent = "✨ Спросить";
+      ask.onclick = () => { openThread({ k: "ai" }); $("tx").value = "Помоги разобраться с заданием по предмету «" + h.subj + "»: " + h.text; $("tx").focus(); };
+      row.appendChild(ask); }
     if (h.uid === uid || isAdmin()) { const x = document.createElement("button"); x.type = "button"; x.textContent = "Удалить"; x.onclick = async () => { try { await dbPatch({ ["hw/" + k]: null }); refreshLists(); } catch (e) {} }; row.appendChild(x); }
     box.appendChild(row);
   }
@@ -776,7 +834,7 @@ async function render(list) {
   box.textContent = "";
   if (cur.k === "group") {
     const w = document.createElement("div"); w.className = "sys w";
-    w.textContent = "Служба: добро пожаловать в «definitely pantera». Чат закрытый, только для 6Б. Мессенджер в раннем тестировании, возможны ошибки."; box.appendChild(w);
+    w.textContent = "Служба: добро пожаловать в «Vesper». Чат закрытый, только для 6Б. Мессенджер в раннем тестировании, возможны ошибки."; box.appendChild(w);
   }
   const delPath = k => cur.k === "service" ? "inbox/" + uid + "/" + k : cur.k === "group" ? "messages/" + k : null;
   if (isAdmin() && (cur.k === "service" || cur.k === "group")) {
@@ -893,7 +951,7 @@ async function render(list) {
     if (lastSeen && fresh.length && soundOn && navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} }
     if (lastSeen && fresh.length && document.hidden && "Notification" in window && Notification.permission === "granted") {
       const m = fresh[fresh.length - 1];
-      pushN("definitely pantera · 6Б", m.nick + ": " + (m.text || (m.sticker ? "стикер 🐾" : "вложение")));
+      pushN("Vesper · 6Б", m.nick + ": " + (m.text || (m.sticker ? "стикер" : "вложение")));
     }
     if (list.length) lastSeen = Math.max(lastSeen, ...list.map(m => m.ts || 0));
   } catch (e) {}
@@ -962,6 +1020,7 @@ $("f").onsubmit = async e => {
   e.preventDefault();
   const text = $("tx").value.trim();
   if ((!text && !pending) || !me) return;
+  if (cur.k === "ai") { if (pending) clearPending(); if (!text) return; $("tx").value = ""; updateCC(); askAi(text); return; }
   if (!pending && text[0] === "/" && await command(text)) { $("tx").value = ""; updateCC(); return; }
   const msg = { nick: me, uid, text, ts: Date.now() };
   if (replyTo) msg.re = replyTo;
@@ -1029,7 +1088,7 @@ async function refreshLists() {
       if (metaInit && hid) pushN("Личное сообщение · " + (x.nick || ""), x.prev || "");
       metaSeen[pid] = x.ts;
     }
-    if (lastInbox > (metaSeen.svc || 0)) { if (metaInit && hid) pushN("Служба · definitely pantera", "Новое уведомление"); metaSeen.svc = lastInbox; }
+    if (lastInbox > (metaSeen.svc || 0)) { if (metaInit && hid) pushN("Служба · Vesper", "Новое уведомление"); metaSeen.svc = lastInbox; }
     metaInit = true;
     refreshReacts();
     updateBadge();
@@ -1041,6 +1100,10 @@ async function refreshLists() {
 function addRow(box, title, sub, ts, unr, fn, dot) {
   const r = document.createElement("div"); r.className = "row";
   if (dot !== undefined) { const d = document.createElement("span"); d.className = "dot" + (dot ? " on" : ""); r.appendChild(d); }
+  const em = /^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u.exec(title), av = document.createElement("div"); av.className = "av32";
+  { let h = 0; for (const ch of title) h = (h * 31 + ch.codePointAt(0)) % 360; av.style.background = "hsl(" + h + " 32% 36%)"; }
+  av.textContent = em ? em[1] : (title.trim()[0] || "?").toUpperCase(); if (em) title = em[2] || title;
+  r.appendChild(av);
   const g = document.createElement("div"); g.className = "grow";
   const b = document.createElement("b"); b.textContent = title;
   const sm = document.createElement("small"); sm.textContent = sub; g.append(b, sm); r.appendChild(g);
@@ -1051,6 +1114,9 @@ function addRow(box, title, sub, ts, unr, fn, dot) {
 }
 function renderDmList() {
   const box = $("dmlist"); box.textContent = "";
+  if (QUOTES) { const qd = document.createElement("div"); qd.className = "qd32"; qd.textContent = "💡 " + QUOTES[Math.floor(Date.now() / 864e5) % QUOTES.length]; box.appendChild(qd); }
+  addRow(box, "⚔️ Дуэль знаний", "Сыграй с одноклассником", 0, false, openDuel);
+  addRow(box, "✨ Vesper AI", "Помощник по учёбе", 0, false, () => openThread({ k: "ai" }));
   addRow(box, "Служба", "Уведомления сервиса", lastInbox, lastInbox > rd("service"), () => openThread({ k: "service" }));
   const peers = Object.entries(myMeta).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
   if (!peers.length) { const h = document.createElement("div"); h.className = "lh"; h.textContent = "Личных переписок пока нет. Открой «Участники» и выбери человека."; box.appendChild(h); }
@@ -1116,11 +1182,13 @@ function setView(v) {
   $("members").classList.toggle("hide", v !== "members");
   $("hw").classList.toggle("hide", v !== "hw");
   $("thead").classList.toggle("hide", !(v === "chat" && cur.k !== "group"));
+  $("setv").classList.toggle("hide", v !== "settings"); $("flt32").classList.toggle("hide", v !== "dms");
   $("tabs").classList.toggle("hide", v === "chat" && cur.k !== "group");
   $("tick").classList.toggle("hide", v === "chat" && cur.k !== "group");
   $("callA").classList.toggle("hide", !(v === "chat" && cur.k === "dm")); $("callV").classList.toggle("hide", !(v === "chat" && cur.k === "dm"));
   $("stbar").classList.toggle("hide", v === "hw" || (v === "chat" && cur.k !== "group"));
   $("f").classList.toggle("hide", cur.k === "service");
+  $("aiclr").classList.toggle("hide", !(v === "chat" && cur.k === "ai"));
   document.querySelectorAll("#tabs button").forEach(b => {
     const t = b.dataset.t;
     b.classList.toggle("on", (t === "group" && v === "chat" && cur.k === "group") || (t === "dms" && (v === "dms" || (v === "chat" && cur.k !== "group"))) || (t === "members" && v === "members") || (t === "hw" && v === "hw"));
@@ -1132,14 +1200,15 @@ function setView(v) {
 function openThread(t) {
   cur = t; lastKey = null; lastSeen = 0; reacts = {}; votes = {}; games = {}; lastList = null;
   $("msgs").textContent = ""; delete $("msgs").dataset.init;
-  $("ttl").textContent = t.k === "service" ? "Служба" : t.nick; $("ttl").classList.toggle("lnk", t.k === "dm");
+  $("ttl").textContent = t.k === "service" ? "Служба" : t.k === "ai" ? "✨ Vesper AI" : t.nick; $("ttl").classList.toggle("lnk", t.k === "dm");
   setView("chat"); markRead(); poll();
+  if (t.k === "ai") renderAi();
 }
 async function sendDm(msg) {
   const peer = cur.peer, key = mkKey(), m = {};
   m["dm/" + uid + "/" + peer + "/" + key] = msg; m["dm/" + peer + "/" + uid + "/" + key] = msg;
   if (!msg.sys) {
-    const prev = (msg.text || (msg.sticker ? "стикер 🐾" : "вложение")).slice(0, 50);
+    const prev = (msg.text || (msg.sticker ? "стикер" : "вложение")).slice(0, 50);
     m["meta/" + uid + "/" + peer] = { ts: msg.ts, prev, from: uid, nick: cur.nick };
     m["meta/" + peer + "/" + uid] = { ts: msg.ts, prev, from: uid, nick: me };
     const pi = users[peer], mine = myMeta[peer];
@@ -1158,10 +1227,17 @@ async function botReply() {
   m["meta/" + uid + "/demo-bot"] = { ts, prev: text.slice(0, 50), from: "demo-bot", nick: "Анна Тестова" };
   await dbPatch(m); refreshLists(); poll();
 }
+function openGroup() {
+  store.set("dp_r_group", String(Date.now())); grpNew = false;
+  if (cur.k !== "group") { cur = { k: "group" }; lastKey = null; lastSeen = 0; reacts = {}; votes = {}; games = {}; lastList = null; $("msgs").textContent = ""; delete $("msgs").dataset.init; }
+  $("ttl").textContent = "Общий чат 6Б"; $("ttl").classList.remove("lnk");
+  setView("chat"); poll();
+}
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
   const t = b.dataset.t;
   if (t === "group") {
     if (cur.k !== "group") { cur = { k: "group" }; lastKey = null; lastSeen = 0; reacts = {}; votes = {}; games = {}; lastList = null; $("msgs").textContent = ""; delete $("msgs").dataset.init; }
+    store.set("dp_r_group", String(Date.now())); grpNew = false; tabMarks();
     setView("chat"); poll();
   } else setView(t);
 });
@@ -1171,7 +1247,7 @@ $("nver").textContent = "Версия " + VERSION;
 $("nclose").onclick = () => $("news").classList.add("hide");
 $("rdel").onclick = clearReply;
 $("mic").onclick = toggleRec;
-const THEME_ICON = { light: "☀", dark: "☾", winter: "❄", autumn: "🍂", panther: "🐆" };
+const THEME_ICON = { light: "☀", dark: "☾", winter: "❄", autumn: "🍂", panther: "🖤" };
 let themeOwned = store.get("dp_thown") === "1";
 function applyTheme(t) { if (!THEME_ICON[t] || (t === "panther" && !themeOwned)) t = "light"; document.documentElement.dataset.theme = t; store.set("dp_theme", t); $("th").textContent = "Тема " + THEME_ICON[t]; document.querySelectorAll("#thr .ffb").forEach(b => b.classList.toggle("on", b.dataset.th === t)); }
 applyTheme(store.get("dp_theme") || "light");
@@ -1190,7 +1266,7 @@ document.querySelectorAll("#thr .ffb").forEach(b => b.onclick = () => applyTheme
 function paintSnd() { $("snd").textContent = soundOn ? "Звук: вкл" : "Звук: выкл"; }
 paintSnd();
 $("snd").onclick = () => { soundOn = !soundOn; store.set("dp_snd", soundOn ? "1" : "0"); paintSnd(); if (soundOn) beep(); };
-for (const e of ["😀","😂","🥲","😍","😎","🤔","😭","😡","👍","👎","🙏","👏","🔥","❤️","💜","🎉","🐆","✨","💯","😴","🤝","👀","🍕","⚽"]) {
+for (const e of ["😀","😂","🥲","😍","😎","🤔","😭","😡","👍","👎","🙏","👏","🔥","❤️","💜","🎉","🌙","✨","💯","😴","🤝","👀","🍕","⚽"]) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = e;
   b.onclick = () => { $("tx").value += e; $("tx").focus(); }; $("emop").appendChild(b);
 }
@@ -1204,7 +1280,7 @@ let fontsOn = false;
 function loadFonts() {
   if (fontsOn || !consentOk()) return; fontsOn = true;
   const l = document.createElement("link"); l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Franklin:wght@400;600&display=swap"; document.head.appendChild(l);
+  l.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"; document.head.appendChild(l);
 }
 function setConsent(o) { try { localStorage.setItem("dp_consent", JSON.stringify(o)); } catch (e) {} }
 function showConsent() {
@@ -1221,7 +1297,7 @@ async function afterConsent() {
   if (nick && store.get("dp_uid")) { await recordConsent(nick); enter(nick); } else showReg();
 }
 function wipeLocal() {
-  try { const del = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && /^dp_(nick|ok|uid|r_|hd_|demo|tree)/.test(k)) del.push(k); } del.forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { const del = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && /^dp_(nick|ok|uid|r_|hd_|demo|tree|ai|vib|min|aut)/.test(k)) del.push(k); } del.forEach(k => localStorage.removeItem(k)); } catch (e) {}
 }
 async function eraseMyData(id) {
   const m = {}, refs = [];
@@ -1311,8 +1387,8 @@ async function openProfile(id) {
     if (!v) continue; const l = document.createElement("div"); l.className = "lh"; l.textContent = k; const t = document.createElement("div"); t.textContent = v; box.append(l, t);
   }
   if (!p.bio && !p.subj && !p.hobby) { const e = document.createElement("div"); e.className = "lh"; e.textContent = self ? "Профиль пока пустой. Нажми «Редактировать»." : "Участник ещё не заполнил профиль"; box.appendChild(e); }
-  const coinL = document.createElement("div"); coinL.className = "lh"; coinL.textContent = "Панткоины"; box.appendChild(coinL);
-  const coinV = document.createElement("div"); coinV.textContent = "🐾 " + ((await isVip(nick || "")) ? "∞" : (coinsData[id] || 0)); box.appendChild(coinV);
+  const coinL = document.createElement("div"); coinL.className = "lh"; coinL.textContent = "Коины"; box.appendChild(coinL);
+  const coinV = document.createElement("div"); coinV.textContent = "🪙 " + ((await isVip(nick || "")) ? "∞" : (coinsData[id] || 0)); box.appendChild(coinV);
   if (selfVipCache && !self) {
     const aw = document.createElement("div"); aw.style.cssText = "display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
     const amt = document.createElement("input"); amt.type = "number"; amt.placeholder = "Кол-во"; amt.style.cssText = "width:70px;margin:0"; amt.min = "1";
@@ -1322,13 +1398,13 @@ async function openProfile(id) {
       const n = parseInt(amt.value, 10); if (!n || n < 1) return;
       const cur = coinsData[id] || 0, next = cur + n;
       try {
-        await dbPatch({ ["coins/" + id]: next, ["inbox/" + id + "/" + mkKey()]: { text: "Тебе начислено 🐾 " + n + " панткоинов" + (reason.value.trim() ? ": " + reason.value.trim() : ""), ts: Date.now() } });
-        coinsData[id] = next; coinV.textContent = "🐾 " + next; amt.value = ""; reason.value = "";
+        await dbPatch({ ["coins/" + id]: next, ["inbox/" + id + "/" + mkKey()]: { text: "Тебе начислено 🪙 " + n + " коинов" + (reason.value.trim() ? ": " + reason.value.trim() : ""), ts: Date.now() } });
+        coinsData[id] = next; coinV.textContent = "🪙 " + next; amt.value = ""; reason.value = "";
       } catch (e) {}
     };
     aw.append(amt, reason, go); box.appendChild(aw);
     const tl = document.createElement("div"); tl.className = "lh"; tl.textContent = "Титул"; box.appendChild(tl);
-    if (!$("ttl-presets")) { const dl = document.createElement("datalist"); dl.id = "ttl-presets"; for (const t of ["Контрибьютор", "Модератор", "Тестер", "Легенда", "Основатель", "Друг пантеры"]) { const o = document.createElement("option"); o.value = t; dl.appendChild(o); } document.body.appendChild(dl); }
+    if (!$("ttl-presets")) { const dl = document.createElement("datalist"); dl.id = "ttl-presets"; for (const t of ["Контрибьютор", "Модератор", "Тестер", "Легенда", "Основатель", "Друг Vesper"]) { const o = document.createElement("option"); o.value = t; dl.appendChild(o); } document.body.appendChild(dl); }
     const tr = document.createElement("div"); tr.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
     const tin = document.createElement("input"); tin.type = "text"; tin.maxLength = 24; tin.placeholder = "Например: Контрибьютор"; tin.setAttribute("list", "ttl-presets"); tin.style.cssText = "flex:1;min-width:140px;margin:0"; tin.value = (titleData[id] && titleData[id].text) || "";
     const tset = document.createElement("button"); tset.type = "button"; tset.className = "pbtn"; tset.textContent = "Выдать";
@@ -1367,23 +1443,23 @@ async function openProfile(id) {
   } else if (!self && !selfVipCache && !(await isVip(nick || ""))) {
     const tw = document.createElement("div"); tw.style.cssText = "display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
     const tamt = document.createElement("input"); tamt.type = "number"; tamt.placeholder = "Кол-во"; tamt.style.cssText = "width:90px;margin:0"; tamt.min = "1";
-    const tgo = document.createElement("button"); tgo.type = "button"; tgo.className = "pbtn"; tgo.textContent = "Перевести 🐾";
+    const tgo = document.createElement("button"); tgo.type = "button"; tgo.className = "pbtn"; tgo.textContent = "Перевести 🪙";
     tgo.onclick = async () => {
       const n = parseInt(tamt.value, 10);
-      if (!n || n < 1) { alert("Укажи количество панткоинов"); return; }
+      if (!n || n < 1) { alert("Укажи количество коинов"); return; }
       tgo.disabled = true;
       try {
         const mine = (await dbGet("coins/" + uid)) || 0, theirs = (await dbGet("coins/" + id)) || 0;
         coinsData[uid] = mine;
-        if (n > mine) { alert("Не хватает панткоинов. Твой баланс: 🐾 " + mine); return; }
-        if (!confirm("Перевести 🐾 " + n + " участнику " + nick + "?")) return;
+        if (n > mine) { alert("Не хватает коинов. Твой баланс: 🪙 " + mine); return; }
+        if (!confirm("Перевести 🪙 " + n + " участнику " + nick + "?")) return;
         const ok = await dbPatch({
           ["coins/" + uid]: mine - n, ["coins/" + id]: theirs + n,
-          ["inbox/" + id + "/" + mkKey()]: { text: "Тебе перевели 🐾 " + n + " панткоинов от " + me, ts: Date.now() }
+          ["inbox/" + id + "/" + mkKey()]: { text: "Тебе перевели 🪙 " + n + " коинов от " + me, ts: Date.now() }
         });
         if (!ok) { alert("Не удалось перевести"); return; }
-        coinsData[uid] = mine - n; coinsData[id] = theirs + n; coinV.textContent = "🐾 " + (theirs + n); tamt.value = "";
-        alert("Переведено 🐾 " + n + " → " + nick + ". Твой баланс: 🐾 " + (mine - n));
+        coinsData[uid] = mine - n; coinsData[id] = theirs + n; coinV.textContent = "🪙 " + (theirs + n); tamt.value = "";
+        alert("Переведено 🪙 " + n + " → " + nick + ". Твой баланс: 🪙 " + (mine - n));
       } catch (e) { alert("Не удалось перевести"); } finally { tgo.disabled = false; }
     };
     tw.append(tamt, tgo); box.appendChild(tw);
@@ -1641,6 +1717,9 @@ async function register() {
 }
 // команды 2.8: /кто
 async function command(t) {
+  if (await cmd32(t)) return true;
+  if (await cmd33(t)) return true;
+  { const c0 = t.toLowerCase().split(" ")[0]; if (c0 === "/веспер" || c0 === "/vesper") { const q = t.slice(c0.length).trim(); openThread({ k: "ai" }); if (q) askAi(q); return true; } }
   if (await newCmd(t)) return true;
   if (await adminCmd(t)) return true;
   if (t.toLowerCase().split(" ")[0] === "/кто") {
@@ -1648,7 +1727,7 @@ async function command(t) {
     localNotice(a.length ? "В сети сейчас (" + a.length + "): " + a.join(", ") : "Сейчас никого нет в сети");
     return true;
   }
-  if (t.toLowerCase().split(" ")[0] === "/помощь") { await command27(t); localNotice("Ещё: /кто — кто в сети, /рулетка — случайный участник онлайн, /обнять Имя, /мяу, /топ — богатейшие по панткоинам."); return true; }
+  if (t.toLowerCase().split(" ")[0] === "/помощь") { await command27(t); localNotice("Ещё: /кто — кто в сети, /рулетка — случайный участник онлайн, /обнять Имя, /мяу, /топ — богатейшие по коинам, /веспер вопрос — спросить Vesper AI, /кальк 2+2, /средний 5 4 5, /до 31.05, /факт, /комплимент Имя, /число, /кнб, /виселица, /рекорды, /викторина, /достижения, /жалоба текст, /дуэль. Ещё: /время, /конвертер, /процент, /пароль, /символы, /дата, /возраст, /секундомер, /напомни, /помодоро, /шаблон, /цитата, /экспорт, /сегодня, /оформление."); return true; }
   return command27(t);
 }
 (function () {
@@ -1785,7 +1864,7 @@ const GIFTS = [
   { id: "mellstroy", name: "Меллстройность", price: 50, desc: "Подтверждённый уровень меллстройности", icon: "crown" },
   { id: "gigachad", name: "Гигачад-печать", price: 50, desc: "Подтверждённая гигачадность", icon: "chad" },
   { id: "goldpaw", name: "Золотая лапа", price: 150, desc: "Редкий золотой титул", icon: "paw", limit: 5 },
-  { id: "blackpanther", name: "Чёрная пантера", price: 250, desc: "Легендарный титул", icon: "cat", limit: 3 },
+  { id: "blackpanther", name: "Чёрный бриллиант", price: 250, desc: "Легендарный титул", icon: "cat", limit: 3 },
   { id: "theme_unlock", name: "Секретная тема оформления", price: 80, desc: "Появится в списке тем" }
 ];
 const GIFT_ICONS = {
@@ -1804,13 +1883,13 @@ function giftBadge(x) {
   const e = equipData[x]; if (!e) return null;
   const g = GIFTS.find(q => q.id === e.id); if (!g) return null;
   const sp = document.createElement("span"); sp.className = "gbadge";
-  sp.textContent = "🐾 " + g.name + (e.n ? " №" + e.n : ""); sp.title = g.desc;
+  sp.textContent = "🎁 " + g.name + (e.n ? " №" + e.n : ""); sp.title = g.desc;
   return sp;
 }
 async function myGifts() { try { return (await dbGet("gifts/" + uid)) || {}; } catch (e) { return {}; } }
 async function openShop() {
   const inf = isMainAdmin();
-  $("giftbal").textContent = "Баланс: 🐾 " + (inf ? "∞" : (coinsData[uid] || 0));
+  $("giftbal").textContent = "Баланс: 🪙 " + (inf ? "∞" : (coinsData[uid] || 0));
   paintDaily();
   const owned = await myGifts();
   let sold = {}; try { sold = (await dbGet("giftsold")) || {}; } catch (e) {}
@@ -1820,7 +1899,7 @@ async function openShop() {
     const row = document.createElement("div"); row.className = "gitem";
     if (g.icon && GIFT_ICONS[g.icon]) { const ic = document.createElement("div"); ic.style.cssText = "width:36px;height:36px;color:var(--tx);flex:none"; ic.innerHTML = GIFT_ICONS[g.icon]; row.appendChild(ic); }
     const info = document.createElement("div"); info.className = "g";
-    const b = document.createElement("b"); b.textContent = g.name + " · 🐾 " + g.price;
+    const b = document.createElement("b"); b.textContent = g.name + " · 🪙 " + g.price;
     const sm = document.createElement("small");
     const paintSm = () => { sm.textContent = g.desc + (g.limit ? " · лимит: осталось " + Math.max(0, g.limit - cnt()) + " из " + g.limit : ""); };
     paintSm();
@@ -1835,8 +1914,8 @@ async function openShop() {
         try {
           let bal = coinsData[uid] || 0;
           if (!inf) {
-            bal = (await dbGet("coins/" + uid)) || 0; coinsData[uid] = bal; $("giftbal").textContent = "Баланс: 🐾 " + bal;
-            if (bal < g.price) { btn.disabled = false; alert("Не хватает панткоинов"); return; }
+            bal = (await dbGet("coins/" + uid)) || 0; coinsData[uid] = bal; $("giftbal").textContent = "Баланс: 🪙 " + bal;
+            if (bal < g.price) { btn.disabled = false; alert("Не хватает коинов"); return; }
           }
           if (g.limit) {
             const now = (await dbGet("giftsold/" + g.id)) || {};
@@ -1854,11 +1933,11 @@ async function openShop() {
               const back = { ["gifts/" + uid + "/" + g.id]: null, ["giftsold/" + g.id + "/" + uid]: null };
               if (!inf) back["coins/" + uid] = bal;
               await dbPatch(back); delete after[uid]; sold[g.id] = after; paintSm();
-              btn.textContent = "Распродано"; alert("Не успел: подарок только что разобрали. Панткоины возвращены."); return;
+              btn.textContent = "Распродано"; alert("Не успел: подарок только что разобрали. Коины возвращены."); return;
             }
             sold[g.id] = after; paintSm();
           }
-          coinsData[uid] = next; $("giftbal").textContent = "Баланс: 🐾 " + (inf ? "∞" : next);
+          coinsData[uid] = next; $("giftbal").textContent = "Баланс: 🪙 " + (inf ? "∞" : next);
           btn.textContent = "Куплено ✓"; row.classList.add("bought");
           if (g.id === "theme_unlock") { themeOwned = true; store.set("dp_thown", "1"); paintThemeBtn(); }
         } catch (e) { btn.disabled = false; }
@@ -1870,7 +1949,7 @@ async function openShop() {
 }
 $("giftbtn").onclick = openShop;
 $("giftx").onclick = () => $("gift").classList.add("hide");
-/* ===== розыгрыши панткоинов (запускает администратор) ===== */
+/* ===== розыгрыши коинов (запускает администратор) ===== */
 let gvCur = null;
 async function pollGv() {
   if (!me) return;
@@ -1880,7 +1959,7 @@ async function pollGv() {
     if (!gvCur || !gvCur.open) { $("gv").classList.add("hide"); return; }
     const ent = (await dbGet("giveaway_entries/" + gvCur.id)) || {};
     const joined = !!ent[uid];
-    $("gvtx").textContent = "🎁 Розыгрыш: 🐾 " + gvCur.prize + (gvCur.winners > 1 ? " каждому из " + gvCur.winners + " победителей" : "") + " · участников: " + Object.keys(ent).length;
+    $("gvtx").textContent = "🎁 Розыгрыш: 🪙 " + gvCur.prize + (gvCur.winners > 1 ? " каждому из " + gvCur.winners + " победителей" : "") + " · участников: " + Object.keys(ent).length;
     const bt = $("gvb");
     if (isMainAdmin()) bt.classList.add("hide");
     else { bt.classList.remove("hide"); bt.disabled = joined; bt.textContent = joined ? "Вы участвуете ✓" : "Участвовать"; }
@@ -1896,11 +1975,11 @@ $("gvb").onclick = async () => {
 $("gvstart").onclick = async () => {
   if (!isMainAdmin()) { alert("Розыгрыши запускает только главный админ"); return; }
   const prize = parseInt($("gvamt").value, 10), w = Math.max(1, parseInt($("gvwin").value, 10) || 1);
-  if (!prize || prize < 1) { alert("Укажи приз в панткоинах"); return; }
+  if (!prize || prize < 1) { alert("Укажи приз в коинах"); return; }
   const id = "g" + Date.now();
   try {
     await dbPatch({ giveaway: { id, prize, winners: w, by: me, ts: Date.now(), open: true } });
-    await postSys("🎁 " + me + " запускает розыгрыш: 🐾 " + prize + (w > 1 ? " каждому из " + w + " победителей" : "") + ". Нажми «Участвовать» в баннере вверху!");
+    await postSys("🎁 " + me + " запускает розыгрыш: 🪙 " + prize + (w > 1 ? " каждому из " + w + " победителей" : "") + ". Нажми «Участвовать» в баннере вверху!");
   } catch (e) { alert("Не удалось запустить розыгрыш"); return; }
   $("gvamt").value = ""; $("adp").classList.add("hide"); pollGv();
 };
@@ -1921,31 +2000,50 @@ $("gvdraw").onclick = async () => {
     for (const w of win) {
       const next = (coins[w] || 0) + g.prize;
       map["coins/" + w] = next; coinsData[w] = next;
-      map["inbox/" + w + "/" + mkKey()] = { text: "🎉 Ты выиграл в розыгрыше: 🐾 " + g.prize + " панткоинов!", ts: Date.now() };
+      map["inbox/" + w + "/" + mkKey()] = { text: "🎉 Ты выиграл в розыгрыше: 🪙 " + g.prize + " коинов!", ts: Date.now() };
     }
     await dbPatch(map);
-    await postSys("🎉 Итоги розыгрыша: " + names + " — 🐾 " + g.prize + (win.length > 1 ? " каждому" : "") + ". Поздравляем!");
+    await postSys("🎉 Итоги розыгрыша: " + names + " — 🪙 " + g.prize + (win.length > 1 ? " каждому" : "") + ". Поздравляем!");
     $("adp").classList.add("hide"); pollGv();
   } catch (e) { alert("Не удалось подвести итоги"); }
 };
 setInterval(pollGv, 12000); setTimeout(pollGv, 3500);
 
 /* ===== звонки и видеозвонки (WebRTC, сигнализация через базу) ===== */
-const ICE_CFG = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }] };
+const STUN_SERVERS = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
+let iceCache = null;
+async function iceCfg() {
+  const base = { iceServers: STUN_SERVERS, bundlePolicy: "max-bundle", iceCandidatePoolSize: 2 };
+  if (!TURN_ENDPOINT) return base;
+  if (iceCache && Date.now() - iceCache.t < 50 * 60000) return iceCache.cfg;
+  try {
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 4000);
+    const r = await fetch(TURN_ENDPOINT, { method: "POST", signal: ac.signal }); clearTimeout(to);
+    const j = await r.json(); let a = j.iceServers; a = Array.isArray(a) ? a : a ? [a] : [];
+    a = a.map(x => ({ ...x, urls: [].concat(x.urls).filter(u => !/:53(\?|$)/.test(u)) })).filter(x => x.urls.length);
+    if (!r.ok || !a.length) throw 0;
+    const cfg = { ...base, iceServers: [...STUN_SERVERS, ...a] }; iceCache = { t: Date.now(), cfg }; return cfg;
+  } catch (e) { return base; }
+}
+if (TURN_ENDPOINT) setTimeout(iceCfg, 4000);
+let wl = null;
+async function lockScreen() { try { if (navigator.wakeLock && !wl) { wl = await navigator.wakeLock.request("screen"); wl.addEventListener("release", () => { wl = null; }); } } catch (e) {} }
+function unlockScreen() { try { wl && wl.release(); } catch (e) {} wl = null; }
+document.addEventListener("visibilitychange", () => { if (call && document.visibilityState === "visible") lockScreen(); });
 let call = null, incoming = null, incTimer = null;
 function getMedia(video) {
   if (!navigator.mediaDevices || !window.RTCPeerConnection) return Promise.reject(new Error("nosupport"));
-  return navigator.mediaDevices.getUserMedia({ audio: true, video: video ? { facingMode: "user" } : false });
+  return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: video ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 } } : false });
 }
 function callStatus(t) { $("cst").textContent = t; }
 function showCallUi(c) {
   $("cnm").textContent = c.nick; $("call").classList.remove("hide");
-  $("lv").classList.toggle("hide", !c.video); $("ccam").classList.toggle("hide", !c.video);
+  $("lv").classList.toggle("hide", !c.video); $("ccam").classList.toggle("hide", !c.video); $("cflip").classList.toggle("hide", !c.video); lockScreen();
   $("lv").srcObject = c.video ? c.stream : null; $("cmute").textContent = "🎤"; $("ccam").textContent = "📷";
 }
 function endCallLocal(msg) {
   const c = call; if (!c) return; call = null;
-  clearTimeout(c.timer); clearInterval(c.clock);
+  clearTimeout(c.timer); clearTimeout(c.dc); clearInterval(c.clock); unlockScreen();
   try { c.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   try { c.pc.close(); } catch (e) {}
   $("rv").srcObject = null; $("lv").srcObject = null;
@@ -1959,8 +2057,12 @@ function wirePc(c) {
   pc.ontrack = e => { $("rv").srcObject = e.streams[0]; $("rv").play().catch(() => {}); };
   pc.onconnectionstatechange = () => {
     if (call !== c) return;
-    if (pc.connectionState === "connected") {
-      c.t1 = Date.now(); clearInterval(c.clock);
+    if (pc.connectionState !== "disconnected") clearTimeout(c.dc);
+    if (pc.connectionState === "disconnected") {
+      callStatus("Связь пропала, пробуем восстановить…"); clearTimeout(c.dc);
+      c.dc = setTimeout(() => { if (call === c && pc.connectionState !== "connected") hangup("Связь потеряна"); }, 15000);
+    } else if (pc.connectionState === "connected") {
+      c.t1 = c.t1 || Date.now(); achGive("call"); clearInterval(c.clock);
       c.clock = setInterval(() => { const sec = Math.floor((Date.now() - c.t1) / 1000); callStatus("Соединено · " + String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0")); }, 1000);
     } else if (pc.connectionState === "failed") { hangup("Не удалось соединиться (сеть блокирует прямое соединение)"); }
   };
@@ -1987,7 +2089,7 @@ async function startCall(video) {
   if (call || cur.k !== "dm") return;
   const peer = cur.peer, pnick = cur.nick;
   let stream; try { stream = await getMedia(video); } catch (e) { alert("Нет доступа к микрофону" + (video ? "/камере" : "") + " или браузер не поддерживает звонки"); return; }
-  const id = mkKey(), pc = new RTCPeerConnection(ICE_CFG);
+  const id = mkKey(), pc = new RTCPeerConnection(await iceCfg());
   const c = call = { id, peer, nick: pnick, pc, stream, role: "caller", video: !!video, seen: {}, t0: Date.now() };
   stream.getTracks().forEach(t => pc.addTrack(t, stream));
   wirePc(c); showCallUi(c); callStatus("Вызов…");
@@ -2026,7 +2128,7 @@ $("cacc").onclick = async () => {
   try {
     const off = await dbGet("callsig/" + inv.id + "/offer");
     if (!off || !off.sdp) throw 0;
-    const pc = new RTCPeerConnection(ICE_CFG);
+    const pc = new RTCPeerConnection(await iceCfg());
     const c = call = { id: inv.id, peer: inv.from, nick: String(inv.nick || "").slice(0, 40), pc, stream, role: "callee", video: !!inv.video, seen: {}, t0: Date.now() };
     stream.getTracks().forEach(t => pc.addTrack(t, stream));
     wirePc(c); showCallUi(c); callStatus("Соединение…");
@@ -2036,6 +2138,19 @@ $("cacc").onclick = async () => {
     callPoll();
   } catch (e) { try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} if (call) endCallLocal("Не удалось принять звонок"); else $("call").classList.add("hide"); }
 };
+$("cflip").onclick = async () => {
+  const c = call; if (!c || !c.video) return;
+  const prev = c.facing || "user", next = prev === "user" ? "environment" : "user";
+  const get = f => navigator.mediaDevices.getUserMedia({ video: { facingMode: f, width: { ideal: 640 }, height: { ideal: 480 } } });
+  const old = c.stream.getVideoTracks()[0]; if (old) old.stop();
+  try {
+    let ns, face = next; try { ns = await get(next); } catch (e) { ns = await get(prev); face = prev; }
+    const nt = ns.getVideoTracks()[0], snd = c.pc.getSenders().find(x => x.track && x.track.kind === "video" || x.track === null);
+    if (snd) await snd.replaceTrack(nt);
+    if (old) c.stream.removeTrack(old);
+    c.stream.addTrack(nt); c.facing = face; $("lv").srcObject = c.stream; $("ccam").textContent = "📷";
+  } catch (e) { callStatus("Не удалось переключить камеру"); }
+};
 $("callA").onclick = () => startCall(false);
 $("callV").onclick = () => startCall(true);
 $("cend").onclick = () => hangup();
@@ -2044,7 +2159,7 @@ $("ccam").onclick = () => { if (!call) return; const t = call.stream.getVideoTra
 setInterval(incPoll, 2500);
 
 /* ===== бегущая строка новостей ===== */
-const TICK_FIXED = "Масштабные обновления 3.0 и 3.1 вышли";
+const TICK_FIXED = "Вышло обновление 3.2: Vesper AI — умный помощник в чате";
 let tickSig = "";
 function renderTicker() {
   const inn = $("tickin"); if (!inn) return;
@@ -2072,7 +2187,7 @@ $("tkclr").onclick = async () => {
 };
 
 
-/* ===== 3.1: бонус, дни рождения, пантера дня, команды ===== */
+/* ===== 3.1: бонус, дни рождения, участник дня, команды ===== */
 const dayStr = d => { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function parseBd(v) {
   const m = /^(\d{1,2})[.\/-](\d{1,2})$/.exec(String(v || "").trim()); if (!m) return "";
@@ -2088,7 +2203,7 @@ async function paintDaily() {
     if (d.d === today) { b.textContent = "🎁 Бонус получен · серия " + (d.s || 1) + " дн."; return; }
     const y = new Date(); y.setDate(y.getDate() - 1);
     const streak = d.d === dayStr(y) ? (d.s || 0) + 1 : 1, reward = 10 + Math.min(streak - 1, 5);
-    b.textContent = "🎁 Забрать бонус: +" + reward + " 🐾"; b.disabled = false;
+    b.textContent = "🎁 Забрать бонус: +" + reward + " 🪙"; b.disabled = false;
     b.onclick = async () => {
       b.disabled = true;
       try {
@@ -2096,7 +2211,7 @@ async function paintDaily() {
         if (fresh.d === today) { paintDaily(); return; }
         const next = cash + reward;
         if (!(await dbPatch({ ["coins/" + uid]: next, ["daily/" + uid]: { d: today, s: streak } }))) throw 0;
-        coinsData[uid] = next; $("giftbal").textContent = "Баланс: 🐾 " + next; paintDaily();
+        coinsData[uid] = next; $("giftbal").textContent = "Баланс: 🪙 " + next; paintDaily();
       } catch (e) { b.disabled = false; }
     };
   } catch (e) { b.textContent = "🎁 Бонус сейчас недоступен"; }
@@ -2111,11 +2226,11 @@ function decorateMembers() {
   const ent = Object.entries(users || {}).filter(([, u]) => u && u.nick); if (!ent.length) return;
   const today = dayStr(), md = today.slice(5), lines = [];
   const ids = ent.map(([id]) => id).sort(); let h = 0; for (const ch of today) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  lines.push("🐾 Пантера дня: " + users[ids[h % ids.length]].nick);
+  lines.push("🌟 Участник дня: " + users[ids[h % ids.length]].nick);
   const bd = ent.filter(([id]) => (profiles[id] || {}).bd === md).map(([, u]) => u.nick);
   if (bd.length) lines.push("🎂 Сегодня день рождения: " + bd.join(", "));
   const top = topCoins(3);
-  if (top.length) lines.push("🏆 Топ панткоинов: " + top.map((x, i) => (i + 1) + ". " + x[0] + " — " + x[1]).join(" · "));
+  if (top.length) lines.push("🏆 Топ коинов: " + top.map((x, i) => (i + 1) + ". " + x[0] + " — " + x[1]).join(" · "));
   const d = document.createElement("div"); d.id = "mtop"; d.style.cssText = "padding:10px 16px;border-bottom:1px solid var(--line);font:13px/1.6 var(--sans)";
   for (const l of lines) { const r = document.createElement("div"); r.textContent = l; d.appendChild(r); }
   box.insertBefore(d, box.firstChild);
@@ -2124,7 +2239,7 @@ function decorateMembers() {
 async function newCmd(t) {
   const c = t.toLowerCase().split(" ")[0], rest = t.slice(c.length).trim();
   if (!["/рулетка", "/обнять", "/мяу", "/топ"].includes(c)) return false;
-  if (c === "/топ") { const tp = topCoins(5); localNotice(tp.length ? "🏆 Топ панткоинов: " + tp.map((x, i) => (i + 1) + ". " + x[0] + " — " + x[1]).join("; ") : "Пока ни у кого нет панткоинов"); return true; }
+  if (c === "/топ") { const tp = topCoins(5); localNotice(tp.length ? "🏆 Топ коинов: " + tp.map((x, i) => (i + 1) + ". " + x[0] + " — " + x[1]).join("; ") : "Пока ни у кого нет коинов"); return true; }
   if (cur.k !== "group") { localNotice("Эта команда работает в общем чате"); return true; }
   if (c === "/рулетка") {
     const a = Object.values(users || {}).filter(u => u && u.nick && online(u)).map(u => u.nick);
@@ -2133,7 +2248,7 @@ async function newCmd(t) {
   } else if (c === "/обнять") {
     if (!rest) { localNotice("Использование: /обнять Имя"); return true; }
     await postSys("🤗 " + me + " обнял(а) " + rest.slice(0, 30));
-  } else await postSys("🐾 " + me + ": мяу!");
+  } else await postSys("😺 " + me + ": мяу!");
   return true;
 }
 
@@ -2352,6 +2467,593 @@ $("ln").onkeydown = e => { if (e.key === "Enter") register(); };
 $("out").onclick = leave;
 if (consentOk()) loadFonts();
 if (store.get("dp_ok") === CODE_HASH) { if (!consentOk()) showConsent(); else if (store.get("dp_nick")) enter(store.get("dp_nick")); else showReg(); }
+
+/* ===== 3.2: Vesper AI ===== */
+const AI_CTX = 8, AI_COOLDOWN = 4000, AI_DAILY = 40;
+let aiBusy = false, aiLast = 0;
+const aiHKey = () => "dp_ai_" + uid, aiDKey = () => "dp_aid_" + uid;
+function aiLoad() { try { const a = JSON.parse(store.get(aiHKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function aiSave(a) { store.set(aiHKey(), JSON.stringify(a.slice(-40))); }
+function renderAi() {
+  const box = $("msgs"); box.textContent = "";
+  const w = document.createElement("div"); w.className = "sys w";
+  w.textContent = AI_ENDPOINT ? "✨ Vesper AI — помощник по учёбе. Он может ошибаться, важное проверяй. Не пиши ему пароли, адрес, телефон и другие личные данные. Переписка хранится только на этом устройстве." : "✨ Vesper AI пока не подключён: администратору нужно указать AI_ENDPOINT в index.html.";
+  box.appendChild(w);
+  for (const m of aiLoad()) {
+    const d = document.createElement("div"); d.className = "m " + (m.r === "u" ? "me" : "ai");
+    const n = document.createElement("div"); n.className = "n"; n.textContent = m.r === "u" ? me : "✨ Vesper AI";
+    const t = document.createElement("div"); t.className = "aitx"; if (m.r === "u") t.textContent = m.t; else aiRich(t, m.t);
+    d.append(n, t); box.appendChild(d);
+  }
+  if (AI_ENDPOINT && !aiLoad().length) {
+    const c = document.createElement("div"); c.className = "aic";
+    for (const [l, pr] of [["📖 Объясни тему", "Объясни простыми словами: "], ["🧮 Помоги с задачей", "Помоги разобраться с задачей: "], ["💡 Идея для проекта", "Придумай идею для проекта про "], ["🧪 Тест по моему ДЗ", "Сделай мини-тест из 3 вопросов по моему домашнему заданию"]]) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.onclick = () => { $("tx").value = pr; $("tx").focus(); }; c.appendChild(b);
+    }
+    box.appendChild(c);
+  }
+  if (aiBusy) { const d = document.createElement("div"); d.className = "sys dots32"; d.textContent = "Vesper думает"; box.appendChild(d); }
+  box.scrollTop = box.scrollHeight;
+}
+async function askAi(q) {
+  q = String(q).slice(0, 500);
+  if (!AI_ENDPOINT) { renderAi(); return; }
+  if (aiBusy) { localNotice("Vesper ещё отвечает, подожди секунду"); $("tx").value = q; return; }
+  if (Date.now() - aiLast < AI_COOLDOWN) { localNotice("Не так быстро: подожди пару секунд"); $("tx").value = q; return; }
+  let day = {}; try { day = JSON.parse(store.get(aiDKey()) || "{}"); } catch (e) {}
+  const today = dayStr(); if (day.d !== today) day = { d: today, n: 0 };
+  if (day.n >= AI_DAILY) { localNotice("На сегодня лимит вопросов Vesper AI исчерпан (" + AI_DAILY + "). Попробуй завтра."); $("tx").value = q; return; }
+  const hist = aiLoad(); hist.push({ r: "u", t: q }); aiSave(hist);
+  aiBusy = true; aiLast = Date.now(); day.n++; store.set(aiDKey(), JSON.stringify(day));
+  if (cur.k === "ai") renderAi();
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000); let failed = false;
+  try {
+    let ctx = hist.slice(-AI_CTX).map(m => ({ role: m.r === "u" ? "user" : "assistant", content: m.t }));
+    while (ctx.length && ctx[0].role !== "user") ctx.shift();
+    const r = await fetch(AI_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: ctx, context: aiContext() }), signal: ac.signal });
+    const j = await r.json();
+    if (!r.ok || typeof j.text !== "string" || !j.text.trim()) throw 0;
+    hist.push({ r: "a", t: j.text.trim().slice(0, 2000) }); aiSave(hist); achGive("ai");
+  } catch (e) {
+    hist.pop(); aiSave(hist); day.n--; store.set(aiDKey(), JSON.stringify(day));
+    failed = true;
+  } finally {
+    clearTimeout(to); aiBusy = false;
+    if (cur.k === "ai") { renderAi(); if (failed) { $("tx").value = q; localNotice("Vesper AI сейчас недоступен. Попробуй чуть позже."); } }
+  }
+}
+$("aib").onclick = () => openThread({ k: "ai" });
+$("nws").onclick = () => $("news").classList.remove("hide");
+$("aiclr").onclick = () => { if (confirm("Очистить переписку с Vesper AI на этом устройстве?")) { aiSave([]); renderAi(); } };
+
+/* ===== 3.2: новые команды ===== */
+const pl32 = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
+const FACTS32 = ["Мёд не портится: в гробницах Египта находили съедобный мёд возрастом в тысячи лет.", "У осьминога три сердца.", "Венера вращается в обратную сторону по сравнению с большинством планет.", "Банан — это ягода, а клубника — нет.", "Молния нагревает воздух вокруг себя сильнее, чем поверхность Солнца.", "Сердце креветки находится в голове.", "Летом Эйфелева башня становится выше на несколько сантиметров: металл расширяется от жары.", "Свет от Солнца добирается до Земли примерно за 8 минут.", "У жирафа и человека одинаковое число шейных позвонков — семь.", "Самая большая пустыня на Земле — Антарктида.", "Вомбаты оставляют кубические какашки.", "Кошки спят больше половины своей жизни."];
+const COMPL32 = ["Ты классный человек и хороший друг!", "С тобой в классе веселее.", "У тебя отличные идеи!", "Ты умеешь поддержать, это ценно.", "Ты сегодня просто молодец!", "Спасибо, что ты в нашем классе."];
+function calc32(src) {
+  const s = src.replace(/,/g, ".").replace(/[×х]/g, "*").replace(/[÷:]/g, "/").replace(/\s+/g, ""); let i = 0;
+  if (!s || !/^[0-9+\-*\/^().]+$/.test(s)) throw 0;
+  const num = () => { const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+  const atom = () => { if (s[i] === "(") { i++; const v = add(); if (s[i++] !== ")") throw 0; return v; } if (s[i] === "-") { i++; return -atom(); } return num(); };
+  const pow = () => { const b = atom(); if (s[i] === "^") { i++; return Math.pow(b, pow()); } return b; };
+  const mul = () => { let v = pow(); while (s[i] === "*" || s[i] === "/") { const o = s[i++], r = pow(); v = o === "*" ? v * r : v / r; } return v; };
+  const add = () => { let v = mul(); while (s[i] === "+" || s[i] === "-") { const o = s[i++], r = mul(); v = o === "+" ? v + r : v - r; } return v; };
+  const v = add(); if (i !== s.length || !isFinite(v)) throw 0; return Math.round(v * 1e9) / 1e9;
+}
+async function cmd32(t) {
+  const c = t.toLowerCase().split(" ")[0], rest = t.slice(c.length).trim();
+  if (!["/кальк", "/средний", "/до", "/факт", "/комплимент", "/число", "/ч", "/викторина", "/достижения", "/прочитали", "/кнб", "/виселица", "/б", "/рекорды", "/жалоба", "/жалобы", "/дуэль", "/оформление"].includes(c)) return false;
+  const say = txt => cur.k === "group" ? postSys(txt) : Promise.resolve(localNotice(txt));
+  if (c === "/кальк") {
+    try { localNotice(rest + " = " + calc32(rest)); } catch (e) { localNotice("Не получилось посчитать. Пример: /кальк (2+3)*4"); }
+  } else if (c === "/средний") {
+    const g = rest.split(/[\s,;]+/).map(Number).filter(x => x >= 1 && x <= 5);
+    if (!g.length) { localNotice("Пример: /средний 5 4 5 3 — напиши свои оценки через пробел"); return true; }
+    const sum = g.reduce((a, b) => a + b, 0), k = g.length, avg = sum / k;
+    let r = "Средний балл: " + (Math.round(avg * 100) / 100) + " (оценок: " + k + "). ";
+    if (avg >= 4.5) r += "Уже выходит «5» — так держать!";
+    else { const n = Math.ceil(9 * k - 2 * sum); r += "Чтобы вышла «5», нужно ещё " + n + " " + pl32(n, "пятёрка", "пятёрки", "пятёрок") + " подряд."; }
+    localNotice(r);
+  } else if (c === "/до") {
+    const m = /^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/.exec(rest);
+    if (!m) { localNotice("Пример: /до 31.05 или /до 01.09.2027"); return true; }
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let y = m[3] ? +m[3] : today.getFullYear(), d = new Date(y, +m[2] - 1, +m[1]);
+    if (!m[3] && d < today) d = new Date(y + 1, +m[2] - 1, +m[1]);
+    const n = Math.round((d - today) / 864e5);
+    localNotice(n === 0 ? "Это уже сегодня! 🎉" : n < 0 ? "Эта дата уже прошла" : "До " + rest + " осталось " + n + " " + pl32(n, "день", "дня", "дней"));
+  } else if (c === "/число") {
+    numGame = { n: 1 + Math.floor(Math.random() * 100), tries: 0 };
+    localNotice("🎯 Я загадал число от 1 до 100. Пиши: /ч 50. Угадаешь за 7 попыток или быстрее — получишь награду!");
+  } else if (c === "/ч") {
+    const n = parseInt(rest, 10);
+    if (!numGame) localNotice("Сначала начни игру: /число");
+    else if (!(n >= 1 && n <= 100)) localNotice("Напиши число от 1 до 100, например: /ч 50");
+    else { numGame.tries++; if (n === numGame.n) { localNotice("🎉 Угадал(а) с " + numGame.tries + "-й попытки!"); if (numGame.tries <= 7) achGive("game"); winGame(); numGame = null; } else localNotice(n < numGame.n ? "Моё число больше ⬆️" : "Моё число меньше ⬇️"); }
+  } else if (c === "/викторина") {
+    openThread({ k: "ai" }); askAi("Задай мне один вопрос викторины для 6 класса (любой школьный предмет) с тремя вариантами ответа. Подожди моего ответа, потом скажи, прав ли я.");
+  } else if (c === "/достижения") {
+    showAch();
+  } else if (c === "/прочитали") {
+    if (!isAdmin()) { localNotice("Эта команда только для админа"); return true; }
+    const a = await dbGet("announce"); if (!a || !a.text) { localNotice("Сейчас нет объявления"); return true; }
+    const r = (await dbGet("annread")) || {}, n = Object.values(r).filter(v => v === a.ts).length, tot = Object.keys(users).length;
+    localNotice("📢 Прочитали объявление: " + n + (tot ? " из " + tot : ""));
+  } else if (c === "/кнб") {
+    const o = ["камень", "ножницы", "бумага"], u = rest ? o.findIndex(x => x.startsWith(rest.toLowerCase().slice(0, 3))) : -1;
+    if (u < 0) { localNotice("Пример: /кнб камень (или ножницы, бумага)"); return true; }
+    const b = Math.floor(Math.random() * 3), r = u === b ? "Ничья 🤝" : (u - b + 3) % 3 === 2 ? "Ты выиграл(а)! 🎉" : "Я выиграл 😎";
+    localNotice("Ты: " + o[u] + " · Я: " + o[b] + " — " + r); if ((u - b + 3) % 3 === 2) winGame();
+  } else if (c === "/виселица") {
+    kg = { w: WORDS32[Math.floor(Math.random() * WORDS32.length)], got: [], miss: 0 };
+    localNotice("🔤 Угадай слово: " + kgMask() + ". Буква — командой /б а. Ошибиться можно 6 раз.");
+  } else if (c === "/б") {
+    const l = rest.toLowerCase().slice(0, 1);
+    if (!kg) localNotice("Сначала начни игру: /виселица");
+    else if (!/[а-яё]/.test(l)) localNotice("Напиши одну русскую букву, например: /б а");
+    else if (kg.got.includes(l)) localNotice("Эта буква уже была");
+    else {
+      kg.got.push(l); if (!kg.w.includes(l)) kg.miss++;
+      if (!kgMask().includes("_")) { localNotice("🎉 Слово «" + kg.w + "»! Ошибок: " + kg.miss); winGame(); kg = null; }
+      else if (kg.miss >= 6) { localNotice("😿 Не вышло. Слово было «" + kg.w + "»"); kg = null; }
+      else localNotice(kgMask() + " · ошибок: " + kg.miss + "/6");
+    }
+  } else if (c === "/рекорды") {
+    const g = (await dbGet("gscore")) || {}, top = Object.values(g).filter(x => x && x.n).sort((a, b) => b.p - a.p).slice(0, 5);
+    localNotice(top.length ? "🏆 Рекорды игр: " + top.map((x, i) => (i + 1) + ". " + x.n + " — " + x.p).join(" · ") : "Пока никто не выиграл. Начни: /число, /кнб или /виселица");
+  } else if (c === "/жалоба") {
+    if (!rest) { localNotice("Напиши, что случилось: /жалоба текст"); return true; }
+    const ok = await dbPatch({ ["reports/" + mkKey()]: { n: me, u: uid, t: rest.slice(0, 300), ts: Date.now(), c: cur.k } });
+    localNotice(ok ? "Спасибо, жалоба отправлена админу" : "Не получилось отправить, попробуй позже");
+  } else if (c === "/жалобы") {
+    if (!isAdmin()) { localNotice("Эта команда только для админа"); return true; }
+    const r = Object.values((await dbGet("reports")) || {}).sort((a, b) => b.ts - a.ts).slice(0, 5);
+    localNotice(r.length ? "🚩 Жалобы: " + r.map(x => x.n + ": " + x.t).join(" · ") : "Жалоб нет");
+  } else if (c === "/оформление") {
+    openCz();
+  } else if (c === "/дуэль") {
+    openDuel();
+  } else if (c === "/факт") {
+    await say("💡 Факт: " + FACTS32[Math.floor(Math.random() * FACTS32.length)]);
+  } else {
+    if (!rest) { localNotice("Использование: /комплимент Имя"); return true; }
+    await say("💛 " + me + " → " + rest.slice(0, 30) + ": " + COMPL32[Math.floor(Math.random() * COMPL32.length)]);
+  }
+  return true;
+}
+
+/* ===== 3.2: достижения, заставка, «новое» у общего чата ===== */
+var numGame = null, grpNew = false, grpTs = 0, grpTail = null, achData = null;   // var: список чатов рисуется раньше этого блока
+const ACH = { first: ["✍️ Первое слово", "Отправь первое сообщение", 10], talk: ["💬 Болтун", "Отправь 50 сообщений", 30], call: ["📞 Первый звонок", "Дозвонись до одноклассника", 20], ai: ["✨ Знакомство с ИИ", "Задай вопрос Vesper AI", 15], streak: ["🔥 Огонёк", "Заходи в чат 3 дня подряд", 25], game: ["🎯 Угадайка", "Угадай число за 7 попыток", 15], champ: ["👑 Чемпион", "Выиграй 3 игры", 30] };
+function toast32(t) { if (t[0] === "🏆") confetti32(); const o = $("tst32"); if (o) o.remove(); const d = document.createElement("div"); d.id = "tst32"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+async function achLoad() { try { achData = (await dbGet("ach/" + uid)) || {}; } catch (e) { achData = null; } }
+async function achGive(id) {
+  if (!me || !ACH[id]) return;
+  if (!achData) await achLoad();
+  if (!achData || achData[id]) return;
+  achData[id] = 1;
+  try {
+    const cash = (await dbGet("coins/" + uid)) || 0, next = cash + ACH[id][2];
+    if (!(await dbPatch({ ["ach/" + uid + "/" + id]: Date.now(), ["coins/" + uid]: next }))) throw 0;
+    coinsData[uid] = next; toast32("🏆 " + ACH[id][0] + " · +" + ACH[id][2] + " 🪙");
+  } catch (e) { delete achData[id]; }
+}
+async function showAch() {
+  if (!achData) await achLoad();
+  alert("🏆 Достижения\n\n" + Object.entries(ACH).map(([k, v]) => (achData && achData[k] ? "✅ " : "⬜ ") + v[0] + " — " + v[1] + " (+" + v[2] + " 🪙)").join("\n"));
+}
+$("ach32").onclick = showAch;
+let lastTx = ""; $("tx").addEventListener("input", () => { lastTx = $("tx").value; });
+$("f").addEventListener("submit", () => {
+  const t = lastTx.trim(); lastTx = ""; if (!t || t[0] === "/" || cur.k === "ai") return;
+  const n = (+store.get("dp_ach_n") || 0) + 1; store.set("dp_ach_n", String(n)); achGive("first"); if (n >= 50) achGive("talk");
+});
+function hwSoon() {
+  const today = new Date(); today.setHours(0, 0, 0, 0); let n = 0;
+  for (const [k, h] of Object.entries(hwData || {})) {
+    if (!h || !h.due || store.get("dp_hd_" + k) === "1") continue;
+    const diff = Math.round((new Date(h.due + "T00:00:00") - today) / 86400000); if (diff === 0 || diff === 1) n++;
+  }
+  return n;
+}
+if (!rd("group")) store.set("dp_r_group", String(Date.now()));
+async function grpWatch() {
+  if (!me || document.hidden) return;
+  try {
+    if (view === "chat" && cur.k === "group") { store.set("dp_r_group", String(Date.now())); if (grpNew) { grpNew = false; } return; }
+    const q = await dbGet("messages", 1); if (!q) return;
+    const k = Object.keys(q).sort().pop(), m = q[k] || {}; grpTs = m.ts || 0;
+    const nw = !!m.ts && m.ts > rd("group") && m.uid !== uid;
+    if (nw !== grpNew || k !== grpTail) { grpNew = nw; grpTail = k; if (view === "dms") renderDmList(); }
+  } catch (e) {}
+}
+setInterval(grpWatch, 7000);
+function tabMarks() {
+  const g = document.querySelector('#tabs [data-t="group"]'), h = document.querySelector('#tabs [data-t="hw"]'), n = hwSoon();
+  if (g) g.textContent = "Общий чат" + (grpNew ? " •" : ""); if (h) h.textContent = "ДЗ" + (n ? " (" + n + ")" : "");
+}
+setInterval(tabMarks, 3000); $("more32").onclick = () => setView("settings");
+async function dayHook() {
+  if (!me) return;
+  const d = dayStr(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+  if (store.get("dp_st_d") !== d) { const n = store.get("dp_st_d") === dayStr(y) ? (+store.get("dp_st_n") || 0) + 1 : 1; store.set("dp_st_d", d); store.set("dp_st_n", String(n)); }
+  if ((+store.get("dp_st_n") || 0) >= 3) achGive("streak");
+}
+$("annx").addEventListener("click", () => { const ts = +$("ann").dataset.ts; if (ts && uid) { try { dbPatch({ ["annread/" + uid]: ts }); } catch (e) {} } });
+function splash32() {
+  const o = document.createElement("div"); o.id = "sp32";
+  o.innerHTML = '<div class="bx"><div style="font-size:54px">✨</div><h1>Vesper 3.2</h1><p>Знакомься: <b>Vesper AI</b> — помощник по учёбе прямо в чате. А ещё достижения, игры и новое меню.</p></div>';
+  const bx = o.firstChild, go = document.createElement("button"), later = document.createElement("button");
+  go.type = later.type = "button"; go.textContent = "✨ Познакомиться с Vesper AI"; later.textContent = "Позже"; later.className = "g";
+  const close = () => { store.set("dp_seen32", "1"); o.remove(); };
+  go.onclick = () => { close(); openThread({ k: "ai" }); }; later.onclick = close;
+  bx.append(go, later); document.body.appendChild(o);
+}
+setInterval(() => { if (me && !$("app").classList.contains("hide") && !$("sp32") && store.get("dp_seen32") !== "1") splash32(); }, 1500);
+setTimeout(dayHook, 5000); setInterval(dayHook, 3600000);
+
+/* ===== 3.2: игры, анимации, порядок, умный Vesper AI ===== */
+var kg = null;
+const WORDS32 = ["школа", "учитель", "тетрадь", "каникулы", "математика", "география", "алгебра", "планета", "космос", "компьютер", "библиотека", "перемена", "портфель", "линейка", "история", "природа", "музыка", "дружба", "спорт", "приключение"];
+const kgMask = () => kg.w.split("").map(ch => kg.got.includes(ch) ? ch : "_").join(" ");
+function winGame() {
+  const w = (+store.get("dp_wins") || 0) + 1; store.set("dp_wins", String(w)); if (w >= 3) achGive("champ");
+  if (uid) dbGet("gscore/" + uid).then(o => dbPatch({ ["gscore/" + uid]: { n: me, p: ((o && o.p) || 0) + 1 } })).catch(() => {});
+  confetti32();
+}
+function confetti32() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const E = ["🎉", "✨", "⭐", "🪙", "🏆"];
+  for (let i = 0; i < 26; i++) { const sp = document.createElement("span"); sp.className = "cf32"; sp.textContent = E[i % E.length]; sp.style.left = Math.random() * 96 + "vw"; sp.style.animationDelay = Math.random() * 0.8 + "s"; document.body.appendChild(sp); setTimeout(() => sp.remove(), 3400); }
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }));
+function aiRich(el, text) {
+  el.textContent = "";
+  String(text).split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/).forEach(p => {
+    if (!p) return; let n;
+    if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) { n = document.createElement("b"); n.textContent = p.slice(2, -2); }
+    else if (p.length > 2 && p[0] === "`" && p.endsWith("`")) { n = document.createElement("code"); n.textContent = p.slice(1, -1); }
+    else n = document.createTextNode(p);
+    el.appendChild(n);
+  });
+}
+function aiContext() {
+  const items = [];
+  for (const [k, h] of Object.entries(hwData || {})) { if (!h || store.get("dp_hd_" + k) === "1") continue; items.push((h.subj || "") + ": " + String(h.text || "").slice(0, 80) + (h.due ? " (срок " + h.due + ")" : "")); }
+  return ("Сегодня " + dayStr(new Date()) + ". Домашка класса, которую ученик ещё не отметил: " + (items.slice(0, 6).join("; ") || "нет")).slice(0, 700);
+}
+// Порядок: ночной режим общего чата (null — выключить) и защита от флуда. Админ не ограничивается.
+const QUIET_HOURS = [22, 7];
+let sendLog = [];
+$("f").addEventListener("submit", e => {
+  if (!me || isAdmin() || cur.k === "ai" || cur.k === "service") return;
+  const t = $("tx").value.trim(); if (!t || t[0] === "/") return;
+  const h = new Date().getHours();
+  if (QUIET_HOURS && cur.k === "group" && (h >= QUIET_HOURS[0] || h < QUIET_HOURS[1])) { e.preventDefault(); e.stopImmediatePropagation(); toast32("🌙 Ночью общий чат отдыхает: пиши с " + QUIET_HOURS[1] + ":00"); return; }
+  const now = Date.now(); sendLog = sendLog.filter(x => now - x < 8000);
+  if (sendLog.length >= 5) { e.preventDefault(); e.stopImmediatePropagation(); toast32("Не так быстро: подожди пару секунд"); return; }
+  sendLog.push(now);
+}, true);
+
+/* ===== 3.2: приватность — замок, блокнот, статистика ===== */
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const hasLock = () => !!store.get("dp_lk_hash");
+let pinKey = null, bgAt = 0, lkFails = 0, lkUntil = 0;
+async function pinHash(pin, salt) { return b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pin))); }
+async function pinKeyFrom(pin, salt) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(salt), iterations: 150000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function encNote(key, text) { const iv = crypto.getRandomValues(new Uint8Array(12)); return JSON.stringify({ iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text))) }); }
+async function decNote(key, raw) { const o = JSON.parse(raw); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, key, unb64(o.ct))); }
+function ovl32(html) { const o = document.createElement("div"); o.className = "ovl32"; o.innerHTML = '<div class="bx">' + html + '</div>'; document.body.appendChild(o); return o; }
+function lockShow() {
+  if ($("lk32") || !hasLock()) return;
+  const o = ovl32('<div style="font-size:48px">🔒</div><h1>Vesper</h1><p>Введи PIN, чтобы открыть чат</p><input type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN"><button type="button" class="go">Открыть</button><button type="button" class="g fg">Забыл PIN — выйти</button>');
+  o.id = "lk32"; const inp = o.querySelector("input"), p = o.querySelector("p");
+  const go = async () => {
+    if (Date.now() < lkUntil) { p.textContent = "Подожди " + Math.ceil((lkUntil - Date.now()) / 1000) + " сек."; return; }
+    const salt = store.get("dp_lk_salt");
+    if ((await pinHash(inp.value, salt)) === store.get("dp_lk_hash")) { pinKey = await pinKeyFrom(inp.value, salt); lkFails = 0; o.remove(); }
+    else { lkFails++; inp.value = ""; if (lkFails >= 5) { lkUntil = Date.now() + 30000; lkFails = 0; p.textContent = "Слишком много попыток. Подожди 30 сек."; } else p.textContent = "Неверный PIN"; }
+  };
+  o.querySelector(".go").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  o.querySelector(".fg").onclick = () => {
+    if (!confirm("Выйти из Vesper на этом телефоне? Личный блокнот на нём будет удалён.")) return;
+    Object.keys(localStorage).filter(k => /^dp_(lk|note)/.test(k)).forEach(k => localStorage.removeItem(k)); wipeLocal(); location.reload();
+  };
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) bgAt = Date.now(); else if (hasLock() && !call && Date.now() - bgAt > 60000) { pinKey = null; lockShow(); } });
+$("lck32").onclick = async () => {
+  if (!window.crypto || !crypto.subtle) { toast32("На этом телефоне замок недоступен"); return; }
+  const ask = t => { const v = prompt(t); return v === null ? null : v.trim(); };
+  if (!hasLock()) {
+    const a = ask("Придумай PIN из 4–8 цифр. Это защита от любопытных, а не от хакеров."); if (a === null) return;
+    if (!/^\d{4,8}$/.test(a)) { toast32("PIN — от 4 до 8 цифр"); return; }
+    if (ask("Повтори PIN") !== a) { toast32("PIN не совпал"); return; }
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    store.set("dp_lk_salt", salt); store.set("dp_lk_hash", await pinHash(a, salt)); pinKey = await pinKeyFrom(a, salt); toast32("🔒 Замок включён");
+  } else {
+    const cur0 = ask("Введи текущий PIN"); if (cur0 === null) return;
+    const salt = store.get("dp_lk_salt");
+    if ((await pinHash(cur0, salt)) !== store.get("dp_lk_hash")) { toast32("Неверный PIN"); return; }
+    if (confirm("Выключить замок? Личный блокнот при этом будет удалён.\n\nОК — выключить, Отмена — сменить PIN")) {
+      Object.keys(localStorage).filter(k => /^dp_(lk|note)/.test(k)).forEach(k => localStorage.removeItem(k)); pinKey = null; toast32("Замок выключен"); return;
+    }
+    const n = ask("Новый PIN из 4–8 цифр"); if (n === null) return;
+    if (!/^\d{4,8}$/.test(n)) { toast32("PIN — от 4 до 8 цифр"); return; }
+    const oldKey = await pinKeyFrom(cur0, salt), ns = b64(crypto.getRandomValues(new Uint8Array(16))), nk = await pinKeyFrom(n, ns), raw = store.get("dp_note_" + uid);
+    try { if (raw) store.set("dp_note_" + uid, await encNote(nk, await decNote(oldKey, raw))); } catch (e) {}
+    store.set("dp_lk_salt", ns); store.set("dp_lk_hash", await pinHash(n, ns)); pinKey = nk; toast32("PIN изменён");
+  }
+};
+$("note32").onclick = async () => {
+  if (!hasLock()) { toast32("Сначала включи замок: он защищает блокнот"); return; }
+  if (!pinKey) { lockShow(); return; }
+  let text = ""; const raw = store.get("dp_note_" + uid);
+  if (raw) { try { text = await decNote(pinKey, raw); } catch (e) { toast32("Не удалось открыть блокнот"); return; } }
+  const o = ovl32('<h1>📝 Блокнот</h1><p>Видишь только ты. Хранится на этом телефоне и зашифрован PIN-кодом.</p><textarea maxlength="4000"></textarea><button type="button" class="sv">Сохранить и закрыть</button><button type="button" class="g cl">Закрыть без сохранения</button>');
+  const ta = o.querySelector("textarea"); ta.value = text;
+  o.querySelector(".sv").onclick = async () => { store.set("dp_note_" + uid, await encNote(pinKey, ta.value)); o.remove(); toast32("Сохранено"); };
+  o.querySelector(".cl").onclick = () => o.remove();
+};
+$("stat32").onclick = async () => {
+  if (!achData) await achLoad();
+  const st = [["Сообщений", +store.get("dp_ach_n") || 0], ["Побед в играх", +store.get("dp_wins") || 0], ["Дней подряд", +store.get("dp_st_n") || 0], ["Достижений", Object.keys(achData || {}).length + " из " + Object.keys(ACH).length], ["Коинов 🪙", (coinsData && coinsData[uid]) || 0], ["Вопросов Vesper AI", aiLoad().filter(m => m.r === "u").length]];
+  const o = ovl32('<h1>📊 Мой Vesper</h1><p>' + (me || "") + '</p><div class="st32">' + st.map(x => '<div><b data-n="' + (typeof x[1] === "number" ? x[1] : 0) + '">' + (typeof x[1] === "number" ? 0 : x[1]) + '</b><span>' + x[0] + '</span></div>').join("") + '</div><button type="button" class="cl">Закрыть</button>');
+  o.querySelector(".cl").onclick = () => o.remove();
+  o.querySelectorAll("b[data-n]").forEach(b => { const n = +b.dataset.n; if (!n || b.textContent.includes(" из ")) return; const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+};
+if (hasLock()) lockShow();
+
+/* ===== 3.2: дуэль знаний ===== */
+ACH.duel = ["⚔️ Дуэлянт", "Сыграй дуэль знаний", 25];
+const QB = [["Сколько будет 7 × 8?", ["54", "56", "64", "48"], 1], ["Столица России?", ["Москва", "Санкт-Петербург", "Казань", "Новгород"], 0], ["Сколько градусов в прямом угле?", ["45", "90", "180", "60"], 1], ["Какая планета ближе всего к Солнцу?", ["Венера", "Земля", "Меркурий", "Марс"], 2], ["Сколько сантиметров в метре?", ["10", "100", "1000", "50"], 1], ["Сколько букв в русском алфавите?", ["31", "32", "33", "34"], 2], ["Кто написал «Руслан и Людмила»?", ["Лермонтов", "Пушкин", "Толстой", "Гоголь"], 1], ["Самый большой океан?", ["Атлантический", "Индийский", "Тихий", "Северный Ледовитый"], 2], ["Чему равно 15 + 27?", ["41", "42", "43", "52"], 1], ["Каким газом мы дышим для жизни?", ["Азот", "Кислород", "Углекислый газ", "Водород"], 1], ["Как называется наука о растениях?", ["Зоология", "Ботаника", "География", "Физика"], 1], ["Сколько сторон у шестиугольника?", ["5", "6", "7", "8"], 1], ["Как правильно пишется?", ["карова", "корова", "курова", "корава"], 1], ["Сколько будет 100 − 37?", ["63", "73", "67", "57"], 0], ["Столица Франции?", ["Рим", "Мадрид", "Париж", "Берлин"], 2], ["Сколько ног у паука?", ["6", "8", "10", "4"], 1], ["Что получится, если смешать синий и жёлтый?", ["Зелёный", "Оранжевый", "Фиолетовый", "Коричневый"], 0], ["Кто первым полетел в космос?", ["Нил Армстронг", "Юрий Гагарин", "Герман Титов", "Алексей Леонов"], 1], ["Чему равен квадратный корень из 81?", ["7", "8", "9", "11"], 2], ["Самое большое животное на Земле?", ["Слон", "Синий кит", "Жираф", "Акула"], 1], ["Чему равно 2 в кубе?", ["6", "8", "9", "5"], 1], ["Какой металл жидкий при комнатной температуре?", ["Железо", "Ртуть", "Медь", "Алюминий"], 1], ["В каком году началась Великая Отечественная война?", ["1939", "1941", "1945", "1917"], 1], ["На каком языке говорят в Бразилии?", ["Испанский", "Португальский", "Английский", "Французский"], 1]];
+function qFromBank() { return QB.slice().sort(() => Math.random() - 0.5).slice(0, 5).map(([q, o, c]) => { const ix = o.map((_, i) => i).sort(() => Math.random() - 0.5); return { q, o: ix.map(i => o[i]), c: ix.indexOf(c) }; }); }
+async function qFromAi() {
+  if (!AI_ENDPOINT) return null;
+  try {
+    const r = await fetch(AI_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ context: aiContext(), messages: [{ role: "user", content: 'Составь 5 вопросов викторины для 6 класса по моему домашнему заданию, а если его нет — по школьным предметам. Ответь ТОЛЬКО JSON-массивом без другого текста: [{"q":"вопрос","o":["A","B","C","D"],"c":0}], где c — номер правильного ответа от 0 до 3.' }] }) });
+    const a = JSON.parse(/\[[\s\S]*\]/.exec((await r.json()).text || "")[0]);
+    if (Array.isArray(a) && a.length >= 5 && a.slice(0, 5).every(x => x && x.q && Array.isArray(x.o) && x.o.length === 4 && x.c >= 0 && x.c <= 3)) return a.slice(0, 5).map(x => ({ q: String(x.q).slice(0, 200), o: x.o.map(t => String(t).slice(0, 80)), c: +x.c }));
+  } catch (e) {}
+  return null;
+}
+var dl = null;
+function dClose() { if (dl && dl.t) clearInterval(dl.t); dl = null; const o = $("dl32"); if (o) o.remove(); }
+function dBox(title, lines, btns) {
+  let o = $("dl32"); if (!o) { o = ovl32('<div class="dlb"></div>'); o.id = "dl32"; }
+  const b = o.querySelector(".dlb"); b.textContent = "";
+  if (title) { const h = document.createElement("h1"); h.textContent = title; h.style.fontSize = "26px"; b.appendChild(h); }
+  (lines || []).forEach(t => { const p = document.createElement("p"); p.textContent = t; b.appendChild(p); });
+  (btns || []).forEach(([t, fn, gh]) => { const x = document.createElement("button"); x.type = "button"; x.textContent = t; if (gh) x.className = "g"; x.onclick = fn; b.appendChild(x); });
+  return b;
+}
+function openDuel() {
+  if (!me || dl) return; dl = {};
+  dBox("⚔️ Дуэль знаний", ["5 вопросов, по 10 секунд на каждый. Чем быстрее и точнее ответишь — тем больше очков. Победитель получает коины."], [["Найти соперника", dFind], ["Закрыть", dClose, 1]]);
+}
+async function dFind() {
+  dBox("⚔️", ["Ищем соперника…"], []);
+  try {
+    const op = await dbGet("duel/open");
+    if (op && op.a && op.a.uid !== uid && Date.now() - op.ts < 300000) {
+      const d = await dbGet("duel/" + op.id); if (!d || !d.qs) throw 0;
+      await dbPatch({ "duel/open": null, ["duel/" + op.id + "/b"]: { uid, n: me } });
+      return dPlay(op.id, d.qs, d.a.n);
+    }
+    const id = mkKey(), qs = (await qFromAi()) || qFromBank();
+    if (!(await dbPatch({ ["duel/" + id]: { a: { uid, n: me }, qs, ts: Date.now() }, "duel/open": { id, a: { uid, n: me }, ts: Date.now() } }))) throw 0;
+    dWait(id, qs);
+  } catch (e) { dBox("😿", ["Не получилось найти соперника. Попробуй позже."], [["Закрыть", dClose]]); }
+}
+function dWait(id, qs) {
+  const t0 = Date.now(), cancel = async () => { try { const o = await dbGet("duel/open"); if (o && o.id === id) await dbPatch({ "duel/open": null }); } catch (e) {} dClose(); };
+  dBox("⚔️", ["Ждём, пока кто-нибудь примет вызов (до 5 минут). Попроси друга написать /дуэль."], [["Отмена", cancel, 1]]);
+  dl.t = setInterval(async () => {
+    if (!dl) return;
+    if (Date.now() - t0 > 300000) { cancel(); return; }
+    try { const b = await dbGet("duel/" + id + "/b"); if (b && b.uid && dl) { clearInterval(dl.t); dPlay(id, qs, b.n); } } catch (e) {}
+  }, 2000);
+}
+function dPlay(id, qs, opp) {
+  if (!dl) return; let i = 0, score = 0, ok = 0;
+  const next = () => {
+    if (!dl) return; if (i >= qs.length) return dFinish(id, score, ok, opp);
+    const q = qs[i], t0 = Date.now(); let done = false, tm = null;
+    const box = dBox("", ["Вопрос " + (i + 1) + " из " + qs.length + " · соперник: " + (opp || "?")], []);
+    const h = document.createElement("h1"); h.style.fontSize = "22px"; h.textContent = q.q; box.appendChild(h);
+    const bar = document.createElement("div"); bar.style.cssText = "height:8px;border-radius:4px;background:var(--tx);margin:12px 0;width:100%;transition:width 10s linear"; box.appendChild(bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = "0%"; }));
+    const btns = [];
+    const fin = pick => {
+      if (done || !dl) return; done = true; clearTimeout(tm);
+      if (pick === q.c) { ok++; score += 100 + Math.round(Math.max(0, 10 - (Date.now() - t0) / 1000) * 10); }
+      btns.forEach((x, k) => { x.disabled = true; if (k === q.c) { x.style.background = "#2e7d32"; x.style.color = "#fff"; } else if (k === pick) { x.style.background = "#c62828"; x.style.color = "#fff"; } });
+      setTimeout(() => { i++; next(); }, 900);
+    };
+    q.o.forEach((t, k) => { const x = document.createElement("button"); x.type = "button"; x.className = "g"; x.textContent = t; x.onclick = () => fin(k); btns.push(x); box.appendChild(x); });
+    tm = setTimeout(() => fin(-1), 10000);
+  };
+  next();
+}
+async function dFinish(id, score, ok, opp) {
+  dBox("⏳", ["Твой результат: " + score + " очков (" + ok + " из 5). Ждём, пока соперник закончит…"], []);
+  try { await dbPatch({ ["duel/" + id + "/res/" + uid]: { s: score, c: ok, n: me } }); } catch (e) {}
+  const t0 = Date.now(); let res = null;
+  dl.t = setInterval(async () => {
+    if (!dl) return;
+    try { res = (await dbGet("duel/" + id + "/res")) || {}; } catch (e) { return; }
+    const other = Object.entries(res).find(([k]) => k !== uid);
+    if (other || Date.now() - t0 > 120000) { clearInterval(dl.t); dResult(id, score, ok, other ? other[1] : null, opp); }
+  }, 2000);
+}
+async function dResult(id, score, ok, o, opp) {
+  const win = o && score > o.s, tie = o && score === o.s, reward = !o ? 5 : win ? 30 : tie ? 15 : 5;
+  try { if (!(await dbGet("duel/" + id + "/paid/" + uid))) { const cash = (await dbGet("coins/" + uid)) || 0; if (await dbPatch({ ["coins/" + uid]: cash + reward, ["duel/" + id + "/paid/" + uid]: 1 })) coinsData[uid] = cash + reward; } } catch (e) {}
+  achGive("duel"); if (win) winGame();
+  dBox(!o ? "⌛ Соперник не закончил" : win ? "🏆 Победа!" : tie ? "🤝 Ничья" : "Соперник оказался быстрее", ["Ты: " + score + " (" + ok + " из 5)" + (o ? " · " + (o.n || opp || "Соперник") + ": " + o.s + " (" + o.c + " из 5)" : ""), "Награда: +" + reward + " 🪙"], [["Ещё раз", dFind], ["Закрыть", dClose, 1]]);
+}
+
+/* ===== 3.2: 25 новых возможностей ===== */
+var QUOTES = ["Без труда не вытащишь и рыбку из пруда.", "Повторение — мать учения.", "Терпение и труд всё перетрут.", "Ученье — свет, а неученье — тьма.", "Что посеешь, то и пожнёшь.", "Семь раз отмерь, один раз отрежь.", "Век живи — век учись.", "Дорогу осилит идущий.", "Друзья познаются в беде.", "Делу время, потехе час.", "Хорошее начало — половина дела.", "Мал золотник, да дорог.", "Лучше один раз увидеть, чем сто раз услышать.", "Тише едешь — дальше будешь.", "Не откладывай на завтра то, что можно сделать сегодня.", "Дружба крепче камня.", "Не знаешь — спроси, не умеешь — научись.", "Каков мастер, такова и работа."];
+const UNITS = { мм: ["l", 0.001], см: ["l", 0.01], м: ["l", 1], км: ["l", 1000], г: ["m", 1], кг: ["m", 1000], т: ["m", 1e6], мл: ["v", 1], л: ["v", 1000], сек: ["t", 1], мин: ["t", 60], ч: ["t", 3600] };
+const num33 = x => parseFloat(String(x).replace(",", "."));
+const fmt33 = v => String(+v.toPrecision(7));
+let swStart = 0, pomT = null, remN = 0;
+function exportChat() {
+  let lines = [];
+  if (cur.k === "ai") lines = aiLoad().map(m => (m.r === "u" ? me : "Vesper AI") + ": " + m.t);
+  else lines = (lastList || []).map(m => { const d = new Date(m.ts || 0); return "[" + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + "] " + (m.nick || "?") + ": " + (m.text || "[вложение]"); });
+  if (!lines.length) { toast32("В этом чате пока нечего сохранять"); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" })); a.download = "vesper-chat.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function ping33(text) { toast32(text); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} try { if (window.Notification && Notification.permission === "granted") new Notification("Vesper", { body: text }); } catch (e) {} }
+async function cmd33(t) {
+  const c = t.toLowerCase().split(" ")[0], rest = t.slice(c.length).trim(), N = localNotice;
+  if (!["/время", "/конвертер", "/случайное", "/процент", "/пароль", "/цитата", "/символы", "/дата", "/возраст", "/секундомер", "/напомни", "/помодоро", "/шаблон", "/экспорт", "/сегодня"].includes(c)) return false;
+  if (c === "/время") N("🕒 " + new Date().toLocaleString("ru-RU", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
+  else if (c === "/конвертер") {
+    const m = /^(-?[\d.,]+)\s*(\S+)\s+(?:в|to|->)\s+(\S+)$/i.exec(rest); const a = m && m[2].toLowerCase(), b = m && m[3].toLowerCase();
+    if (!m) N("Пример: /конвертер 5 км в м (есть мм, см, м, км, г, кг, т, мл, л, сек, мин, ч, °c, °f)");
+    else if (a === "°c" && b === "°f") N(fmt33(num33(m[1]) * 1.8 + 32) + " °F");
+    else if (a === "°f" && b === "°c") N(fmt33((num33(m[1]) - 32) / 1.8) + " °C");
+    else if (UNITS[a] && UNITS[b] && UNITS[a][0] === UNITS[b][0]) N(m[1] + " " + a + " = " + fmt33(num33(m[1]) * UNITS[a][1] / UNITS[b][1]) + " " + b);
+    else N("Не получилось перевести " + (m[2] || "") + " в " + (m[3] || "") + ": единицы должны быть одного вида");
+  } else if (c === "/случайное") {
+    const p = rest.split(/\s+/).map(num33).filter(x => isFinite(x)), lo = p.length > 1 ? Math.min(p[0], p[1]) : 1, hi = p.length > 1 ? Math.max(p[0], p[1]) : p.length ? p[0] : 100;
+    N("🎲 " + (Math.floor(Math.random() * (Math.floor(hi) - Math.ceil(lo) + 1)) + Math.ceil(lo)) + " (от " + lo + " до " + hi + ")");
+  } else if (c === "/процент") {
+    let m = /^([\d.,]+)\s+от\s+([\d.,]+)$/i.exec(rest), n;
+    if (m) N(m[1] + "% от " + m[2] + " = " + fmt33(num33(m[1]) * num33(m[2]) / 100));
+    else if ((n = /^([\d.,]+)\s+из\s+([\d.,]+)$/i.exec(rest))) N(n[1] + " из " + n[2] + " = " + fmt33(num33(n[1]) / num33(n[2]) * 100) + "%");
+    else N("Примеры: /процент 20 от 150 или /процент 30 из 120");
+  } else if (c === "/пароль") {
+    const len = Math.max(8, Math.min(32, parseInt(rest, 10) || 14)), cs = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%?", r = crypto.getRandomValues(new Uint32Array(len));
+    N("🔑 " + Array.from(r, x => cs[x % cs.length]).join("") + " — запиши в надёжное место и не используй один пароль везде");
+  } else if (c === "/цитата") { const q = "💡 " + QUOTES[Math.floor(Math.random() * QUOTES.length)]; if (cur.k === "group") await postSys(q); else N(q); }
+  else if (c === "/символы") { const tx = rest; N(tx ? "Символов: " + tx.length + " · без пробелов: " + tx.replace(/\s/g, "").length + " · слов: " + tx.split(/\s+/).filter(Boolean).length : "Пример: /символы любой текст"); }
+  else if (c === "/дата") {
+    const m = /^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/.exec(rest);
+    if (!m) N("Пример: /дата 31.05 или /дата 01.09.2027"); else { const d = new Date(m[3] ? +m[3] : new Date().getFullYear(), +m[2] - 1, +m[1]); N("📅 " + d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })); }
+  } else if (c === "/возраст") {
+    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(rest), b = m && new Date(+m[3], +m[2] - 1, +m[1]), now = new Date();
+    if (!m || b > now) N("Пример: /возраст 01.09.2014");
+    else { let y = now.getFullYear() - b.getFullYear(), mo = now.getMonth() - b.getMonth(), d = now.getDate() - b.getDate(); if (d < 0) { mo--; d += 30; } if (mo < 0) { y--; mo += 12; } N("🎂 " + y + " " + pl32(y, "год", "года", "лет") + " " + mo + " мес. " + d + " дн. · прожито дней: " + Math.floor((now - b) / 864e5)); }
+  } else if (c === "/секундомер") {
+    if (!swStart) { swStart = Date.now(); N("⏱ Секундомер запущен. Напиши /секундомер ещё раз, чтобы остановить."); } else { const sec = (Date.now() - swStart) / 1000; swStart = 0; N("⏱ Прошло " + Math.floor(sec / 60) + " мин " + (sec % 60).toFixed(1) + " сек"); }
+  } else if (c === "/напомни") {
+    const m = /^(\d{1,4})\s+(.+)$/.exec(rest);
+    if (!m || +m[1] < 1 || +m[1] > 1440) N("Пример: /напомни 15 сделать ДЗ (от 1 до 1440 минут)");
+    else if (remN >= 5) N("Уже стоит 5 напоминаний, дождись любого");
+    else { remN++; const tx = m[2].slice(0, 80); setTimeout(() => { remN--; ping33("⏰ " + tx); }, +m[1] * 60000); N("⏰ Напомню через " + m[1] + " мин: " + tx + ". Приложение должно быть открыто."); try { window.Notification && Notification.permission === "default" && Notification.requestPermission(); } catch (e) {} }
+  } else if (c === "/помодоро") {
+    if (rest === "стоп") { clearTimeout(pomT); pomT = null; N("🍅 Помодоро остановлен"); }
+    else if (pomT) N("Уже идёт. Остановить: /помодоро стоп");
+    else { N("🍅 25 минут работы, потом 5 минут отдыха. Удачи!"); pomT = setTimeout(() => { ping33("🍅 Перерыв 5 минут!"); pomT = setTimeout(() => { pomT = null; ping33("🍅 Отдых закончился, вперёд!"); }, 5 * 60000); }, 25 * 60000); }
+  } else if (c === "/шаблон") {
+    let sn = []; try { sn = JSON.parse(store.get("dp_aisn") || "[]"); } catch (e) {}
+    const sv = () => store.set("dp_aisn", JSON.stringify(sn)), a = /^(добавить|удалить)\s+(.+)$/i.exec(rest);
+    if (a && a[1].toLowerCase() === "добавить") { if (sn.length >= 10) N("Максимум 10 шаблонов"); else { sn.push(a[2].slice(0, 120)); sv(); N("Шаблон №" + sn.length + " сохранён"); } }
+    else if (a) { const k = parseInt(a[2], 10) - 1; if (sn[k] !== undefined) { sn.splice(k, 1); sv(); N("Шаблон удалён"); } else N("Нет такого номера"); }
+    else if (/^\d+$/.test(rest)) { const x = sn[parseInt(rest, 10) - 1]; if (x === undefined) N("Нет такого номера"); else setTimeout(() => { $("tx").value = x; $("tx").focus(); }, 60); }
+    else N(sn.length ? "📝 Шаблоны: " + sn.map((x, i) => (i + 1) + ") " + x.slice(0, 30)).join(" · ") + ". Вставить: /шаблон 1" : "Шаблонов нет. Добавь: /шаблон добавить Привет!");
+  } else if (c === "/экспорт") exportChat();
+  else if (c === "/сегодня") {
+    const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), dow = now.getDay(), toWe = (6 - dow + 7) % 7;
+    let e = new Date(now.getFullYear(), 4, 31); if (e < t0) e = new Date(now.getFullYear() + 1, 4, 31);
+    const left = Math.round((e - t0) / 864e5);
+    N("📆 " + now.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" }) + ". " + (toWe === 0 ? "Сегодня выходной! 🎉" : "До выходных: " + toWe + " " + pl32(toWe, "день", "дня", "дней") + ".") + " До конца учебного года (31 мая): " + left + " " + pl32(left, "день", "дня", "дней") + ".");
+  }
+  return true;
+}
+// сеть
+addEventListener("offline", () => toast32("📵 Нет интернета")); addEventListener("online", () => toast32("✅ Снова в сети"));
+// установка, обновление, поддержка, поделиться
+let deferredInstall = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+$("inst32").onclick = () => {
+  if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) { toast32("Приложение уже установлено"); return; }
+  if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; return; }
+  alert(/iphone|ipad|ipod/i.test(navigator.userAgent) ? "На iPhone: открой чат в Safari, нажми «Поделиться» и выбери «На экран «Домой»»." : "Открой меню браузера (⋮) и выбери «Установить приложение» или «Добавить на главный экран».");
+};
+$("upd32").onclick = async () => {
+  if (!confirm("Обновить Vesper до последней версии? Страница перезагрузится.")) return;
+  try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+  location.reload();
+};
+const copy33 = async tx => { try { await navigator.clipboard.writeText(tx); return true; } catch (e) { prompt("Скопируй вручную:", tx); return false; } };
+$("sup32").onclick = async () => { if (await copy33("Vesper " + VERSION + " | " + navigator.userAgent + " | экран " + innerWidth + "x" + innerHeight + " | " + (navigator.onLine ? "онлайн" : "офлайн") + " | " + ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "установлено" : "в браузере"))) toast32("Сведения скопированы — отправь их админу"); };
+$("shr32").onclick = async () => { const url = location.origin + location.pathname.replace(/[^/]*$/, ""), data = { title: "Vesper", text: "Закрытый чат 6Б — Vesper", url }; try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; } if (await copy33(url)) toast32("Ссылка скопирована"); };
+// минимализм, вибрация, авто-тема, не беспокоить
+const flag33 = k => store.get(k) === "1";
+function paint33() { $("min32").textContent = "🧘 Минимализм: " + (flag33("dp_min") ? "вкл" : "выкл"); document.body.classList.toggle("min32", flag33("dp_min")); $("vib32").textContent = "📳 Вибрация: " + (store.get("dp_vib") === "0" ? "выкл" : "вкл"); $("aut32").textContent = "🌙 Авто-тема ночью: " + (flag33("dp_aut") ? "вкл" : "выкл"); }
+$("min32").onclick = () => { store.set("dp_min", flag33("dp_min") ? "0" : "1"); paint33(); };
+$("vib32").onclick = () => { store.set("dp_vib", store.get("dp_vib") === "0" ? "1" : "0"); paint33(); };
+if (navigator.vibrate) { const v0 = navigator.vibrate.bind(navigator); navigator.vibrate = p => store.get("dp_vib") === "0" ? false : v0(p); }
+function autoTheme() {
+  if (!flag33("dp_aut")) return; const h = new Date().getHours(), night = h >= 20 || h < 7, now = document.documentElement.dataset.theme;
+  if (night && now !== "dark") { store.set("dp_themeday", now); applyTheme("dark"); } else if (!night && now === "dark") applyTheme(store.get("dp_themeday") || "light");
+}
+$("aut32").onclick = () => { store.set("dp_aut", flag33("dp_aut") ? "0" : "1"); paint33(); autoTheme(); };
+setInterval(autoTheme, 600000);
+let dndUntil = 0, dndSound = true, dndT = null;
+{ const pn = pushN; pushN = function (a, b) { if (dndUntil > Date.now()) return; return pn(a, b); }; }
+$("dnd32").onclick = () => {
+  if (dndUntil > Date.now()) { clearTimeout(dndT); dndUntil = 0; soundOn = dndSound; paintSnd(); $("dnd32").textContent = "🔕 Не беспокоить"; toast32("Уведомления включены"); return; }
+  const m = parseInt(prompt("На сколько минут отключить звук и уведомления?", "60"), 10); if (!(m > 0 && m <= 1440)) return;
+  dndUntil = Date.now() + m * 60000; dndSound = soundOn; soundOn = false; paintSnd();
+  const hh = new Date(dndUntil); $("dnd32").textContent = "🔕 Не беспокоить до " + String(hh.getHours()).padStart(2, "0") + ":" + String(hh.getMinutes()).padStart(2, "0");
+  dndT = setTimeout(() => { dndUntil = 0; soundOn = dndSound; paintSnd(); $("dnd32").textContent = "🔕 Не беспокоить"; toast32("Не беспокоить закончилось"); }, m * 60000);
+};
+paint33(); autoTheme();
+
+/* ===== 3.2: больше оформления ===== */
+const CZ0 = { c: "", r: 0, ms: "paper", pat: "none", den: 0, av: 46, me: "", mo: 0, nav: "float", ni: 0 };
+let cz = Object.assign({}, CZ0); try { Object.assign(cz, JSON.parse(store.get("dp_cz") || "{}")); } catch (e) {}
+function czApply() {
+  const R = document.documentElement;
+  if (cz.c) { R.style.setProperty("--acc", cz.c); R.style.setProperty("--link", cz.c); }
+  R.style.setProperty("--rad32", cz.r + "px"); R.style.setProperty("--av32", cz.av + "px");
+  if (cz.me) R.style.setProperty("--mebg", cz.me); else R.style.removeProperty("--mebg");
+  R.classList.toggle("bub32", cz.ms === "bubble"); R.dataset.pat = cz.pat; R.classList.toggle("den32", !!cz.den);
+  R.classList.toggle("nomo32", !!cz.mo); R.classList.toggle("navflat32", cz.nav === "flat"); R.classList.toggle("navico32", !!cz.ni);
+}
+const czSave = () => { store.set("dp_cz", JSON.stringify(cz)); czApply(); };
+document.querySelectorAll("#swr, #thr").forEach(el => el.addEventListener("click", () => { if (cz.c && el.id === "swr") { cz.c = ""; store.set("dp_cz", JSON.stringify(cz)); } }));
+function openCz() {
+  const o = ovl32('<h1>Оформление</h1><div class="cz32"></div><button type="button" class="g rs">Сбросить оформление</button><button type="button" class="cl">Готово</button>'), box = o.querySelector(".cz32");
+  o.querySelector(".cl").onclick = () => o.remove();
+  const lab = t => { const l = document.createElement("label"); l.textContent = t; box.appendChild(l); };
+  const row = () => { const d = document.createElement("div"); d.className = "rw"; box.appendChild(d); return d; };
+  const choice = (rw, items, key, cast) => items.forEach(([v, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.className = "g" + (String(cz[key]) === String(v) ? " on" : ""); b.onclick = () => { cz[key] = cast ? cast(v) : v; czSave(); rw.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); }; rw.appendChild(b); });
+  const slider = (key, min, max) => { const i = document.createElement("input"); i.type = "range"; i.min = min; i.max = max; i.value = cz[key]; i.oninput = () => { cz[key] = +i.value; czSave(); }; box.appendChild(i); };
+  lab("Свой акцентный цвет"); { const r = row(), i = document.createElement("input"); i.type = "color"; i.value = cz.c || "#326891"; i.oninput = () => { cz.c = i.value; czSave(); }; r.appendChild(i); const b = document.createElement("button"); b.type = "button"; b.className = "g"; b.textContent = "Как в теме"; b.onclick = () => { cz.c = ""; store.set("dp_cz", JSON.stringify(cz)); location.reload(); }; r.appendChild(b); }
+  lab("Стиль сообщений"); choice(row(), [["paper", "📰 Газета"], ["bubble", "💬 Пузыри"]], "ms");
+  lab("Скругление сообщений"); slider("r", 0, 24);
+  lab("Цвет моих сообщений"); { const r = row(); [["", "Как в теме"], ["#dbeafe", ""], ["#dcfce7", ""], ["#fef3c7", ""], ["#fce7f3", ""], ["#ede9fe", ""]].forEach(([c, t]) => { const b = document.createElement("button"); b.type = "button"; if (t) { b.className = "g"; b.textContent = t; } else { b.className = "sw2"; b.style.background = c; } b.onclick = () => { cz.me = c; czSave(); }; r.appendChild(b); }); }
+  lab("Узор фона чата"); choice(row(), [["none", "Нет"], ["grid", "Клетка"], ["lines", "Линейка"], ["dots", "Точки"]], "pat");
+  lab("Список чатов"); choice(row(), [[0, "Просторно"], [1, "Компактно"]], "den", Number);
+  lab("Размер аватарок"); slider("av", 34, 64);
+  lab("Нижнее меню"); choice(row(), [["float", "Плавающее"], ["flat", "Прижатое"]], "nav");
+  choice(row(), [[0, "С подписями"], [1, "Только значки"]], "ni", Number);
+  lab("Анимации"); choice(row(), [[0, "Включены"], [1, "Выключены"]], "mo", Number);
+  lab("Перенос настроек");
+  { const r = row(), a = document.createElement("button"), b = document.createElement("button"); a.type = b.type = "button"; a.className = b.className = "g"; a.textContent = "Скопировать настройки"; b.textContent = "Вставить настройки";
+    a.onclick = async () => { const o2 = {}; Object.keys(localStorage).filter(k => CZKEYS.test(k)).forEach(k => { o2[k] = localStorage.getItem(k); }); if (await copy33(JSON.stringify(o2))) toast32("Настройки скопированы"); };
+    b.onclick = () => { const t = prompt("Вставь скопированные настройки:"); if (!t) return; try { const o2 = JSON.parse(t); const ks = Object.keys(o2).filter(k => CZKEYS.test(k)); if (!ks.length) throw 0; ks.forEach(k => store.set(k, String(o2[k]))); location.reload(); } catch (e) { toast32("Не получилось прочитать настройки"); } };
+    r.append(a, b); }
+  o.querySelector(".rs").onclick = () => { cz = Object.assign({}, CZ0); store.set("dp_cz", JSON.stringify(cz)); location.reload(); };
+}
+const CZKEYS = /^dp_(acc|fs|cmp|ff|theme|cz|min|vib|aut|snd)$/;
+$("st2b").onclick = () => { $("stp").classList.add("hide"); openCz(); };
+czApply();
+// поиск по чатам и горячие клавиши
+{ const f = $("flt32"), apply = () => { const q = f.value.trim().toLowerCase(); document.querySelectorAll("#dmlist .row").forEach(r => { r.style.display = !q || r.textContent.toLowerCase().includes(q) ? "" : "none"; }); };
+  f.addEventListener("input", apply); new MutationObserver(apply).observe($("dmlist"), { childList: true }); }
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { ["stp", "news", "privacy"].forEach(id => $(id) && $(id).classList.add("hide")); document.querySelectorAll(".ovl32").forEach(o => { if (o.id !== "lk32" && o.id !== "dl32") o.remove(); }); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setView("dms"); $("flt32").focus(); }
+});
 </script><script>
 /* ===== 2.9+ iOS ===== */
 (function () {
