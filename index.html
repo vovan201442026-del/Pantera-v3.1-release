@@ -430,6 +430,13 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
  <button class="btn" id="pwd" type="button" style="background:#a32020;color:#fff">Отозвать согласие и удалить мои данные</button>
  <button class="btn alt" id="pclose" type="button" style="margin-top:8px">Закрыть</button>
 </div></div>
+<div id="accs" class="hide"><div class="box wide">
+ <h2 style="font:400 26px var(--mast);margin:0 0 4px">Мои аккаунты</h2>
+ <p class="cv" style="margin-bottom:10px">Здесь только твои прошлые аккаунты с админским именем. Аккаунты других участников не показываются. Для входа нужен админский пароль.</p>
+ <label for="acpw">Админский пароль</label><input id="acpw" type="password" autocomplete="off">
+ <div id="acl"></div><p class="err" id="acerr"></p>
+ <button class="btn alt" id="acclose" type="button" style="margin-top:8px">Закрыть</button>
+</div></div>
 <div id="stp" class="hide"><div class="box">
  <h2 style="font:400 26px var(--mast);margin:0 0 12px">Стиль</h2>
  <label>Акцентный цвет</label><div id="swr" style="display:flex;gap:10px;margin-bottom:18px"></div>
@@ -634,7 +641,9 @@ async function register0() {
   if (await needPw(nick) && !(await pwOk($("apw").value))) { $("pwrow").classList.remove("hide"); $("err").textContent = "Для этого имени нужен пароль"; return }
   store.set("dp_nick", nick);
   if (!store.get("dp_uid")) store.set("dp_uid", Math.random().toString(36).slice(2) + Date.now().toString(36));
-  if (await isBanned(nick)) { kickBanned(); return; }
+  if (await isVip(nick)) {   // имя главного админа защищено паролем (проверен выше): баны по имени и старые флаги на него не действуют
+    store.del("dp_ban"); try { await dbPatch({ ["bans/" + store.get("dp_uid")]: null }); } catch (e) {}
+  } else if (await isBanned(nick)) { kickBanned(); return; }
   await recordConsent(nick);
   enter(nick);
   postSys(nick + " присоединился к чату");
@@ -1282,11 +1291,12 @@ function renderMembers0() {
     isVip(u.nick).then(v => { if (v) b.appendChild(badge()); });
     { const tb = titleBadge(id); if (tb) b.appendChild(tb); }
     { const gb = giftBadge(id); if (gb) b.appendChild(gb); }
-    if (isAdmin() && !self && !vipCache[vipKey(u.nick)] && (isMainAdmin() || !adminsData[id])) {
+    if (isAdmin() && !self && (isMainAdmin() || (!vipCache[vipKey(u.nick)] && !adminsData[id]))) {   // главный админ банит любой аккаунт, в том числе второй с админским именем
       const bb = document.createElement("button"); bb.type = "button"; bb.className = "unr"; bb.style.cssText = "background:#a32020;border:0;cursor:pointer"; bb.textContent = "Бан";
       bb.onclick = ev => { ev.stopPropagation(); banUser(id, u.nick); }; b.parentNode.parentNode.appendChild(bb);
     }
   }
+  if (isMainAdmin()) { const ab = document.createElement("button"); ab.type = "button"; ab.className = "btn alt"; ab.style.cssText = "margin:14px 0 0"; ab.textContent = "Мои аккаунты (админ)"; ab.onclick = openAccs; box.appendChild(ab); }
   if (isAdmin()) {
     const names = [...new Set(Object.values(bansList).filter(v => v && v.nick).map(v => v.nick))];
     if (names.length) {
@@ -1803,6 +1813,48 @@ async function pwOk(p) {
 }
 async function updPw() { const n = ($("fn").value + " " + $("ln").value).trim().replace(/\s+/g, " "); $("pwrow").classList.toggle("hide", !(n.length > 3 && await needPw(n))); }
 $("fn").addEventListener("input", updPw); $("ln").addEventListener("input", updPw);
+
+/* ===== Мои аккаунты: вход в свои прошлые аккаунты (только главный админ, только с админским именем) ===== */
+async function ownAccounts() {
+  const cand = [];
+  for (const [id, u] of Object.entries(users || {})) if (u && u.nick) cand.push([id, u.ts, u.nick]);
+  for (const [id, p] of Object.entries(profiles || {})) if (p && p.nick) cand.push([id, p.ts, p.nick]);
+  for (const x of (lastList || [])) if (x && x.uid && x.nick) cand.push([x.uid, x.ts, x.nick]);
+  let cs = {}, ms = {};   // записи согласия и старые сообщения помнят, под каким именем был аккаунт, даже если он вышел из чата
+  try { cs = (await dbGet("consents")) || {}; } catch (e) {}
+  try { ms = (await dbGet("messages", 400)) || {}; } catch (e) {}
+  for (const [id, e] of Object.entries(cs)) for (const v of Object.values(e || {})) if (v && v.nick) cand.push([id, Date.parse(v.ts) || +v.ts || 0, v.nick]);
+  for (const x of Object.values(ms)) if (x && x.uid && x.nick) cand.push([x.uid, x.ts, x.nick]);
+  await Promise.all([...new Set(cand.map(c => vipKey(c[2])))].map(k => isVip(k)));
+  const m = {};
+  for (const [id, ts, nick] of cand) if (vipCache[vipKey(nick)]) m[id] = Math.max(m[id] || 0, +ts || 0);
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+async function openAccs() {
+  if (!isMainAdmin()) return;
+  $("acerr").textContent = ""; $("acpw").value = "";
+  const box = $("acl"); box.textContent = "Ищу…"; $("accs").classList.remove("hide");
+  const list = await ownAccounts(); box.textContent = "";
+  if (!list.length) { box.textContent = "Аккаунтов с твоим именем не найдено."; return; }
+  for (const [id, ts] of list) {
+    const row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;align-items:center;margin:8px 0;font:14px var(--sans)";
+    const t = document.createElement("span"); t.style.flex = "1";
+    t.textContent = (id === uid ? "Текущий · " : "") + "…" + id.slice(-6) + (ts ? " · " + new Date(ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+    row.appendChild(t);
+    if (id !== uid) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.cssText = "width:auto;padding:8px 14px;margin:0"; b.textContent = "Войти"; b.onclick = () => switchAccount(id); row.appendChild(b); }
+    box.appendChild(row);
+  }
+}
+async function switchAccount(id) {
+  if (!isMainAdmin()) return;
+  if (!(await pwOk($("acpw").value))) { $("acerr").textContent = "Неверный админский пароль"; return; }
+  if (!(await ownAccounts()).some(([x]) => x === id)) { $("acerr").textContent = "Этот аккаунт не относится к админскому имени"; return; }
+  try { await dbPatch({ ["bans/" + id]: null }); } catch (e) {}
+  store.set("dp_uid", id); store.del("dp_ban");
+  location.reload();
+}
+$("acclose").onclick = () => $("accs").classList.add("hide");
+
 $("apw").onkeydown = e => { if (e.key === "Enter") register(); };
 /* ===== 2.8 ===== */
 // исправление: бан срабатывал не с первого раза (список перерисовывался во время нажатия, ошибки глотались)
@@ -1814,19 +1866,20 @@ function renderMembers() {
   renderMembers0(); decorateMembers();
 }
 async function banUser(id, nick) {
-  if (banBusy) return;
+  if (banBusy || id === uid) return;
   if (!confirm("Забанить " + nick + "?")) return;
   banBusy = true;
   try {
-    const ts = Date.now(), k = "n_" + vipKey(nick);
-    const patch = { ["bans/" + id]: { nick, ts }, ["bans/" + k]: { nick, ts }, ["users/" + id]: null };
+    const ts = Date.now(), k = "n_" + vipKey(nick), nameIsVip = !!vipCache[vipKey(nick)];
+    const patch = { ["bans/" + id]: { nick, ts }, ["users/" + id]: null };
+    if (!nameIsVip) patch["bans/" + k] = { nick, ts };   // имя главного админа по имени не баним: только конкретный аккаунт
     let ok = false;
     for (let i = 0; i < 3 && !ok; i++) {
       try { await dbPatch(patch); const b = await dbGet("bans"); ok = !!(b && b[id]); } catch (e) {}
       if (!ok) await new Promise(r => setTimeout(r, 400));
     }
     if (!ok) { alert("Не удалось забанить " + nick + ". Проверь интернет и попробуй ещё раз."); return; }
-    bansList[id] = { nick, ts }; bansList[k] = { nick, ts }; delete users[id];
+    bansList[id] = { nick, ts }; if (!nameIsVip) bansList[k] = { nick, ts }; delete users[id];
     lastMemTouch = 0; renderMembers(); refreshLists();
   } finally { banBusy = false; }
 }
