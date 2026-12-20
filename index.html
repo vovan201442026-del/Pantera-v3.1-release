@@ -346,6 +346,23 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
 #vxov33.on{display:block}
 #vxov33 iframe{width:100%;height:100%;border:0;display:block;background:#000}
 #vxx33{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff66;background:#0a0f26;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#accs,#annw,#cls,#adt{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;padding:16px;z-index:47;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+#accs .box,#annw .box,#cls .box,#adt .box{margin:auto;max-width:440px;width:100%}
+#ann{flex-wrap:wrap}#ann button.annb{border:1px solid var(--line);padding:3px 9px;font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--tx);white-space:nowrap}
+.ev{border:1px solid var(--line);padding:10px 12px;margin:10px 0}
+.ev h4{margin:0 0 2px;font:700 17px var(--serif,Georgia,serif)}
+.ev .w{font:600 12px var(--sans);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.ev .ans{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ev .ans button{padding:6px 12px;font:600 13px var(--sans);border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+.ev .ans button.on{background:var(--tx);color:var(--bg)}
+.ev .sm{font:13px var(--sans);color:var(--mut)}.ev .past{opacity:.6}
+.sec{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 6px}
+.row34{font:14px var(--sans);margin:4px 0}
+/* фикс: ряд кнопок раньше был шире экрана и растягивал всю страницу на телефоне */
+#tools{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#tools::-webkit-scrollbar{display:none}
+#tools>*{flex:none;white-space:nowrap}
+html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
+.box{max-width:100%}
 </style></head><body>
 
 <div id="gate"><div class="box">
@@ -369,8 +386,8 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
  <header><div><img data-logo class="hl" alt=""><b>Vesper</b><span id="who"></span></div><div class="hb"><button id="pf" type="button">Профиль</button><button id="giftbtn" type="button">🪙 Магазин</button><button id="pv" type="button">Данные</button><button id="snd" type="button">Звук</button><button id="th" type="button">Тема</button><button id="out">Выйти</button></div></header>
  <div id="tick"><div id="tickin"></div></div>
  <div id="dl"></div>
- <div id="tools"><button id="sq" type="button">Поиск</button><button id="sty" type="button">Стиль</button><button id="aib" type="button">✨ Vesper AI</button><button id="fav33" type="button" title="Избранное">⭐</button><button id="more32" type="button" title="Ещё">⋯</button><button id="vx33" type="button" title="Vesper X">Vesper X</button><button id="plb" type="button" class="hide">Плеер</button><button id="adb" type="button" class="hide">Админ</button><span class="alp">3.3</span><span id="onl"></span></div>
- <div id="ann" class="hide"><span id="anntx"></span><button id="annx" type="button">✕</button></div>
+ <div id="tools"><button id="sq" type="button">Поиск</button><button id="sty" type="button">Стиль</button><button id="cls34" type="button">📅 Класс</button><button id="aib" type="button">✨ Vesper AI</button><button id="fav33" type="button" title="Избранное">⭐</button><button id="more32" type="button" title="Ещё">⋯</button><button id="vx33" type="button" title="Vesper X">Vesper X</button><button id="plb" type="button" class="hide">Плеер</button><button id="adb" type="button" class="hide">Админ</button><button id="adt34" type="button" class="hide">🛠 Инструменты</button><span class="alp">3.4</span><span id="onl"></span></div>
+ <div id="ann" class="hide"><span id="anntx"></span><button id="annok" type="button" class="annb">Прочитано ✓</button><button id="annwho" type="button" class="annb hide">Кто прочитал</button><button id="annx" type="button">✕</button></div>
  <div id="gv" class="hide"><span id="gvtx"></span><button id="gvb" type="button" class="pbtn">Участвовать</button></div>
  <div id="stbar"></div><input type="file" id="stfile" accept="image/*" class="hide">
  <div id="sbar" class="hide"><input id="sin" type="text" placeholder="Поиск по сообщениям (Esc — закрыть)" autocomplete="off"><span id="scnt"></span></div>
@@ -429,6 +446,38 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
  <p id="ppol" style="font:14px var(--sans);margin:0 0 10px"></p>
  <button class="btn" id="pwd" type="button" style="background:#a32020;color:#fff">Отозвать согласие и удалить мои данные</button>
  <button class="btn alt" id="pclose" type="button" style="margin-top:8px">Закрыть</button>
+</div></div>
+<div id="cls" class="hide"><div class="box wide">
+ <h2 style="font:400 26px var(--mast);margin:0 0 4px">Класс</h2>
+ <p class="cv" style="margin-bottom:10px">События класса. Ответь, придёшь ли ты: учитель видит, сколько человек идёт.</p>
+ <button class="btn alt hide" id="evnew" type="button">+ Событие</button>
+ <div id="evform" class="hide">
+  <label for="evt">Название</label><input id="evt" type="text" maxlength="60" autocomplete="off">
+  <label for="evd">Дата</label><input id="evd" type="date">
+  <label for="evtm">Время</label><input id="evtm" type="time">
+  <label for="evp">Место</label><input id="evp" type="text" maxlength="60" autocomplete="off">
+  <label for="evn">Заметка</label><input id="evn" type="text" maxlength="200" autocomplete="off">
+  <p class="err" id="everr"></p>
+  <button class="btn" id="evsave" type="button">Сохранить событие</button>
+ </div>
+ <div id="clsl"></div>
+ <button class="btn alt" id="clsc" type="button" style="margin-top:12px">Закрыть</button>
+</div></div>
+<div id="adt" class="hide"><div class="box wide">
+ <h2 style="font:400 26px var(--mast);margin:0 0 4px">Инструменты админа</h2>
+ <div class="sec">Проверка безопасности</div>
+ <button class="btn alt" id="adtsec" type="button">Проверить</button><div id="adtsecl"></div>
+ <div class="sec">Резервная копия</div>
+ <p class="cv">Общий чат, участники, профили, объявления, события и ответы. Личные переписки и содержимое вложений в копию не входят. В файле личные данные детей: храните его как документ.</p>
+ <button class="btn alt" id="adtbk" type="button">Скачать копию</button><p class="err" id="adtbkm"></p>
+ <div class="sec">Журнал действий</div><div id="adtlog"></div>
+ <button class="btn alt" id="adtc" type="button" style="margin-top:12px">Закрыть</button>
+</div></div>
+<div id="annw" class="hide"><div class="box wide">
+ <h2 style="font:400 26px var(--mast);margin:0 0 4px">Кто прочитал</h2>
+ <p class="cv" id="annwt" style="margin-bottom:10px"></p>
+ <div id="annwl"></div>
+ <button class="btn alt" id="annwc" type="button" style="margin-top:12px">Закрыть</button>
 </div></div>
 <div id="accs" class="hide"><div class="box wide">
  <h2 style="font:400 26px var(--mast);margin:0 0 4px">Мои аккаунты</h2>
@@ -489,6 +538,7 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
 </div></div>
 <div id="news" class="hide"><div class="box">
  <h2>Vesper</h2><div class="sub" style="margin:6px 0 10px" id="nver"></div><p class="beta">Мессенджер в раннем тестировании: возможны ошибки, сообщайте о них</p>
+<h3>Версия 3.4 «Класс»</h3><ul><li>📅 «Класс»: календарь событий с ответами «Иду / Не иду / Не знаю» и напоминанием за день.</li><li>📢 Объявления с отметкой «прочитано» и счётчиком «из 29».</li><li>🛠 Для админа: проверка безопасности, резервная копия чата (без личных переписок) и журнал действий.</li><li>🔒 Лимит регистраций по числу учеников, вход в свои старые аккаунты, исправления вёрстки на телефоне.</li></ul>
 <h3>Версия 3.3</h3><ul><li>✏️ Редактирование своих текстовых сообщений — нажми «Редактировать» у сообщения.</li><li>⭐ Избранное: сохраняй важные сообщения прямо на этом устройстве и открывай их из меню «⋯».</li><li>📝 Черновики: текст сообщения автоматически сохраняется для каждого чата и возвращается после переключения.</li><li>⚡ Быстрые действия: /таймер, /кальк и /средний доступны прямо из строки сообщения.</li><li>📤 Улучшенный экспорт: экспортируется текущий чат или переписка с Vesper AI.</li><li>🧹 Безопасное обновление: новая версия не сбрасывает существующие данные и настройки.</li></ul><h3>Версия 3.2</h3><ul><li>Мессенджер теперь называется Vesper, а валюта — «коины» 🪙</li><li>✨ Vesper AI — помощник по учёбе: вкладка «Чаты» → «Vesper AI», кнопка «✨ Vesper AI» вверху или команда /веспер вопрос</li><li>Новые команды: /кальк 2+2*3, /средний 5 4 5 3, /до 31.05, /факт, /комплимент Имя</li><li>Кнопки-подсказки в чате с Vesper AI</li><li>Vesper AI знает твоё невыполненное ДЗ и умеет делать мини-тест по нему; ответы красиво выделяют главное</li><li>Игры: /кнб камень, /виселица (буква — /б а), таблица /рекорды; новое достижение «Чемпион»</li><li>Порядок: ночью (22:00–7:00) общий чат отдыхает, защита от флуда, команда /жалоба текст — жалоба уходит админу</li><li>🔒 Замок приложения (PIN) и 📝 личный блокнот: хранится только на твоём телефоне, зашифрован PIN-кодом</li><li>📊 «Мой Vesper» — твоя статистика: сообщения, победы, серия дней, коины</li><li>Плавные переходы, конфетти за достижения, лёгкая вибрация меню</li><li>Больше оформления: «Стиль» → «Ещё оформление» (свой цвет, пузыри или газета, узоры фона, плотность списка, размер аватарок, цвет моих сообщений, без анимаций, стиль нижнего меню, перенос настроек на другой телефон), поиск по чатам, горячие клавиши Esc и Ctrl+K</li><li>25 новых возможностей: команды /время, /конвертер 5 км в м, /процент 20 от 150, /пароль, /символы текст, /дата 31.05, /возраст 01.09.2014, /секундомер, /напомни 10 сделать ДЗ, /помодоро, /шаблон, /цитата, /случайное, /экспорт, /сегодня; цитата дня, «Не беспокоить», авто-тема ночью, минимализм, вибрация, установка и обновление приложения, статус сети</li><li>⚔️ Дуэль знаний: два одноклассника отвечают на одни и те же 5 вопросов (от Vesper AI по вашему ДЗ или из базы), побеждает быстрый и точный. Строка в «Чатах» или команда /дуэль</li><li>🏆 Достижения с наградой в коинах: кнопка «⋯» → «Достижения»</li><li>🎯 Игры: /число (угадай число, ответы командой /ч 50) и /викторина (вопросы задаёт Vesper AI)</li><li>В «ДЗ» у каждого задания кнопка «✨ Спросить» — вопрос Vesper AI уже подставлен</li><li>На вкладке «Общий чат» появляется точка, когда есть новое, а у «ДЗ» — число заданий со сроком сегодня или завтра</li><li>Объявления: крестик теперь значит «прочитал», админ видит счёт командой /прочитали</li><li>Звонки обновлены: шумо- и эхоподавление, экран не гаснет во время звонка, кнопка 🔄 переключает камеру, при пропаже связи звонок не обрывается сразу, а ждёт восстановления</li><li>Переписка с Vesper AI хранится только на твоём устройстве; кнопка «Очистить» стирает её</li><li>Vesper AI может ошибаться — важное проверяй, а личные данные ему не пиши</li></ul><h3>Какие телефоны подходят</h3><ul><li>iPhone и iPad: iOS 14.5 и новее. Уведомления в приложении на экране «Домой» работают с iOS 16.4</li><li>Android: Chrome 87 и новее (обычно Android 7 и выше). Если чат выглядит криво, обнови Chrome в Google Play</li><li>Открывай чат в самом Chrome или Safari: во встроенном браузере других приложений звонки и голосовые могут не работать</li></ul>
 <h3>Версия 3.1</h3><ul><li>Звонки и видеозвонки в личных сообщениях: кнопки 📞 и 🎥 вверху диалога</li><li>Истории на 24 часа: полоска с аватарками сверху, как в Telegram</li><li>Нижнее меню с иконками, как в Telegram</li><li>Зимняя ❄ и осенняя 🍂 темы, свой фон чата из фото (Стиль)</li><li>Рамки вокруг аватарки (Профиль → Рамка аватарки)</li><li>Подарки можно «поставить» рядом с ником, у лимитных есть номер покупки; в магазине появились лимитные подарки</li><li>Переводы коинов между участниками (в профиле) и розыгрыши коинов от админа</li><li>Титулы и админка, которые выдаёт главный админ; расписание во вкладке «ДЗ»</li><li>🎁 Ежедневный бонус в магазине: 10 🪙 в день, за каждый день подряд чуть больше (до 15)</li><li>🎂 Дни рождения: укажи дату в профиле, и в этот день чат поздравит</li><li>🪙 «Участник дня» и 🏆 топ коинов на вкладке «Участники»</li><li>Новые команды: /рулетка, /обнять Имя, /мяу, /топ</li></ul>
  <h3>Версия 3.0-beta (ранняя, только для тебя)</h3><ul><li>Стикеры — кнопка рядом с эмодзи, 6 штук, ещё один разблокируется за коины</li><li>«Печатает...» — видно, когда собеседник набирает сообщение</li><li>Коины 🪙 — баланс в профиле; в профиле другого участника можно начислить монеты за доброе дело (с причиной)</li><li>Магазин 🪙 — тратишь коины на подарки (пока символические, без автоэффекта кроме отметки «куплено» и разблокировки стикера)</li><li>Это сырая бета: баланс и покупки считаются без защиты от гонки запросов — при двух пользователях не страшно, но не стресс-тестировано</li></ul>
@@ -548,7 +598,7 @@ async function isVip(n) {
   if (!(k in vipCache)) vipCache[k] = (await sha(k)) === VIP_HASH;
   return vipCache[k];
 }
-const VERSION = "3.3";
+const VERSION = "3.4";
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (IS_IOS) document.documentElement.classList.add("ios");
 function pushN(title, body) {
@@ -631,6 +681,16 @@ function showReg() {
   $("s1").classList.add("hide"); $("s2").classList.remove("hide");
   $("gate").classList.remove("hide"); $("fn").focus();
 }
+// Лимит регистраций: считаем разных учеников в списке участников (повторные аккаунты одного имени и главный админ не в счёт).
+// Своё уже занятое имя можно использовать снова. Ограничение работает в самом приложении.
+async function classFull(nick) {
+  let us = {}; try { us = (await dbGet("users")) || {}; } catch (e) { return false; }
+  const entries = Object.values(us).filter(u => u && u.nick);
+  await Promise.all([...new Set(entries.map(u => u.nick))].map(n => isVip(n)));
+  const seen = new Set();
+  for (const u of entries) { const k = vipKey(u.nick); if (!vipCache[k]) seen.add(k); }
+  return !seen.has(vipKey(nick)) && seen.size >= CLASS_SIZE;
+}
 async function register0() {
   if (!consentOk()) { showConsent(); return; }
   const clean = v => v.trim().replace(/\s+/g, " ");
@@ -639,6 +699,7 @@ async function register0() {
   if (fn.length < 2 || ln.length < 2) { $("err").textContent = "Введи имя и фамилию"; return }
   const nick = fn + " " + ln;
   if (await needPw(nick) && !(await pwOk($("apw").value))) { $("pwrow").classList.remove("hide"); $("err").textContent = "Для этого имени нужен пароль"; return }
+  if (!(await isVip(nick)) && await classFull(nick)) { $("err").textContent = "Мест нет: в классе уже " + CLASS_SIZE + " участников. Напиши учителю."; return; }
   store.set("dp_nick", nick);
   if (!store.get("dp_uid")) store.set("dp_uid", Math.random().toString(36).slice(2) + Date.now().toString(36));
   if (await isVip(nick)) {   // имя главного админа защищено паролем (проверен выше): баны по имени и старые флаги на него не действуют
@@ -685,6 +746,7 @@ function tset(path, val) {
 // ===== Настоящий вход: Firebase Auth (общий аккаунт класса, пароль выводится из кода доступа) =====
 const FB_API_KEY = "";   // ← вставьте Web API Key из Firebase (Project settings) ПОСЛЕ создания пользователя, см. /доступ
 const AUTH_EMAIL = "class@vesper.app";
+const CLASS_SIZE = 29;   // сколько учеников в классе: лимит регистраций и счётчик объявления «прочитали N из 29». Профиль главного админа не считается
 let _tok = "", _tokExp = 0, _tokP = null;
 if (!FB_API_KEY && !DEMO) console.warn("Vesper: FB_API_KEY пуст — вход в Firebase выключен, база должна быть закрыта иначе. См. SETUP.md");
 function tok(force) {
@@ -1571,6 +1633,15 @@ async function openProfile(id) {
       } catch (e) { ab.disabled = false; }
     };
     box.appendChild(ab);
+    if (await isVip(nick || "")) {   // аккаунт с админским именем: один из моих прошлых аккаунтов
+      const ml = document.createElement("div"); ml.className = "lh"; ml.textContent = "Мой аккаунт"; box.appendChild(ml);
+      const mw = document.createElement("div"); mw.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+      const mpw = document.createElement("input"); mpw.type = "password"; mpw.placeholder = "Админский пароль"; mpw.autocomplete = "off"; mpw.style.cssText = "flex:1;min-width:140px;margin:0";
+      const mgo = document.createElement("button"); mgo.type = "button"; mgo.className = "pbtn"; mgo.textContent = "Войти в этот аккаунт";
+      const merr = document.createElement("div"); merr.className = "err"; merr.style.cssText = "min-height:0;margin:4px 0 0";
+      mgo.onclick = () => switchAccount(id, mpw.value, merr);
+      mw.append(mpw, mgo); box.append(mw, merr);
+    }
   } else if (!self && !selfVipCache && !(await isVip(nick || ""))) {
     const tw = document.createElement("div"); tw.style.cssText = "display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
     const tamt = document.createElement("input"); tamt.type = "number"; tamt.placeholder = "Кол-во"; tamt.style.cssText = "width:90px;margin:0"; tamt.min = "1";
@@ -1845,15 +1916,166 @@ async function openAccs() {
     box.appendChild(row);
   }
 }
-async function switchAccount(id) {
+async function switchAccount(id, pw, errEl) {
   if (!isMainAdmin()) return;
-  if (!(await pwOk($("acpw").value))) { $("acerr").textContent = "Неверный админский пароль"; return; }
-  if (!(await ownAccounts()).some(([x]) => x === id)) { $("acerr").textContent = "Этот аккаунт не относится к админскому имени"; return; }
+  if (pw === undefined) pw = $("acpw").value;
+  if (!errEl) errEl = $("acerr");
+  if (!(await pwOk(pw))) { errEl.textContent = "Неверный админский пароль"; return; }
+  if (!(await ownAccounts()).some(([x]) => x === id)) { errEl.textContent = "Этот аккаунт не относится к админскому имени"; return; }
   try { await dbPatch({ ["bans/" + id]: null }); } catch (e) {}
+  await logAdmin("Вход в свой старый аккаунт …" + id.slice(-6));
   store.set("dp_uid", id); store.del("dp_ban");
   location.reload();
 }
 $("acclose").onclick = () => $("accs").classList.add("hide");
+
+/* ===== 3.4 «Класс»: события, ответы «иду / не иду», напоминания; инструменты админа ===== */
+let evData = {}, rsvpData = {};
+const fmtWhen = ms => new Date(ms).toLocaleString("ru-RU", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const evTime = e => { const t = new Date(e && e.d).getTime(); return isNaN(t) ? 0 : t; };
+async function loadClass() { try { evData = (await dbGet("events")) || {}; rsvpData = (await dbGet("rsvp")) || {}; } catch (e) {} }
+async function logAdmin(act) { try { await dbPatch({ ["adminlog/" + mkKey()]: { ts: Date.now(), by: me, act: String(act).slice(0, 160) } }); } catch (e) {} }
+// ответы считаются по ученикам (не по аккаунтам), профиль главного админа не считается
+function evAnswers(k) {
+  const by = {};
+  for (const [id, v] of Object.entries(rsvpData[k] || {})) {
+    if (!v || typeof v !== "object") continue;
+    const nick = v.n || (users[id] && users[id].nick) || ("участник …" + id.slice(-4)), key = vipKey(nick);
+    if (vipCache[key]) continue;
+    if (!by[key] || (+v.t || 0) >= (by[key].t || 0)) by[key] = { a: +v.a, t: +v.t || 0, nick };
+  }
+  return by;
+}
+async function answerEvent(k, a) {
+  if (!uid) return;
+  const rec = { a, t: Date.now(), n: me };
+  try { if (await dbPatch({ ["rsvp/" + k + "/" + uid]: rec })) { (rsvpData[k] = rsvpData[k] || {})[uid] = rec; renderClass(); } } catch (e) {}
+}
+function evCard(k, e, past) {
+  const card = document.createElement("div"); card.className = "ev" + (past ? " past" : "");
+  const h = document.createElement("h4"); h.textContent = e.t || "Событие"; card.appendChild(h);
+  const w = document.createElement("div"); w.className = "w"; w.textContent = fmtWhen(evTime(e)) + (e.p ? " · " + e.p : ""); card.appendChild(w);
+  if (e.n) { const n = document.createElement("div"); n.className = "sm"; n.textContent = e.n; card.appendChild(n); }
+  const by = evAnswers(k), mine = by[vipKey(me || "")], adm = isAdmin(), isMain = isMainAdmin();
+  if (!isMain) {
+    const ans = document.createElement("div"); ans.className = "ans";
+    for (const [a, label] of [[1, "Иду"], [0, "Не иду"], [2, "Не знаю"]]) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (mine && mine.a === a) b.className = "on";
+      b.onclick = () => answerEvent(k, a); ans.appendChild(b);
+    }
+    card.appendChild(ans);
+  }
+  const cnt = [0, 0, 0]; for (const v of Object.values(by)) { if (v.a === 1) cnt[0]++; else if (v.a === 0) cnt[1]++; else cnt[2]++; }
+  const sm = document.createElement("div"); sm.className = "sm";
+  sm.textContent = "Идут " + cnt[0] + " · Не идут " + cnt[1] + " · Не знают " + cnt[2] + " · Нет ответа " + Math.max(0, CLASS_SIZE - Object.keys(by).length);
+  card.appendChild(sm);
+  if (adm) {
+    const row = document.createElement("div"); row.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:8px";
+    const who = document.createElement("button"); who.type = "button"; who.className = "pbtn"; who.textContent = "Кто как ответил";
+    const list = document.createElement("div"); list.className = "hide"; list.style.marginTop = "6px";
+    who.onclick = () => {
+      list.textContent = "";
+      const groups = [["Идут", 1], ["Не идут", 0], ["Не знают", 2]];
+      for (const [title, a] of groups) { const names = Object.values(by).filter(v => v.a === a).map(v => v.nick).sort((x, y) => x.localeCompare(y, "ru")); const r = document.createElement("div"); r.className = "row34"; r.textContent = title + " (" + names.length + "): " + (names.join(", ") || "—"); list.appendChild(r); }
+      list.classList.toggle("hide");
+    };
+    const del = document.createElement("button"); del.type = "button"; del.className = "pbtn"; del.textContent = "Удалить";
+    del.onclick = async () => { if (!confirm("Удалить событие «" + (e.t || "") + "»?")) return; await dbPatch({ ["events/" + k]: null, ["rsvp/" + k]: null }); delete evData[k]; delete rsvpData[k]; logAdmin("Событие удалено: " + (e.t || "")); renderClass(); };
+    row.append(who, del); card.append(row, list);
+  }
+  return card;
+}
+function renderClass() {
+  const box = $("clsl"); box.textContent = "";
+  const now = Date.now(), all = Object.entries(evData).filter(([, e]) => e && e.t && evTime(e)).sort((a, b) => evTime(a[1]) - evTime(b[1]));
+  const up = all.filter(([, e]) => evTime(e) >= now - 3 * 3600e3), past = all.filter(([, e]) => evTime(e) < now - 3 * 3600e3).slice(-3);
+  if (!up.length) { const e = document.createElement("div"); e.className = "sm"; e.style.margin = "12px 0"; e.textContent = "Пока нет предстоящих событий."; box.appendChild(e); }
+  for (const [k, e] of up) box.appendChild(evCard(k, e, false));
+  if (past.length) { const h = document.createElement("div"); h.className = "sec"; h.textContent = "Прошедшие"; box.appendChild(h); for (const [k, e] of past.reverse()) box.appendChild(evCard(k, e, true)); }
+  $("evnew").classList.toggle("hide", !isAdmin());
+}
+async function openClass() { $("everr").textContent = ""; $("evform").classList.add("hide"); await loadClass(); renderClass(); $("cls").classList.remove("hide"); }
+async function saveEvent() {
+  if (!isAdmin()) return;
+  const t = $("evt").value.trim(), d = $("evd").value, tm = $("evtm").value || "09:00";
+  if (!t || !d) { $("everr").textContent = "Укажи название и дату"; return; }
+  const rec = { t, d: d + "T" + tm, p: $("evp").value.trim(), n: $("evn").value.trim(), by: me, ts: Date.now() };
+  if (!(await dbPatch({ ["events/" + mkKey()]: rec }))) { $("everr").textContent = "Не удалось сохранить"; return; }
+  logAdmin("Событие: " + t); ["evt", "evd", "evtm", "evp", "evn"].forEach(i => $(i).value = ""); $("evform").classList.add("hide");
+  await loadClass(); renderClass();
+}
+// напоминание за сутки: один раз на событие на этом устройстве
+async function remindTick() {
+  if (!me) return;
+  await loadClass();
+  const now = Date.now();
+  for (const [k, e] of Object.entries(evData)) {
+    const t = evTime(e); if (!e || !t || t < now || t > now + 24 * 3600e3 || store.get("dp_evr_" + k)) continue;
+    store.set("dp_evr_" + k, "1");
+    const answered = !!evAnswers(k)[vipKey(me)], msg = "⏰ Скоро: " + e.t + " · " + fmtWhen(t) + (answered || isMainAdmin() ? "" : ". Ответь в «Класс»: идёшь или нет");
+    localNotice(msg); try { if (window.Notification && Notification.permission === "granted") new Notification("Класс 6Б", { body: msg }); } catch (er) {}
+  }
+}
+setInterval(remindTick, 120000); setTimeout(remindTick, 6000);
+$("cls34").onclick = openClass; $("clsc").onclick = () => $("cls").classList.add("hide");
+$("evnew").onclick = () => $("evform").classList.toggle("hide"); $("evsave").onclick = saveEvent;
+
+// ---------- инструменты админа ----------
+async function classCount() {
+  const us = Object.values((await dbGet("users")) || {}).filter(u => u && u.nick);
+  await Promise.all([...new Set(us.map(u => u.nick))].map(n => isVip(n)));
+  return new Set(us.filter(u => !vipCache[vipKey(u.nick)]).map(u => vipKey(u.nick))).size;
+}
+async function shallowCount(path) { try { const j = await (await fb(path, "?shallow=true")).json(); return j && typeof j === "object" && !j.error ? Object.keys(j).length : 0; } catch (e) { return -1; } }
+async function securityCheck() {
+  const rows = [], add = (lvl, text) => rows.push({ lvl, text });
+  add(VERIFIER ? "ok" : "bad", VERIFIER ? "Код доступа проверяется через PBKDF2 (VERIFIER задан)" : "VERIFIER не задан: код проверяется слабым SHA-256. Выполните шаг 2 из SETUP.md");
+  if (VERIFIER && CODE_HASH) add("warn", "В файле остался CODE_HASH: удалите эту строку, она облегчает подбор кода");
+  add(FB_API_KEY ? "ok" : "bad", FB_API_KEY ? "Вход в Firebase включён" : "FB_API_KEY пуст: приложение ходит в базу без входа. Шаг 3 из SETUP.md");
+  try {
+    const r = await fetch(DB_URL + "/.json?shallow=true"); let j = null; try { j = await r.json(); } catch (e) {}
+    if (r.ok && !(j && j.error)) add("bad", "База открыта для чтения всем, у кого есть её адрес. Опубликуйте правила из database.rules.json (шаг 4)");
+    else add("ok", "База закрыта: без входа она не читается");
+  } catch (e) { add("warn", "Не удалось проверить, открыта ли база (нет сети?)"); }
+  try { const n = await classCount(); add(n > CLASS_SIZE ? "warn" : "ok", "Учеников в чате: " + n + " из " + CLASS_SIZE); } catch (e) {}
+  const msgs = await shallowCount("messages"), files = await shallowCount("files");
+  if (msgs >= 0) add(msgs > 5000 ? "warn" : "ok", "Сообщений в общем чате: " + msgs + (msgs > 5000 ? ". Пора сделать копию и почистить" : ""));
+  if (files >= 0) add(files > 100 ? "warn" : "ok", "Видео и голосовых в базе: " + files + (files > 100 ? ". Лимит Firebase 1 ГБ, скоро может не хватить" : ""));
+  add("info", "Запись в базу без входа не проверяется: если чтение закрыто, закрыта и запись");
+  return rows;
+}
+async function runSecurity() {
+  const box = $("adtsecl"); box.textContent = "Проверяю…";
+  const rows = await securityCheck(); box.textContent = "";
+  for (const r of rows) { const d = document.createElement("div"); d.className = "row34"; d.textContent = ({ ok: "✅ ", bad: "❌ ", warn: "⚠️ ", info: "ℹ️ " })[r.lvl] + r.text; box.appendChild(d); }
+}
+async function buildBackup() {
+  const out = { exported: new Date().toISOString(), by: me, note: "Личные переписки и содержимое вложений в копию не входят." };
+  const strip = v => { if (typeof v === "string") return v.startsWith("data:") ? "[вложение]" : v; if (Array.isArray(v)) return v.map(strip); if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = strip(x); return o; } return v; };
+  for (const k of ["messages", "users", "profiles", "announce", "events", "rsvp", "hw", "bans", "adminlog"]) { try { out[k] = strip(await dbGet(k)); } catch (e) { out[k] = null; } }
+  return out;
+}
+async function backupNow() {
+  if (!isAdmin()) return;
+  $("adtbkm").textContent = "Собираю копию…";
+  try {
+    const data = await buildBackup(), blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vesper-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("adtbkm").textContent = "Готово: файл сохранён на устройстве"; logAdmin("Резервная копия чата");
+  } catch (e) { $("adtbkm").textContent = "Не удалось собрать копию"; }
+}
+async function renderLog() {
+  const box = $("adtlog"); box.textContent = "…";
+  const l = (await dbGet("adminlog")) || {}, ks = Object.keys(l).sort().slice(-40).reverse(); box.textContent = "";
+  if (!ks.length) { box.textContent = "Пока пусто"; return; }
+  for (const k of ks) { const x = l[k]; if (!x) continue; const d = document.createElement("div"); d.className = "row34"; d.textContent = new Date(+x.ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + (x.by || "") + ": " + (x.act || ""); box.appendChild(d); }
+}
+async function openTools() { if (!isMainAdmin()) return; $("adtsecl").textContent = ""; $("adtbkm").textContent = ""; $("adt").classList.remove("hide"); renderLog(); }
+$("adt34").onclick = openTools; $("adtc").onclick = () => $("adt").classList.add("hide");
+$("adtsec").onclick = runSecurity; $("adtbk").onclick = backupNow;
+setInterval(() => { const b = $("adt34"); if (b) b.classList.toggle("hide", !isMainAdmin()); }, 2000);
+
 
 $("apw").onkeydown = e => { if (e.key === "Enter") register(); };
 /* ===== 2.8 ===== */
@@ -1880,10 +2102,10 @@ async function banUser(id, nick) {
     }
     if (!ok) { alert("Не удалось забанить " + nick + ". Проверь интернет и попробуй ещё раз."); return; }
     bansList[id] = { nick, ts }; if (!nameIsVip) bansList[k] = { nick, ts }; delete users[id];
-    lastMemTouch = 0; renderMembers(); refreshLists();
+    lastMemTouch = 0; renderMembers(); refreshLists(); logAdmin("Бан: " + nick);
   } finally { banBusy = false; }
 }
-async function unbanUser2(nick) { lastMemTouch = 0; return unbanUser(nick); }
+async function unbanUser2(nick) { lastMemTouch = 0; const r = await unbanUser(nick); logAdmin("Разбан: " + nick); return r; }
 // исправление: двойное «присоединился к чату» при повторном нажатии
 async function register() {
   if (regBusy) return; regBusy = true;
@@ -1981,15 +2203,65 @@ async function command(t) {
 /* ===== 2.9: премиум и админ-функции ===== */
 function badge0() { const b = document.createElement("span"); b.className = "ck"; b.textContent = "\u2713"; b.title = "Подтверждён"; return b; }
 function badge() { const w = document.createElement("span"); w.appendChild(badge0()); const p = document.createElement("span"); p.className = "prem"; p.textContent = "Premium"; p.title = "Премиум-аккаунт"; w.appendChild(p); return w; }
+async function annStats() {
+  const a = await dbGet("announce"); if (!a || !a.text) return null;
+  const r = (await dbGet("annread")) || {}, names = {};
+  for (const [id, u] of Object.entries(users || {})) if (u && u.nick) names[id] = u.nick;
+  for (const [id, p] of Object.entries(profiles || {})) if (p && p.nick && !names[id]) names[id] = p.nick;
+  await Promise.all([...new Set(Object.values(names))].map(n => isVip(n)));
+  const readAt = {};   // uid -> время отметки (0 для старого формата)
+  for (const [id, v] of Object.entries(r)) {
+    const obj = v && typeof v === "object", ts = obj ? +v.a : +v;
+    if (ts === +a.ts) readAt[id] = obj ? +v.t || 0 : 0;
+  }
+  const byNick = {};   // один ученик с несколькими аккаунтами считается один раз
+  for (const [id, nick] of Object.entries(names)) {
+    if (vipCache[vipKey(nick)] || nick === a.by) continue;
+    (byNick[vipKey(nick)] = byNick[vipKey(nick)] || { nick, ids: [] }).ids.push(id);
+  }
+  const read = [], unread = [], known = new Set();
+  for (const e of Object.values(byNick)) {
+    e.ids.forEach(id => known.add(id));
+    const ts = e.ids.filter(id => id in readAt).map(id => readAt[id]);
+    if (ts.length) read.push({ nick: e.nick, t: Math.max(...ts) }); else unread.push({ nick: e.nick });
+  }
+  for (const [id, t] of Object.entries(readAt)) if (!known.has(id) && !names[id]) read.push({ nick: "участник …" + id.slice(-4), t });
+  read.sort((x, y) => x.t - y.t); unread.sort((x, y) => x.nick.localeCompare(y.nick, "ru"));
+  const seen = read.length + unread.length;
+  return { a, read, unread, total: Math.max(CLASS_SIZE, seen), notJoined: Math.max(0, CLASS_SIZE - seen) };
+}
 async function pollAnn() {
   if (!me) return;
   try {
-    const a = await dbGet("announce");
-    if (a && a.text && store.get("dp_annx") !== String(a.ts)) { $("anntx").textContent = "📢 " + a.text; $("ann").dataset.ts = a.ts; $("ann").classList.remove("hide"); }
-    else $("ann").classList.add("hide");
+    const a = await dbGet("announce"), adm = isMainAdmin() || (!!a && a.by === me);
+    if (a && a.text && (adm || store.get("dp_annx") !== String(a.ts))) {
+      $("anntx").textContent = "📢 " + a.text; $("ann").dataset.ts = a.ts; $("ann").classList.remove("hide");
+      $("annok").classList.toggle("hide", adm); $("annx").classList.toggle("hide", adm); $("annwho").classList.toggle("hide", !adm);
+      if (adm) { const st = await annStats(); if (st) $("annwho").textContent = "Прочитали " + st.read.length + " из " + st.total; }
+    } else $("ann").classList.add("hide");
   } catch (e) {}
 }
-async function setAnn(t) { t = (t || "").trim().slice(0, 200); await dbPatch({ announce: t ? { text: t, ts: Date.now(), by: me } : null }); pollAnn(); }
+function annRead() {
+  const ts = +$("ann").dataset.ts; store.set("dp_annx", $("ann").dataset.ts || ""); $("ann").classList.add("hide");
+  if (ts && uid) { try { dbPatch({ ["annread/" + uid]: { a: ts, t: Date.now() } }); } catch (e) {} }
+}
+async function openAnnWho(st) {
+  if (!isAdmin()) return;
+  st = st || await annStats();
+  const box = $("annwl"); box.textContent = "";
+  if (!st) { $("annwt").textContent = "Сейчас нет объявления."; $("annw").classList.remove("hide"); return; }
+  $("annwt").textContent = "📢 " + st.a.text;
+  const sec = (title, arr, fn) => {
+    const h = document.createElement("div"); h.className = "lh"; h.textContent = title + " (" + arr.length + ")"; box.appendChild(h);
+    if (!arr.length) { const e = document.createElement("div"); e.style.cssText = "font:14px var(--sans);color:var(--mut)"; e.textContent = "—"; box.appendChild(e); }
+    for (const x of arr) { const r = document.createElement("div"); r.style.cssText = "font:15px var(--sans);margin:3px 0"; r.textContent = fn(x); box.appendChild(r); }
+  };
+  sec("Прочитали", st.read, x => "✓ " + x.nick + (x.t ? " · " + new Date(x.t).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""));
+  sec("Не прочитали", st.unread, x => "○ " + x.nick);
+  if (st.notJoined) { const h = document.createElement("div"); h.className = "lh"; h.textContent = "Ещё не регистрировались: " + st.notJoined; box.appendChild(h); }
+  $("annw").classList.remove("hide");
+}
+async function setAnn(t) { t = (t || "").trim().slice(0, 200); await dbPatch({ announce: t ? { text: t, ts: Date.now(), by: me } : null }); logAdmin(t ? "Объявление: " + t.slice(0, 80) : "Объявление снято"); pollAnn(); }
 async function adminStats() {
   try {
     const m = await dbGet("messages"), us = Object.values(users || {}).filter(u => u && u.nick);
@@ -2008,7 +2280,8 @@ async function adminCmd(t) {
   return true;
 }
 (function () {
-  $("annx").onclick = () => { store.set("dp_annx", $("ann").dataset.ts || ""); $("ann").classList.add("hide"); };
+  $("annx").onclick = annRead; $("annok").onclick = annRead;
+  $("annwho").onclick = () => openAnnWho(); $("annwc").onclick = () => $("annw").classList.add("hide");
   $("adb").onclick = () => { if (isAdmin()) $("adp").classList.remove("hide"); };
   $("adx").onclick = () => $("adp").classList.add("hide");
   $("adpub").onclick = async () => { const v = $("adin").value.trim(); if (!v) return; await setAnn(v); $("adin").value = ""; alert("Объявление опубликовано"); };
@@ -2751,9 +3024,8 @@ async function cmd32(t) {
     showAch();
   } else if (c === "/прочитали") {
     if (!isAdmin()) { localNotice("Эта команда только для админа"); return true; }
-    const a = await dbGet("announce"); if (!a || !a.text) { localNotice("Сейчас нет объявления"); return true; }
-    const r = (await dbGet("annread")) || {}, n = Object.values(r).filter(v => v === a.ts).length, tot = Object.keys(users).length;
-    localNotice("📢 Прочитали объявление: " + n + (tot ? " из " + tot : ""));
+    const st = await annStats(); if (!st) { localNotice("Сейчас нет объявления"); return true; }
+    localNotice("📢 Прочитали " + st.read.length + " из " + st.total); openAnnWho(st);
   } else if (c === "/кнб") {
     const o = ["камень", "ножницы", "бумага"], u = rest ? o.findIndex(x => x.startsWith(rest.toLowerCase().slice(0, 3))) : -1;
     if (u < 0) { localNotice("Пример: /кнб камень (или ножницы, бумага)"); return true; }
@@ -2854,7 +3126,6 @@ async function dayHook() {
   if (store.get("dp_st_d") !== d) { const n = store.get("dp_st_d") === dayStr(y) ? (+store.get("dp_st_n") || 0) + 1 : 1; store.set("dp_st_d", d); store.set("dp_st_n", String(n)); }
   if ((+store.get("dp_st_n") || 0) >= 3) achGive("streak");
 }
-$("annx").addEventListener("click", () => { const ts = +$("ann").dataset.ts; if (ts && uid) { try { dbPatch({ ["annread/" + uid]: ts }); } catch (e) {} } });
 function splash32() {
   const o = document.createElement("div"); o.id = "sp32";
   o.innerHTML = '<div class="bx"><div style="font-size:54px">✨</div><h1>Vesper 3.3</h1><p>Vesper 3.3: быстрые действия, черновики, избранное и удобнее работа с сообщениями.</p></div>';
