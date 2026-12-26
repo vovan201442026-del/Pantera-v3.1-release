@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f26">
+<!-- Если измените адрес базы, поправьте его же в connect-src -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; connect-src 'self' https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Vesper X</title>
+<style>
+:root{--night:#0a0f26;--dusk:#1d2a63;--violet:#5b3fa0;--rose:#f0a79a;--gold:#f6d58e;--pale:#eef1ff;--serif:"PT Serif",Georgia,"Times New Roman",serif;--disp:"Playfair Display",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#05081a;color:var(--pale);font:16px/1.45 var(--serif)}
+.hide{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;pointer-events:none;z-index:5}
+#hud>*{pointer-events:auto}
+#mark{font:700 27px/1 var(--disp);letter-spacing:.02em;background:linear-gradient(180deg,#fff3c9,#f6d58e 55%,#e0a860);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mark small{display:block;margin-top:5px;font:400 11px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--pale);opacity:.75;-webkit-text-fill-color:var(--pale)}
+#tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
+.ibtn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0a0f2699;color:var(--pale);font-size:19px;line-height:1;backdrop-filter:blur(6px);cursor:pointer;position:relative;padding:0}
+.ibtn.on{border-color:var(--gold);box-shadow:0 0 14px #f6d58e55}
+.ibtn .bd{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#2a1030;font:700 11px/18px var(--serif);text-align:center;padding:0 4px}
+#status{position:fixed;left:14px;top:calc(74px + env(safe-area-inset-top,0px));font-size:13px;line-height:1.5;opacity:.9;z-index:4;text-shadow:0 1px 6px #000a;pointer-events:none}
+#lbls{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-100%);max-width:210px;padding:6px 10px;border-radius:12px;background:#0a0f26d9;border:1px solid #ffffff2b;font-size:13px;animation:rise 7s ease-out forwards}
+.lbl b{display:block;font-size:11px;color:var(--gold);letter-spacing:.04em}
+@keyframes rise{0%{opacity:0;margin-top:0}8%{opacity:1}80%{opacity:1}100%{opacity:0;margin-top:-70px}}
+.panel{position:fixed;left:0;right:0;bottom:0;max-height:72vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#171f52f2,#0a0f26fa);border-top:1px solid #ffffff2b;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(10px);z-index:20;max-width:720px;margin:0 auto}
+.panel h2{margin:0 0 8px;font:700 21px var(--disp);color:var(--gold)}
+.panel .x{position:absolute;right:12px;top:10px}
+.panel p.sm,.sm{font-size:13px;opacity:.8;margin:4px 0}
+#msgs{flex:1;overflow-y:auto;min-height:120px;margin:4px 0 8px;-webkit-overflow-scrolling:touch}
+.mm{margin:6px 0;padding:7px 11px;border-radius:14px;background:#ffffff12;max-width:88%;word-wrap:break-word;overflow-wrap:anywhere}
+.mm.me{margin-left:auto;background:#5b3fa099}
+.mm b{display:block;font-size:11px;color:var(--gold);letter-spacing:.03em}
+.mm i{float:right;margin:2px 0 0 10px;font:11px var(--serif);opacity:.55}
+form{display:flex;gap:8px}
+input[type=text],textarea{flex:1;min-width:0;padding:11px 14px;border-radius:22px;border:1px solid #ffffff33;background:#ffffff14;color:var(--pale);font:inherit}
+button.go{padding:10px 18px;border-radius:22px;border:0;background:linear-gradient(180deg,#f6d58e,#e0a860);color:#2a1a05;font:700 15px var(--serif);cursor:pointer}
+button.go:disabled{opacity:.5}
+button.alt{padding:9px 14px;border-radius:18px;border:1px solid #ffffff44;background:transparent;color:var(--pale);font:inherit;cursor:pointer}
+#card{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,360px);padding:14px 16px;border-radius:18px;background:#0a0f26ee;border:1px solid #ffffff33;z-index:15;backdrop-filter:blur(8px)}
+#card h3{margin:0 0 2px;font:700 20px var(--disp)}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;font:700 10px var(--serif);letter-spacing:.08em;color:#1c1500;background:linear-gradient(180deg,#e9cf6a,#c9a227);vertical-align:middle}
+.tag.t{background:linear-gradient(180deg,#f9c9bf,#f0a79a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#mood{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;z-index:8;pointer-events:none}
+#mood>div{pointer-events:auto;display:inline-block;padding:9px 14px;border-radius:22px;background:#0a0f26cc;border:1px solid #ffffff26;font-size:13px}
+#mood button{margin:4px 3px 0;padding:6px 8px;font-size:21px;border-radius:12px;border:1px solid #ffffff2b;background:#ffffff10;cursor:pointer}
+.list{overflow-y:auto;margin:6px 0}
+.pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 6px;border:0;border-bottom:1px solid #ffffff14;background:transparent;color:var(--pale);font:inherit;cursor:pointer}
+.pick.on{background:#f6d58e22}
+.dot{width:9px;height:9px;border-radius:50%;background:#ffffff44;flex:none}.dot.on{background:#8fe3a1;box-shadow:0 0 8px #8fe3a1aa}
+#lock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse 90% 45% at 50% 108%,#f0a79acc,transparent 70%),linear-gradient(180deg,#0a0f26,#1d2a63 58%,#5b3fa0);z-index:50}
+#lock h1{font:700 44px/1.1 var(--disp);margin:0 0 6px;background:linear-gradient(180deg,#fff3c9,#f6d58e 55%,#e0a860);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lock p{max-width:420px;margin:8px 0}
+#cd{font:700 30px var(--disp);color:var(--gold);margin:14px 0;letter-spacing:.03em}
+#toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:40;pointer-events:none;width:min(92vw,420px)}
+.toast{padding:9px 14px;border-radius:14px;background:#0a0f26f0;border:1px solid var(--gold);font-size:14px;text-align:center;animation:fade 6s forwards}
+@keyframes fade{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+a.alt{display:inline-block;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.lbl,.toast{animation-duration:.01s;animation-delay:6s}}
+</style></head><body>
+<canvas id="sky"></canvas>
+<div id="hud">
+  <div id="mark">Vesper X<small id="sub">небо класса 6Б</small></div>
+  <div id="tools">
+    <button class="ibtn" id="bTalk" type="button" aria-label="Разговор" title="Разговор">💬<span class="bd hide" id="bdTalk"></span></button>
+    <button class="ibtn" id="bGift" type="button" aria-label="Звезда дня" title="Звезда дня">✨</button>
+    <button class="ibtn" id="bList" type="button" aria-label="Список участников" title="Список">☰</button>
+    <button class="ibtn on" id="bLinks" type="button" aria-label="Связи" title="Связи разговоров">⌁</button>
+    <button class="ibtn" id="bNames" type="button" aria-label="Имена" title="Имена">Аа</button>
+    <button class="ibtn" id="bCalm" type="button" aria-label="Спокойный режим" title="Спокойный режим">☾</button>
+    <button class="ibtn" id="bSound" type="button" aria-label="Звук" title="Звук">🔇</button>
+    <button class="ibtn hide" id="bCare" type="button" aria-label="Кого заметить" title="Кого заметить">♡</button>
+    <a class="ibtn" id="bBack" href="index.html" aria-label="В чат" title="В обычный Vesper" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">✕</a>
+  </div>
+</div>
+<div id="status"></div>
+<div id="lbls"></div>
+<div id="toast"></div>
+<div id="card" class="hide"></div>
+<div id="mood" class="hide"><div>Как ты сегодня? <span id="moodBtns"></span></div></div>
+
+<section id="sheet" class="panel hide" aria-label="Разговор">
+  <button class="alt x" id="sheetX" type="button" aria-label="Закрыть">✕</button>
+  <h2>Разговор</h2>
+  <div id="msgs"></div>
+  <form id="f"><input id="tx" type="text" maxlength="1000" placeholder="Сказать классу" autocomplete="off"><button class="go" id="sendBtn" type="submit">➤</button></form>
+  <p class="sm" id="fm"></p>
+  <div id="adminRow" class="hide"><button class="alt" id="clearBtn" type="button">🗑 Очистить чат</button></div>
+  <div id="clearBox" class="hide">
+    <p class="sm">Удалит всю переписку общего разговора у всех, вместе с реакциями и вложениями. Вернуть нельзя. Сначала скачайте копию.</p>
+    <input id="clearWord" type="text" placeholder="Введите УДАЛИТЬ" autocomplete="off" style="flex:none;width:100%;margin:6px 0">
+    <div class="row"><button class="alt" id="clearBackup" type="button">Скачать копию</button><button class="go" id="clearGo" type="button">Удалить навсегда</button></div>
+    <p class="sm" id="clearMsg"></p>
+  </div>
+</section>
+<section id="gift" class="panel hide" aria-label="Звезда дня">
+  <button class="alt x" id="giftX" type="button" aria-label="Закрыть">✕</button>
+  <h2>Звезда дня</h2>
+  <p class="sm">Раз в день ты можешь подарить звезду однокласснику за доброе дело. Он увидит, от кого и за что. Количество звёзд никто не считает и не сравнивает.</p>
+  <div class="list" id="giftList"></div>
+  <input id="giftNote" type="text" maxlength="80" placeholder="За что? (по желанию)" autocomplete="off" style="flex:none;margin:6px 0">
+  <div class="row"><button class="go" id="giftGo" type="button">Подарить звезду</button><span class="sm" id="giftMsg"></span></div>
+</section>
+<section id="plist" class="panel hide" aria-label="Участники">
+  <button class="alt x" id="plistX" type="button" aria-label="Закрыть">✕</button>
+  <h2>Участники</h2><div class="list" id="plistBody"></div>
+</section>
+<section id="care" class="panel hide" aria-label="Кого заметить">
+  <button class="alt x" id="careX" type="button" aria-label="Закрыть">✕</button>
+  <h2>Кого заметить</h2>
+  <p class="sm">Это повод поговорить, а не оценка. Звёзды за 7 дней и настроение класса сегодня, только обобщённо.</p>
+  <div class="list" id="careBody"></div>
+</section>
+
+<div id="lock" class="hide">
+  <h1>Vesper X</h1>
+  <p id="lockT"></p>
+  <div id="cd" class="hide"></div>
+  <p class="sm" id="lockS"></p>
+  <div class="row" style="justify-content:center"><a class="alt" id="lockA" href="index.html" style="padding:10px 18px;border:1px solid #ffffff55;border-radius:20px;color:inherit;text-decoration:none">Открыть Vesper</a></div>
+</div>
+
+<script>
+/* ===== Vesper X: небо класса. Настройки ===== */
+const DEF = { db: "https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app", key: "", email: "class@vesper.app", vip: "252df6407b153620d3f3994c172a89f4eba2c55ac03418fb32176fbb3c2e652b" };
+const RELEASE = new Date("2027-01-15T15:00:00");   // как в трейлере; Pro и учитель могут зайти раньше
+const CHAT_URL = "index.html";
+const QUIET_HOURS = [22, 7];
+/* Если обычный Vesper (3.4.4+) уже открывался на этом устройстве, он сам передаёт сюда адрес базы и ключи (dp_cfg) */
+
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }, del: k => { try { localStorage.removeItem(k) } catch (e) {} } };
+let _cfg = {}; try { _cfg = JSON.parse(store.get("dp_cfg") || "null") || {}; } catch (e) {}
+const CFG = Object.assign({}, DEF, _cfg);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const vipKey = n => String(n || "").toLowerCase().replace(/\s+/g, "");
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, "0")).join("");
+const b64e = u => { let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const dayKey = (d = new Date()) => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+const firstName = n => String(n || "").split(" ")[0];
+
+/* ===== База: тот же формат и то же шифрование, что в обычном Vesper ===== */
+const E1 = "e1:"; let KEY = null;
+async function getKey() { if (KEY) return KEY; const raw = store.get("dp_k"); if (!raw) throw new Error("no key"); return KEY = await crypto.subtle.importKey("raw", b64d(raw), "AES-GCM", false, ["encrypt", "decrypt"]); }
+async function encLeaf(v) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await getKey(), new TextEncoder().encode(JSON.stringify(v)))); return E1 + b64e(iv) + "." + b64e(ct); }
+async function decLeaf(v) { if (typeof v !== "string" || !v.startsWith(E1)) return v; try { const [iv, ct] = v.slice(E1.length).split("."); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(iv) }, await getKey(), b64d(ct)))); } catch (e) { return undefined; } }
+async function encTree(v) { if (v === null || v === undefined) return v; if (Array.isArray(v)) return Promise.all(v.map(encTree)); if (typeof v === "object") { const ks = Object.keys(v), vs = await Promise.all(ks.map(k => encTree(v[k]))); const o = {}; ks.forEach((k, i) => o[k] = vs[i]); return o; } return encLeaf(v); }
+async function decTree(v) { if (v === null || v === undefined) return v; if (Array.isArray(v)) return Promise.all(v.map(decTree)); if (typeof v === "object") { const ks = Object.keys(v), vs = await Promise.all(ks.map(k => decTree(v[k]))); const o = {}; ks.forEach((k, i) => { if (vs[i] !== undefined) o[k] = vs[i]; }); return ks.length && !Object.keys(o).length ? undefined : o; } return decLeaf(v); }
+let _tok = "", _tokExp = 0, _tokP = null;
+function tok(force) {
+  if (!CFG.key) return Promise.resolve("");
+  if (_tok && Date.now() < _tokExp && !force) return Promise.resolve(_tok);
+  if (_tokP) return _tokP;
+  const p = (async () => { try { const pw = store.get("dp_ap"); if (!pw) return ""; const j = await (await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CFG.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: CFG.email, password: pw, returnSecureToken: true }) })).json(); if (!j.idToken) return ""; _tok = j.idToken; _tokExp = Date.now() + (+j.expiresIn - 120) * 1000; return _tok; } catch (e) { return ""; } })();
+  _tokP = p; p.finally(() => { if (_tokP === p) _tokP = null; }); return p;
+}
+async function dbU(path, q) { const t = await tok(), u = CFG.db + "/" + path + ".json" + (q || ""); return t ? u + (u.includes("?") ? "&" : "?") + "auth=" + encodeURIComponent(t) : u; }
+async function fb(path, q, init) { let r = await fetch(await dbU(path, q), init); if (r.status === 401 && CFG.key && await tok(true)) r = await fetch(await dbU(path, q), init); return r; }
+async function dbGet(path, last) { const q = last ? '?orderBy="$key"&limitToLast=' + last : ""; const d = await (await fb(path, q)).json(); return d && d.error ? null : await decTree(d); }
+async function dbGetFrom(path, startKey) { const d = await (await fb(path, '?orderBy="$key"&startAt=' + JSON.stringify(startKey))).json(); return d && d.error ? null : await decTree(d); }
+const cache = new Map();
+async function dbGetC(path, ttl) { const c = cache.get(path), now = Date.now(); if (c && now - c.t < ttl) return c.v; const v = await dbGet(path); if (v !== null && v !== undefined) cache.set(path, { t: now, v }); return v; }
+async function dbPatch(map) {
+  const extra = {};
+  for (const [p, v] of Object.entries(map)) { const m = /^messages\/([^/]+)$/.exec(p); if (m && v && typeof v === "object") { extra["chatHead/k"] = m[1]; extra["chatHead/ts"] = v.ts || Date.now(); extra["chatHead/u"] = v.uid || ""; } else if (/^messages(\/|$)/.test(p)) extra["chatHead/e"] = Date.now(); }
+  map = Object.keys(extra).length ? Object.assign({}, map, extra) : map; cache.clear();
+  const body = JSON.stringify(Object.fromEntries(await Promise.all(Object.entries(map).map(async ([k, v]) => [k, await encTree(v)]))));
+  return (await fb("", undefined, { method: "PATCH", body })).ok;
+}
+let kc = 0; const mkKey = () => "k" + Date.now() + (++kc).toString(36) + Math.random().toString(36).slice(2, 5);
+
+/* ===== Состояние ===== */
+let me = "", uid = "", isAdmin = false, started = false;
+let users = {}, profiles = {}, proData = {}, flags = {}, bans = {}, msgs = [], lastKey = null, headSeen = null, fullAt = 0, firstLoad = true;
+let stars = [], edges = [], pulses = [], flare = {}, gifts = {}, moods = {}, vipMap = {}, unread = 0, sendLog = [];
+let calm = store.get("dp_xcalm") === null ? !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) : store.get("dp_xcalm") === "1";
+let soundOn = store.get("dp_xsnd") === "1", showLinks = true, showNames = false, selStar = null, giftPick = null, introT0 = 0;
+const toast = t => { const d = el("div", "toast", t); $("toast").appendChild(d); setTimeout(() => d.remove(), 6200); };
+
+/* ===== Экраны блокировки ===== */
+function lock(kind, extra) {
+  $("lock").classList.remove("hide"); $("cd").classList.add("hide"); $("lockS").textContent = ""; $("lockA").classList.remove("hide"); $("lockA").href = CHAT_URL;
+  if (kind === "nosession") { $("lockT").textContent = "Чтобы войти в Vesper X, сначала войди в обычный Vesper на этом устройстве: введи код класса и имя. Потом возвращайся сюда."; }
+  else if (kind === "banned") { $("lockT").textContent = "Доступ закрыт: администратор заблокировал этот аккаунт."; $("lockA").classList.add("hide"); }
+  else if (kind === "early") {
+    $("lockT").textContent = "Vesper X откроется 15 января в 15:00. Те, кто помог Vesper стать лучше, и учитель могут зайти раньше."; $("cd").classList.remove("hide"); $("lockS").textContent = "Пока можно открыть обычный Vesper."; tickCd();
+  }
+}
+function tickCd() {
+  const ms = RELEASE.getTime() - Date.now();
+  if (ms <= 0) { location.reload(); return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  $("cd").textContent = d + " дн " + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  setTimeout(tickCd, 1000);
+}
+
+/* ===== Звёзды: расположение, связи ===== */
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function layout(keys) {   // одинаково у всех: зависит только от имён
+  const P = keys.map(k => { const h = hash(k); return { k, x: .08 + .84 * ((h & 0xffff) / 65535), y: .2 + .62 * (((h >>> 16) & 0xffff) / 65535) }; });
+  const vipKeyPos = P.find(p => vipMap[p.k]); if (vipKeyPos) { vipKeyPos.x = .5; vipKeyPos.y = .15; }
+  const minD = Math.min(.17, 0.9 / Math.sqrt(Math.max(P.length, 1)) * .75);
+  for (let it = 0; it < 90; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+    const a = P[i], b = P[j]; let dx = b.x - a.x, dy = (b.y - a.y) * 1.3, d = Math.hypot(dx, dy);
+    if (d < minD) { if (d < 1e-4) { dx = .001 * (i - j || 1); d = .001; } const f = (minD - d) / d / 2; const fixA = vipMap[a.k], fixB = vipMap[b.k];
+      if (!fixA) { a.x -= dx * f; a.y -= dy * f / 1.3; } if (!fixB) { b.x += dx * f; b.y += dy * f / 1.3; } }
+  }
+  for (const p of P) { if (vipMap[p.k]) continue; p.x = Math.min(.93, Math.max(.07, p.x)); p.y = Math.min(.84, Math.max(.2, p.y)); }
+  return Object.fromEntries(P.map(p => [p.k, p]));
+}
+async function rebuild() {
+  const map = {};
+  for (const [id, u] of Object.entries(users)) { if (!u || !u.nick) continue; const k = vipKey(u.nick); if (!map[k] || (+u.ts || 0) > map[k].ts) map[k] = { key: k, id, nick: u.nick, ts: +u.ts || 0 }; }
+  for (const [id, p] of Object.entries(profiles)) { if (!p || !p.nick) continue; const k = vipKey(p.nick); if (!map[k]) map[k] = { key: k, id, nick: p.nick, ts: 0 }; map[k].prof = p; }
+  for (const m of msgs) { if (m && m.nick && m.uid && !m.sys) { const k = vipKey(m.nick); if (!map[k]) map[k] = { key: k, id: m.uid, nick: m.nick, ts: 0 }; } }
+  const keys = Object.keys(map).sort();
+  await Promise.all(keys.filter(k => !(k in vipMap)).map(async k => { vipMap[k] = (await sha(k)) === CFG.vip; }));
+  const pos = layout(keys), now = Date.now(), day = now - 864e5, act = {};
+  for (const m of msgs) if (m && !m.sys && +m.ts > day) act[vipKey(m.nick)] = (act[vipKey(m.nick)] || 0) + 1;
+  const old = Object.fromEntries(stars.map(s => [s.key, s]));
+  stars = keys.map(k => { const m = map[k], p = pos[k]; return Object.assign(old[k] || { phase: Math.random() * 6.28 }, { key: k, id: m.id, nick: m.nick, prof: m.prof, x: p.x, y: p.y, online: now - m.ts < 70000, ts: m.ts, pro: !!proData[k], vip: !!vipMap[k], act: act[k] || 0, self: k === vipKey(me) }); });
+  buildEdges(); paintStatus(); renderList();
+}
+function buildEdges() {
+  const W = {}, since = Date.now() - 3 * 864e5, list = msgs.filter(m => m && !m.sys && m.nick && +m.ts > since).sort((a, b) => a.ts - b.ts);
+  for (let i = 1; i < list.length; i++) {
+    const a = vipKey(list[i - 1].nick), b = vipKey(list[i].nick);
+    if (a !== b && list[i].ts - list[i - 1].ts < 180000) { const k = a < b ? a + "|" + b : b + "|" + a; W[k] = (W[k] || 0) + 1; }
+  }
+  edges = Object.entries(W).sort((x, y) => y[1] - x[1]).slice(0, 36).map(([k, w]) => { const [a, b] = k.split("|"); return { a, b, w }; });
+}
+const starOf = key => stars.find(s => s.key === key);
+
+/* ===== Рисование ===== */
+const cv = $("sky"), ctx = cv.getContext("2d");
+let W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+const PAL = [[0, "#05081a", "#0a0f26", "#1d2a63"], [5.5, "#0a0f26", "#2a2a70", "#7b4aa0"], [8, "#16306e", "#2b57a8", "#6f94d4"], [16, "#1a2f78", "#3b5bb0", "#8aa4e0"], [19, "#1d1f5e", "#5b3fa0", "#f0a79a"], [21, "#0a0f26", "#1d2a63", "#5b3fa0"], [24, "#05081a", "#0a0f26", "#1d2a63"]];
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; };
+function skyColors(h) { let i = 0; while (i < PAL.length - 2 && h >= PAL[i + 1][0]) i++; const a = PAL[i], b = PAL[i + 1], t = (h - a[0]) / (b[0] - a[0]); return [mix(a[1], b[1], t), mix(a[2], b[2], t), mix(a[3], b[3], t)]; }
+const WEATHER = [[1, "ясно", "☀️", "#f6d58e"], [.2, "лёгкая облачность", "🌤", "#f0c9a0"], [-.5, "облачно", "☁️", "#9aa4d0"], [-1.2, "дождь", "🌧", "#6f86c8"], [-9, "гроза", "⛈", "#7a6aa8"]];
+function weather() { const v = Object.values(moods).filter(x => typeof x === "number"); if (v.length < 5) return null; const avg = v.reduce((s, x) => s + x, 0) / v.length; return WEATHER.find(w => avg >= w[0]); }
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (document.hidden || !W) return;
+  const now = new Date(), hr = now.getHours() + now.getMinutes() / 60, [c1, c2, c3] = skyColors(hr);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(.58, c2); g.addColorStop(1, c3); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const wth = weather(); if (wth) { const hg = ctx.createRadialGradient(W / 2, H * 1.05, 0, W / 2, H * 1.05, H * .7); hg.addColorStop(0, wth[3] + "88"); hg.addColorStop(1, "transparent"); ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H); }
+  const intro = introT0 ? Math.min(1, (t - introT0) / 3200) : 1, ease = 1 - Math.pow(1 - intro, 3);
+  if (showLinks && edges.length) for (const e of edges) { const a = starOf(e.a), b = starOf(e.b); if (!a || !b) continue; const al = Math.min(.5, .12 + e.w * .07) * ease; ctx.strokeStyle = "rgba(246,213,142," + al.toFixed(3) + ")"; ctx.lineWidth = Math.min(2.2, .6 + e.w * .25); ctx.beginPath(); ctx.moveTo(a.x * W, a.y * H); ctx.lineTo(b.x * W, b.y * H); ctx.stroke(); }
+  for (const s of stars) {
+    const fx = (s.vip ? .5 : s.x), fy = s.vip ? (1 - (1 - .15) * ease) : s.y;   // вечерняя звезда поднимается, как в трейлере
+    const X = fx * W, Y = (s.vip ? fy : s.y) * H, tw = calm || !s.online ? 1 : .78 + .22 * Math.sin(t / 650 + s.phase);
+    const r = (s.vip ? 7 : 2.4) + Math.min(4, s.act * .6) + (s.self ? .6 : 0), col = s.vip ? "#f9d0c4" : s.pro ? "#f6d58e" : "#dfe6ff", al = (s.online ? .95 : .5) * tw * (s.vip ? 1 : ease);
+    const gr = ctx.createRadialGradient(X, Y, 0, X, Y, r * (s.vip ? 9 : 5)); gr.addColorStop(0, col); gr.addColorStop(.18, col + "aa"); gr.addColorStop(1, "transparent");
+    ctx.globalAlpha = al; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(X, Y, r * (s.vip ? 9 : 5), 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X, Y, r * .55, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+    s.px = X; s.py = Y;
+    if (s.self) { ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X, Y, r + 6, 0, 6.283); ctx.stroke(); }
+    const fl = flare[s.key]; if (fl && Date.now() - fl < 90000) { const k = Math.min(1, (Date.now() - fl) / 4000); ctx.strokeStyle = "rgba(246,213,142," + (calm ? .6 : (1 - k * .6)).toFixed(2) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, Y, r + 8 + (calm ? 4 : k * 28), 0, 6.283); ctx.stroke(); }
+    if (showNames || s.self || s.vip || s === selStar) { ctx.globalAlpha = .85; ctx.fillStyle = "#eef1ff"; ctx.font = "12px 'PT Serif',Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(s.vip ? "Vesper" : firstName(s.nick), X, Y + r * 5 + 12); ctx.globalAlpha = 1; }
+  }
+  pulses = pulses.filter(p => t - p.t0 < 2600);
+  for (const p of pulses) { const k = (t - p.t0) / 2600, s = starOf(p.key); if (!s) continue; ctx.strokeStyle = "rgba(240,167,154," + (.7 * (1 - k)).toFixed(3) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.px || s.x * W, s.py || s.y * H, 8 + k * 60, 0, 6.283); ctx.stroke(); }
+}
+
+/* ===== Подписи, карточка, статус ===== */
+function pulse(m) {
+  if (calm) return;
+  const s = starOf(vipKey(m.nick)); if (!s) return;
+  pulses.push({ key: s.key, t0: performance.now() });
+  const box = $("lbls"); while (box.children.length > 3) box.firstChild.remove();
+  const d = el("div", "lbl"); d.appendChild(el("b", "", firstName(m.nick))); d.appendChild(document.createTextNode(String(m.text || "").slice(0, 70)));
+  d.style.left = Math.min(W - 110, Math.max(110, s.px || s.x * W)) + "px"; d.style.top = Math.max(100, (s.py || s.y * H) - 14) + "px"; box.appendChild(d); setTimeout(() => d.remove(), 7200);
+}
+function lastSeen(s) { if (s.online) return "в сети"; if (!s.ts) return "давно не заходил(а)"; const m = Math.round((Date.now() - s.ts) / 60000); return m < 60 ? "был(а) " + m + " мин назад" : m < 1440 ? "был(а) " + Math.round(m / 60) + " ч назад" : "был(а) " + Math.round(m / 1440) + " дн назад"; }
+function openCard(s) {
+  selStar = s; const c = $("card"); c.textContent = ""; c.classList.remove("hide");
+  const h = el("h3", "", s.vip ? "Vesper · учитель" : s.nick); if (s.pro) h.appendChild(el("span", "tag", "PRO")); if (s.vip) h.appendChild(el("span", "tag t", "ВЕЧЕРНЯЯ ЗВЕЗДА")); c.appendChild(h);
+  const p = s.prof || {}, st = [p.mood, p.st].filter(Boolean).join(" "); c.appendChild(el("div", "sm", (st ? st + " · " : "") + lastSeen(s)));
+  if (s.act) c.appendChild(el("div", "sm", "Сегодня в разговоре: " + s.act + " " + (s.act === 1 ? "сообщение" : "сообщений")));
+  if (s.pro && proData[s.key] && proData[s.key].why) c.appendChild(el("div", "sm", "Pro: " + proData[s.key].why));
+  const row = el("div", "row");
+  if (!s.self) { const g = el("button", "go", "✨ Звезда"); g.type = "button"; g.onclick = () => { closeCard(); openGift(s.key); }; row.appendChild(g);
+    const t = el("button", "alt", "💬 Ответить"); t.type = "button"; t.onclick = () => { closeCard(); openTalk(); $("tx").value = "@" + firstName(s.nick) + " "; $("tx").focus(); }; row.appendChild(t); }
+  if (isAdmin && !s.self) { const bn = el("button", "alt", "⛔ Забанить"); bn.type = "button"; bn.onclick = () => banStar(s); row.appendChild(bn); }
+  const x = el("button", "alt", "Закрыть"); x.type = "button"; x.onclick = closeCard; row.appendChild(x); c.appendChild(row);
+}
+function closeCard() { selStar = null; $("card").classList.add("hide"); }
+function paintStatus() {
+  const on = stars.filter(s => s.online).length, w = weather();
+  $("status").textContent = "Звёзд в небе: " + stars.length + " · светят сейчас: " + on + (w ? "\nНебо класса: " + w[1] + " " + w[2] : "");
+  $("status").style.whiteSpace = "pre-line";
+}
+function renderList() {
+  const b = $("plistBody"); b.textContent = ""; if ($("plist").classList.contains("hide")) return;
+  for (const s of [...stars].sort((a, c) => (c.online - a.online) || a.nick.localeCompare(c.nick, "ru"))) {
+    const r = el("button", "pick"); r.type = "button"; r.appendChild(el("span", "dot" + (s.online ? " on" : ""))); r.appendChild(el("span", "", s.nick + (s.self ? " (ты)" : ""))); if (s.pro) r.appendChild(el("span", "tag", "PRO"));
+    const sm = el("span", "sm", lastSeen(s)); sm.style.marginLeft = "auto"; r.appendChild(sm); r.onclick = () => { $("plist").classList.add("hide"); openCard(s); }; b.appendChild(r);
+  }
+}
+
+/* ===== Разговор ===== */
+function renderMsgs() {
+  const b = $("msgs"), near = b.scrollHeight - b.scrollTop - b.clientHeight < 120; b.textContent = "";
+  for (const m of msgs.slice(-60)) {
+    if (!m || m.sys || (!m.text && !m.sticker && !m.file)) continue;
+    const d = el("div", "mm" + (m.uid === uid ? " me" : "")); d.appendChild(el("b", "", String(m.nick || ""))); if (m.text) d.appendChild(document.createTextNode(String(m.text))); else d.appendChild(el("em", "", m.file ? "📎 вложение (открой его в обычном Vesper)" : "стикер"));
+    d.appendChild(el("i", "", new Date(+m.ts || 0).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }))); b.appendChild(d);
+  }
+  if (near || !b.dataset.init) b.scrollTop = b.scrollHeight; b.dataset.init = "1";
+}
+function openTalk() { closePanels(); $("sheet").classList.remove("hide"); unread = 0; paintBadge(); renderMsgs(); setTimeout(() => { const b = $("msgs"); b.scrollTop = b.scrollHeight; }, 0); }
+function paintBadge() { const b = $("bdTalk"); b.textContent = unread > 9 ? "9+" : unread; b.classList.toggle("hide", !unread); }
+function addMsgs(list, live) {
+  for (const m of list) { msgs.push(m); if (live && !m.sys && m.text) { pulse(m); if (m.uid !== uid) { if ($("sheet").classList.contains("hide")) { unread++; paintBadge(); } chime([660, 880], .05); } } }
+  msgs = msgs.slice(-120); if (!$("sheet").classList.contains("hide")) renderMsgs();
+}
+async function tickMsgs() {
+  try {
+    const h = (await dbGet("chatHead")) || {}, now = Date.now();
+    if (lastKey && headSeen && h.k && headSeen.e === h.e && now - fullAt < 60000) {
+      if (headSeen.k === h.k) return;
+      const d = await dbGetFrom("messages", lastKey); if (d === null) return;
+      const fresh = Object.keys(d).filter(k => k > lastKey).sort(); headSeen = { k: h.k, e: h.e };
+      if (fresh.length) { lastKey = fresh[fresh.length - 1]; addMsgs(fresh.map(k => Object.assign({}, d[k], { _k: k })), true); await rebuild(); }
+      return;
+    }
+    const d = await dbGet("messages", 60);
+    if (!d) { if (!h.k) { msgs = []; lastKey = null; renderMsgs(); await rebuild(); } fullAt = now; headSeen = { k: h.k, e: h.e }; return; }   // чат очищен учителем
+    const keys = Object.keys(d).sort(), tail = keys[keys.length - 1], prevLast = lastKey;
+    if (h.k && tail > h.k) dbPatch({ "chatHead/k": tail, "chatHead/ts": (d[tail] || {}).ts || 0, "chatHead/u": (d[tail] || {}).uid || "" });   // старая версия без «головы»: чиним
+    msgs = keys.map(k => Object.assign({}, d[k], { _k: k })); lastKey = tail; headSeen = { k: h.k || tail, e: h.e }; fullAt = now;
+    if (!firstLoad && prevLast) for (const k of keys.filter(k => k > prevLast)) { const m = d[k]; if (m && !m.sys && m.text) { pulse(m); if (m.uid !== uid && $("sheet").classList.contains("hide")) { unread++; paintBadge(); } } }
+    if (!$("sheet").classList.contains("hide")) renderMsgs(); await rebuild();
+  } catch (e) {}
+}
+async function sendText(t) {
+  t = String(t || "").trim(); if (!t) return;
+  if (!isAdmin) {
+    const h = new Date().getHours(); if (QUIET_HOURS && (h >= QUIET_HOURS[0] || h < QUIET_HOURS[1])) { $("fm").textContent = "🌙 Ночью общий разговор отдыхает: пиши с " + QUIET_HOURS[1] + ":00"; return; }
+    const now = Date.now(); sendLog = sendLog.filter(x => now - x < 8000); if (sendLog.length >= 5) { $("fm").textContent = "Не так быстро: подожди пару секунд"; return; } sendLog.push(now);
+  }
+  $("fm").textContent = ""; $("sendBtn").disabled = true;
+  const msg = { nick: me, uid, text: t.slice(0, 1000), ts: Date.now() }, key = mkKey();
+  try { if (!(await dbPatch({ ["messages/" + key]: msg }))) throw 0; $("tx").value = ""; lastKey = null; headSeen = null; await tickMsgs(); }
+  catch (e) { $("fm").textContent = "Не удалось отправить, попробуй ещё раз"; }
+  $("sendBtn").disabled = false;
+}
+
+/* ===== Звезда дня и настроение ===== */
+async function loadDaily() {
+  const d0 = dayKey(), d1 = dayKey(new Date(Date.now() - 864e5));
+  try { const [a, b, m] = await Promise.all([dbGet("xstars/" + d0), dbGet("xstars/" + d1), dbGet("xmood/" + d0)]); gifts = { [d0]: a || {}, [d1]: b || {} }; moods = m || {}; } catch (e) { return; }
+  const now = Date.now();
+  for (const day of Object.keys(gifts)) for (const [from, g] of Object.entries(gifts[day])) {
+    if (!g || !g.tk) continue;
+    if (now - (+g.ts || 0) < 90000) flare[g.tk] = +g.ts;
+    const seen = "dp_xs_" + day + "_" + from;
+    if (g.tk === vipKey(me) && !store.get(seen)) { store.set(seen, "1"); toast("✨ " + (g.fn || "Кто-то") + " подарил(а) тебе звезду" + (g.t ? ": " + g.t : "")); chime([523, 659, 784], .08); }
+  }
+  paintMood(); paintStatus();
+}
+function openGift(preKey) {
+  closePanels(); $("gift").classList.remove("hide"); giftPick = preKey || null; $("giftMsg").textContent = ""; $("giftNote").value = "";
+  const done = gifts[dayKey()] && gifts[dayKey()][uid]; const b = $("giftList"); b.textContent = "";
+  if (done) { $("giftMsg").textContent = "Сегодня ты уже подарил(а) звезду: " + (done.tn || ""); $("giftGo").disabled = true; } else $("giftGo").disabled = false;
+  for (const s of [...stars].filter(s => !s.self && !s.vip).sort((a, c) => a.nick.localeCompare(c.nick, "ru"))) {
+    const r = el("button", "pick" + (s.key === giftPick ? " on" : "")); r.type = "button"; r.dataset.key = s.key; r.appendChild(el("span", "dot" + (s.online ? " on" : ""))); r.appendChild(el("span", "", s.nick));
+    r.onclick = () => { giftPick = s.key; [...b.children].forEach(x => x.classList.toggle("on", x.dataset.key === s.key)); }; b.appendChild(r);
+  }
+}
+async function sendGift() {
+  if (!giftPick) { $("giftMsg").textContent = "Выбери, кому"; return; }
+  const day = dayKey(); if (gifts[day] && gifts[day][uid]) { $("giftMsg").textContent = "Сегодня уже подарено"; return; }
+  const s = starOf(giftPick); if (!s || s.self) return;
+  const rec = { to: s.id, tk: s.key, tn: s.nick, fn: me, t: $("giftNote").value.trim().slice(0, 80), ts: Date.now() };
+  $("giftGo").disabled = true;
+  try { if (!(await dbPatch({ ["xstars/" + day + "/" + uid]: rec }))) throw 0; (gifts[day] = gifts[day] || {})[uid] = rec; flare[s.key] = rec.ts; chime([523, 659, 784, 1046], .09); $("giftMsg").textContent = "Звезда подарена: " + s.nick; $("giftNote").value = ""; }
+  catch (e) { $("giftMsg").textContent = "Не удалось, попробуй ещё раз"; $("giftGo").disabled = false; }
+}
+const MOODS = [[2, "☀️", "отлично"], [1, "🙂", "хорошо"], [0, "😐", "так себе"], [-1, "🌧", "грустно"], [-2, "⛈", "тяжело или злюсь"]];
+function paintMood() {
+  const b = $("moodBtns"); b.textContent = ""; const mine = moods[uid];
+  $("mood").classList.toggle("hide", typeof mine === "number" || document.hidden === true && false);
+  if (typeof mine === "number") return;
+  for (const [v, e, t] of MOODS) { const x = el("button", "", e); x.type = "button"; x.title = t; x.setAttribute("aria-label", t); x.onclick = () => setMood(v); b.appendChild(x); }
+}
+async function setMood(v) { try { if (await dbPatch({ ["xmood/" + dayKey() + "/" + uid]: v })) { moods[uid] = v; paintMood(); paintStatus(); toast("Спасибо. Это видно только как общая «погода» класса."); } } catch (e) {} }
+async function openCare() {
+  closePanels(); $("care").classList.remove("hide"); const b = $("careBody"); b.textContent = "Собираю…";
+  const got = new Set(), days = [...Array(7)].map((_, i) => dayKey(new Date(Date.now() - i * 864e5)));
+  const all = await Promise.all(days.map(d => dbGet("xstars/" + d).catch(() => null)));
+  for (const g of all) for (const x of Object.values(g || {})) if (x && x.tk) got.add(x.tk);
+  const none = stars.filter(s => !s.vip && !s.self && !got.has(s.key)).sort((a, c) => a.nick.localeCompare(c.nick, "ru")); b.textContent = "";
+  b.appendChild(el("div", "sm", "Не получали звёзд за 7 дней (" + none.length + "):")); b.appendChild(el("div", "", none.map(s => s.nick).join(", ") || "все получали"));
+  const names = {}; for (const [k, x] of Object.entries(bans)) if (x && x.nick) names[vipKey(x.nick)] = x.nick;
+  const bk = Object.keys(names); if (bk.length) { b.appendChild(el("div", "sm", "Заблокированы (" + bk.length + "):")); for (const k of bk) { const r = el("div", "row"); r.style.margin = "4px 0"; r.appendChild(el("span", "", names[k])); const ub = el("button", "alt", "Разбанить"); ub.type = "button"; ub.onclick = () => unbanKey(k, names[k], r); r.appendChild(ub); b.appendChild(r); } }
+  const v = Object.values(moods).filter(x => typeof x === "number"); b.appendChild(el("div", "sm", "Настроение сегодня: ответили " + v.length + (v.length ? ", в плюс " + v.filter(x => x > 0).length + ", на тяжёлых днях " + v.filter(x => x < 0).length : "") + ". Имена не показываются."));
+}
+
+
+/* ===== Админ: журнал, бан любого участника, очистка чата ===== */
+async function logAdmin(act) { try { await dbPatch({ ["adminlog/" + mkKey()]: { ts: Date.now(), by: me, act: String(act).slice(0, 160) } }); } catch (e) {} }
+async function banStar(s) {
+  if (!isAdmin || !s || s.self) return;
+  if (!confirm("Забанить " + s.nick + "?")) return;
+  const ts = Date.now(), nk = "n_" + s.key, patch = { ["bans/" + s.id]: { nick: s.nick, ts }, ["users/" + s.id]: null };
+  if (!s.vip) patch["bans/" + nk] = { nick: s.nick, ts };   // имя админа по имени не баним: только конкретный аккаунт
+  let ok = false; try { ok = await dbPatch(patch); } catch (e) {}
+  if (!ok) { toast("Не удалось забанить"); return; }
+  bans[s.id] = { nick: s.nick, ts }; if (!s.vip) bans[nk] = { nick: s.nick, ts }; delete users[s.id];
+  closeCard(); logAdmin("Бан: " + s.nick); toast("Забанен: " + s.nick); await rebuild();
+}
+async function unbanKey(key, nick, row) {
+  if (!isAdmin) return; const patch = {};
+  for (const [k, x] of Object.entries(bans)) if (x && vipKey(x.nick) === key) patch["bans/" + k] = null;
+  patch["bans/n_" + key] = null;
+  let ok = false; try { ok = await dbPatch(patch); } catch (e) {}
+  if (!ok) { toast("Не удалось разбанить"); return; }
+  for (const k of Object.keys(patch)) delete bans[k.slice(5)]; if (row) row.remove(); logAdmin("Разбан: " + nick);
+}
+async function backupChat() {
+  const data = { exported: new Date().toISOString(), by: me, note: "Копия общего разговора из Vesper X. Личные переписки не входят.", messages: msgs.map(m => ({ nick: m.nick, text: m.text, ts: m.ts })).filter(m => m.text), members: stars.map(s => s.nick) };
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" })); a.download = "vesper-x-backup-" + dayKey() + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("clearMsg").textContent = "Копия сохранена на устройстве"; return data;
+}
+async function clearChat() {
+  if (!isAdmin) return;
+  if ($("clearWord").value.trim().toUpperCase() !== "УДАЛИТЬ") { $("clearMsg").textContent = "Введите слово УДАЛИТЬ"; return; }
+  if (!confirm("Удалить весь общий разговор безвозвратно?")) return;
+  $("clearGo").disabled = true;
+  let ok = false; try { ok = await dbPatch({ messages: null, files: null, react: null, votes: null, games: null, "chatHead/k": null, "chatHead/e": Date.now() }); } catch (e) {}
+  $("clearGo").disabled = false;
+  if (!ok) { $("clearMsg").textContent = "Не удалось удалить, попробуйте ещё раз"; return; }
+  msgs = []; lastKey = null; headSeen = null; fullAt = 0; $("clearWord").value = ""; $("clearBox").classList.add("hide");
+  renderMsgs(); logAdmin("Общий чат очищен"); toast("Общий разговор очищен"); await rebuild();
+}
+
+/* ===== Звук и панели ===== */
+let ac = null;
+function chime(freqs, vol) {
+  if (!soundOn) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t0 = ac.currentTime;
+    freqs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + i * .11); g.gain.linearRampToValueAtTime(vol, t0 + i * .11 + .03); g.gain.exponentialRampToValueAtTime(.0001, t0 + i * .11 + .9); o.connect(g); g.connect(ac.destination); o.start(t0 + i * .11); o.stop(t0 + i * .11 + 1); });
+  } catch (e) {}
+}
+function closePanels() { for (const id of ["sheet", "gift", "plist", "care"]) $(id).classList.add("hide"); closeCard(); }
+
+/* ===== Запуск ===== */
+async function tickPeople() {
+  try {
+    const [u, b] = await Promise.all([dbGet("users"), dbGet("bans")]); users = u || {}; bans = b || {};
+    if (!isAdmin && (bans[uid] || bans["n_" + vipKey(me)])) { lock("banned"); return; }
+    profiles = (await dbGetC("profiles", 180000)) || profiles; proData = (await dbGetC("pro", 60000)) || proData; await rebuild();
+  } catch (e) {}
+}
+async function beat() { try { await dbPatch({ ["users/" + uid]: { nick: me, ts: Date.now() } }); } catch (e) {} }
+function loadFonts() { const l = el("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"; document.head.appendChild(l); }
+function paintButtons() { $("bCalm").classList.toggle("on", calm); $("bSound").textContent = soundOn ? "🔊" : "🔇"; $("bSound").classList.toggle("on", soundOn); $("bLinks").classList.toggle("on", showLinks); $("bNames").classList.toggle("on", showNames); }
+function wire() {
+  $("bTalk").onclick = () => $("sheet").classList.contains("hide") ? openTalk() : closePanels(); $("sheetX").onclick = closePanels;
+  $("bGift").onclick = () => openGift(); $("giftX").onclick = closePanels; $("giftGo").onclick = sendGift;
+  $("bList").onclick = () => { closePanels(); $("plist").classList.remove("hide"); renderList(); }; $("plistX").onclick = closePanels;
+  $("bLinks").onclick = () => { showLinks = !showLinks; paintButtons(); }; $("bNames").onclick = () => { showNames = !showNames; paintButtons(); };
+  $("bCalm").onclick = () => { calm = !calm; store.set("dp_xcalm", calm ? "1" : "0"); paintButtons(); };
+  $("bSound").onclick = () => { soundOn = !soundOn; store.set("dp_xsnd", soundOn ? "1" : "0"); paintButtons(); chime([660], .05); };
+  $("bCare").onclick = openCare; $("careX").onclick = closePanels;
+  $("clearBtn").onclick = () => { $("clearBox").classList.toggle("hide"); $("clearMsg").textContent = ""; }; $("clearBackup").onclick = backupChat; $("clearGo").onclick = clearChat;
+  $("f").onsubmit = e => { e.preventDefault(); sendText($("tx").value); };
+  cv.addEventListener("pointerdown", e => { let best = null, bd = 36; for (const s of stars) { const d = Math.hypot((s.px || 0) - e.clientX, (s.py || 0) - e.clientY); if (d < bd) { bd = d; best = s; } } if (best) openCard(best); else closeCard(); });
+  window.addEventListener("resize", resize); document.addEventListener("keydown", e => { if (e.key === "Escape") closePanels(); });
+}
+async function start() {
+  if (started) return; started = true;
+  $("lock").classList.add("hide"); loadFonts(); wire(); paintButtons(); resize();
+  $("bCare").classList.toggle("hide", !isAdmin); $("adminRow").classList.toggle("hide", !isAdmin);
+  if (window.top !== window.self) $("bBack").classList.add("hide");   // внутри ВесперОС возврат делает сама оболочка
+  await beat(); await tickPeople(); await tickMsgs(); firstLoad = false; await loadDaily();
+  introT0 = performance.now(); requestAnimationFrame(frame);
+  setInterval(() => { if (!document.hidden) tickMsgs(); }, 2500); setInterval(() => { if (document.hidden) tickMsgs(); }, 20000);
+  setInterval(() => { if (!document.hidden) tickPeople(); }, 10000); setInterval(loadDaily, 20000); setInterval(beat, 40000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { tickPeople(); tickMsgs(); loadDaily(); } });
+}
+async function boot() {
+  let c = null; try { c = JSON.parse(store.get("dp_consent") || "null"); } catch (e) {}
+  me = store.get("dp_nick") || ""; uid = store.get("dp_uid") || "";
+  if (!store.get("dp_ok") || !store.get("dp_k") || !me || !uid || !c || c.status !== "given") { lock("nosession"); return; }
+  isAdmin = (await sha(vipKey(me))) === CFG.vip;
+  try { bans = (await dbGet("bans")) || {}; } catch (e) {}
+  if (!isAdmin && (bans[uid] || bans["n_" + vipKey(me)])) { lock("banned"); return; }
+  try { proData = (await dbGetC("pro", 60000)) || {}; flags = (await dbGetC("flags", 60000)) || {}; } catch (e) {}
+  const myPro = !!proData[vipKey(me)], mode = flags.vx || "pro";   // учитель может открыть Vesper X всем («all») или закрыть («off») из Лаборатории
+  const open = Date.now() >= RELEASE.getTime() || isAdmin || mode === "all" || (mode !== "off" && myPro);
+  if (!open) { lock("early"); return; }
+  start();
+}
+window.VX = { banStar, unbanKey, clearChat, backupChat, get bans() { return bans; }, get stars() { return stars; }, get edges() { return edges; }, get msgs() { return msgs; }, get gifts() { return gifts; }, get moods() { return moods; }, openGift, sendGift, setMood, sendText, openCard, tickMsgs, loadDaily, rebuild, weather, openCare, tickPeople };
+boot();
+</script></body></html>

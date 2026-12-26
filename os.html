@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f26">
+<!-- Если измените адрес базы, поправьте его же в connect-src -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; connect-src 'self' https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ВесперОС</title>
+<style>
+:root{--acc:#f6d58e;--night:#0a0f26;--dusk:#1d2a63;--pale:#eef1ff;--glass:#0d1334cc;--line:#ffffff26;--serif:"PT Serif",Georgia,"Times New Roman",serif;--disp:"Playfair Display",Georgia,"Times New Roman",serif;--bar:54px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#05081a;color:var(--pale);font:15px/1.4 var(--serif)}
+.hide{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+#wall{position:fixed;inset:0;width:100%;height:100%;display:block}
+#os{position:fixed;inset:0;display:flex;flex-direction:column}
+#top{display:none;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 6px;font-size:13px;z-index:30;position:relative}
+#desk{flex:1;position:relative;overflow:hidden;min-height:0}
+#home{position:absolute;inset:0;overflow:auto;padding:18px 18px 80px;-webkit-overflow-scrolling:touch}
+#widgets{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.wd{min-width:200px;flex:1 1 200px;max-width:340px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.wd h4{margin:0 0 4px;font:600 11px var(--serif);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.wd .big{font:700 34px/1.1 var(--disp);color:var(--acc)}
+.wd .sm{font-size:13px;opacity:.85}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 8px;max-width:760px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px;border:0;background:transparent;text-align:center;position:relative}
+.ic .g{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(160deg,#ffffff26,#ffffff0d);border:1px solid var(--line);box-shadow:0 6px 16px #0006}
+.ic span.n{font-size:12px;line-height:1.2;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+.ic .dot{position:absolute;top:2px;right:12px;width:11px;height:11px;border-radius:50%;background:#f0a79a;box-shadow:0 0 8px #f0a79a}
+#wins{position:absolute;inset:0;pointer-events:none}
+.win{position:absolute;display:flex;flex-direction:column;min-width:280px;min-height:200px;background:#10163aee;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #000a;overflow:hidden;pointer-events:auto;backdrop-filter:blur(12px)}
+.win.act{border-color:#ffffff55;box-shadow:0 22px 60px #000c,0 0 0 1px #f6d58e33}
+.win.min{display:none}
+.win.max{inset:0!important;width:auto!important;height:auto!important;border-radius:0}
+.tb{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:#ffffff10;cursor:grab;user-select:none;touch-action:none}
+.tb .t{flex:1;font:600 13px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{width:28px;height:28px;border-radius:8px;border:0;background:transparent;font-size:15px;line-height:1}
+.tb button:hover{background:#ffffff1f}
+.tb .x:hover{background:#c0453a}
+.wb{flex:1;position:relative;min-height:0;overflow:auto}
+.wb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.rz{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,#ffffff55 55%,#ffffff55 65%,transparent 65%,transparent 78%,#ffffff55 78%,#ffffff55 88%,transparent 88%)}
+body.drag iframe{pointer-events:none}
+#bar{height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 10px calc(0px + env(safe-area-inset-bottom,0px));background:var(--glass);border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:40;position:relative}
+#start{height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,#f6d58e33,#ffffff0d);font:700 14px var(--disp);color:var(--acc)}
+#tasks{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#tasks button{height:38px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:#ffffff10;white-space:nowrap;display:flex;align-items:center;gap:7px;font-size:13px}
+#tasks button.on{border-color:var(--acc);background:#f6d58e1f}
+#tasks button.mn{opacity:.55}
+#tray{display:flex;align-items:center;gap:10px;font-size:13px}
+.tbtn{position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#ffffff10;font-size:17px}
+.tbtn .bd{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;border-radius:8px;background:#f0a79a;color:#2a1030;font:700 10px/16px var(--serif);text-align:center;padding:0 3px}
+#clock{font:600 13px var(--serif);text-align:right;line-height:1.15;min-width:52px}
+#mobnav{display:none;height:var(--bar);align-items:center;justify-content:space-around;background:var(--glass);border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:40;padding-bottom:env(safe-area-inset-bottom,0px)}
+#mobnav button{flex:1;height:100%;border:0;background:transparent;font-size:22px}
+.layer{position:fixed;inset:0;z-index:60;background:#05081acc;backdrop-filter:blur(10px);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px}
+.layer h2{margin:0 0 10px;font:700 24px var(--disp);color:var(--acc)}
+.layer .xx{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;font-size:17px}
+.layer input[type=text],.layer input[type=search]{padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:#ffffff14;color:var(--pale);font:inherit;width:100%;margin-bottom:12px}
+#lgrid{overflow:auto;flex:1}
+#recents{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;flex:1;align-items:center}
+.card{flex:none;width:200px;height:270px;border-radius:16px;border:1px solid var(--line);background:#141b4be6;display:flex;flex-direction:column;overflow:hidden}
+.card .h{padding:10px 12px;font-weight:600;display:flex;gap:8px;align-items:center;background:#ffffff10}
+.card .b{flex:1;display:flex;align-items:center;justify-content:center;font-size:64px;cursor:pointer}
+.card button.cl{margin-left:auto;border:0;background:transparent;font-size:16px}
+#notif{position:fixed;right:10px;bottom:calc(var(--bar) + 10px + env(safe-area-inset-bottom,0px));width:min(92vw,340px);max-height:60vh;overflow:auto;padding:12px;border-radius:16px;background:#0d1334f2;border:1px solid var(--line);z-index:55;backdrop-filter:blur(12px)}
+#notif h3{margin:0 0 8px;font:700 16px var(--disp);color:var(--acc)}
+.nit{display:block;width:100%;text-align:left;padding:9px 10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#ffffff0f;font-size:13px}
+#toasts{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:90;pointer-events:none;width:min(92vw,420px)}
+.toast{padding:9px 14px;border-radius:14px;background:#0a0f26f2;border:1px solid var(--acc);font-size:14px;text-align:center;animation:fade 5s forwards}
+@keyframes fade{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#boot{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#0a0f26,#1d2a63 60%,#5b3fa0);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s}
+#boot h1{font:700 44px var(--disp);margin:0;background:linear-gradient(180deg,#fff3c9,#f6d58e 55%,#e0a860);-webkit-background-clip:text;background-clip:text;color:transparent}
+#boot .st{font-size:46px;animation:rise 2s ease-out}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+/* окна и поля приложений */
+.app{padding:14px;min-height:100%}
+.app h3{margin:0 0 8px;font:700 18px var(--disp);color:var(--acc)}
+.app input[type=text],.app input[type=number],.app input[type=url],.app textarea,.app select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff14;color:var(--pale);font:inherit;width:100%}
+.app textarea{min-height:140px;resize:vertical}
+.btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff12}
+.btn.pri{background:linear-gradient(180deg,#f6d58e,#e0a860);color:#2a1a05;font-weight:700;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.sm{font-size:13px;opacity:.8}
+.cdisp{font:700 38px/1.1 var(--disp);text-align:right;padding:10px 4px;overflow:hidden;white-space:nowrap}
+.chist{font-size:13px;opacity:.6;text-align:right;min-height:18px}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckeys button{padding:14px 0;border-radius:12px;border:1px solid var(--line);background:#ffffff12;font-size:19px}
+.ckeys button.op{background:#f6d58e26;color:var(--acc)}
+.ckeys button.eq{background:linear-gradient(180deg,#f6d58e,#e0a860);color:#2a1a05;font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d}
+.tabs button.on{border-color:var(--acc);background:#f6d58e1f}
+.tdisp{font:700 54px/1 var(--disp);text-align:center;margin:16px 0;color:var(--acc);font-variant-numeric:tabular-nums}
+.note{padding:9px 10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;cursor:pointer}
+.note.on{border-color:var(--acc)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}
+.mg div{padding:7px 0;border-radius:8px;position:relative}
+.mg .h{opacity:.55;font-size:11px}
+.mg .d{background:#ffffff0a;cursor:pointer}
+.mg .d.today{outline:1px solid var(--acc)}
+.mg .d.ev::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+.mg .d.sel{background:#f6d58e33}
+.evc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#ffffff0d}
+.evc b{display:block}
+.ans{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ans button{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px}
+.ans button.on{background:var(--pale);color:#0a0f26}
+.sw{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid transparent;margin:3px}
+.sw.on{border-color:#fff}
+canvas.pc{width:100%;background:#fff;border-radius:10px;touch-action:none;display:block}
+@media (prefers-reduced-motion:reduce){#boot .st{animation:none}.toast{animation-duration:.01s;animation-delay:5s}}
+/* телефон: приложения на весь экран */
+body.mob #top{display:flex}
+body.mob #bar{display:none}
+body.mob #mobnav{display:flex}
+body.mob .win{inset:0!important;width:auto!important;height:auto!important;border-radius:0;display:none;position:absolute}
+body.mob .win.act{display:flex}
+body.mob .win.min{display:none}
+body.mob .tb{cursor:default}
+body.mob .tb .mn,body.mob .tb .mx,body.mob .rz{display:none}
+body.mob #notif{bottom:calc(var(--bar) + 10px + env(safe-area-inset-bottom,0px))}
+body.mob #widgets .wd{max-width:none}
+</style></head><body>
+<canvas id="wall"></canvas>
+<div id="os">
+  <div id="top"><span id="topc">--:--</span><span id="topu"></span><button class="tbtn" id="topn" type="button" aria-label="Уведомления" style="width:32px;height:32px;font-size:15px">🔔<span class="bd hide" id="topnb"></span></button></div>
+  <div id="desk">
+    <div id="home"><div id="widgets"></div><div id="grid"></div></div>
+    <div id="wins"></div>
+  </div>
+  <div id="bar">
+    <button id="start" type="button" aria-label="Меню приложений">✦ Vesper</button>
+    <div id="tasks"></div>
+    <div id="tray">
+      <button class="tbtn" id="bn" type="button" aria-label="Уведомления">🔔<span class="bd hide" id="bnb"></span></button>
+      <div id="clock"></div>
+    </div>
+  </div>
+  <div id="mobnav"><button id="mnBack" type="button" aria-label="Закрыть приложение">◀</button><button id="mnHome" type="button" aria-label="Домой">⌂</button><button id="mnRec" type="button" aria-label="Открытые приложения">▣</button></div>
+</div>
+<div id="notif" class="hide"></div>
+<div id="toasts"></div>
+<div id="launcher" class="layer hide"><button class="xx" id="launchX" type="button" aria-label="Закрыть">✕</button><h2>Приложения</h2><input id="lsearch" type="search" placeholder="Найти приложение" autocomplete="off"><div id="lgrid"><div id="lg2" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 8px"></div></div></div>
+<div id="recentsL" class="layer hide"><button class="xx" id="recX" type="button" aria-label="Закрыть">✕</button><h2>Открытые приложения</h2><div id="recents"></div></div>
+<div id="boot"><div class="st">✦</div><h1>ВесперОС</h1><div class="sm" style="margin-top:8px;opacity:.7">закрытая система класса 6Б</div></div>
+
+<script>
+/* ===== ВесперОС: настройки ===== */
+const OS_VERSION = "1.0";
+const DEF = { db: "https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app", key: "", email: "class@vesper.app", vip: "252df6407b153620d3f3994c172a89f4eba2c55ac03418fb32176fbb3c2e652b" };
+const CLASS_SIZE = 29;
+const RELEASE_X = new Date("2027-01-15T15:00:00");
+
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }, del: k => { try { localStorage.removeItem(k) } catch (e) {} } };
+let _cfg = {}; try { _cfg = JSON.parse(store.get("dp_cfg") || "null") || {}; } catch (e) {}
+const CFG = Object.assign({}, DEF, _cfg);
+const vipKey = n => String(n || "").toLowerCase().replace(/\s+/g, "");
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, "0")).join("");
+const b64e = u => { let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = (d = new Date()) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+const isoDay = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const fmtWhen = ms => new Date(ms).toLocaleString("ru-RU", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const toast = t => { const d = el("div", "toast", t); $("toasts").appendChild(d); setTimeout(() => d.remove(), 5200); };
+
+/* ===== База: тот же формат и шифрование, что у Vesper ===== */
+const E1 = "e1:"; let KEY = null;
+async function getKey() { if (KEY) return KEY; const raw = store.get("dp_k"); if (!raw) throw new Error("no key"); return KEY = await crypto.subtle.importKey("raw", b64d(raw), "AES-GCM", false, ["encrypt", "decrypt"]); }
+async function encLeaf(v) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await getKey(), new TextEncoder().encode(JSON.stringify(v)))); return E1 + b64e(iv) + "." + b64e(ct); }
+async function decLeaf(v) { if (typeof v !== "string" || !v.startsWith(E1)) return v; try { const [iv, ct] = v.slice(E1.length).split("."); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(iv) }, await getKey(), b64d(ct)))); } catch (e) { return undefined; } }
+async function encTree(v) { if (v === null || v === undefined) return v; if (Array.isArray(v)) return Promise.all(v.map(encTree)); if (typeof v === "object") { const ks = Object.keys(v), vs = await Promise.all(ks.map(k => encTree(v[k]))); const o = {}; ks.forEach((k, i) => o[k] = vs[i]); return o; } return encLeaf(v); }
+async function decTree(v) { if (v === null || v === undefined) return v; if (Array.isArray(v)) return Promise.all(v.map(decTree)); if (typeof v === "object") { const ks = Object.keys(v), vs = await Promise.all(ks.map(k => decTree(v[k]))); const o = {}; ks.forEach((k, i) => { if (vs[i] !== undefined) o[k] = vs[i]; }); return ks.length && !Object.keys(o).length ? undefined : o; } return decLeaf(v); }
+let _tok = "", _tokExp = 0, _tokP = null;
+function tok(force) {
+  if (!CFG.key) return Promise.resolve("");
+  if (_tok && Date.now() < _tokExp && !force) return Promise.resolve(_tok);
+  if (_tokP) return _tokP;
+  const p = (async () => { try { const pw = store.get("dp_ap"); if (!pw) return ""; const j = await (await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CFG.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: CFG.email, password: pw, returnSecureToken: true }) })).json(); if (!j.idToken) return ""; _tok = j.idToken; _tokExp = Date.now() + (+j.expiresIn - 120) * 1000; return _tok; } catch (e) { return ""; } })();
+  _tokP = p; p.finally(() => { if (_tokP === p) _tokP = null; }); return p;
+}
+async function dbU(path, q) { const t = await tok(), u = CFG.db + "/" + path + ".json" + (q || ""); return t ? u + (u.includes("?") ? "&" : "?") + "auth=" + encodeURIComponent(t) : u; }
+async function fb(path, q, init) { let r = await fetch(await dbU(path, q), init); if (r.status === 401 && CFG.key && await tok(true)) r = await fetch(await dbU(path, q), init); return r; }
+async function dbGet(path, last) { const q = last ? '?orderBy="$key"&limitToLast=' + last : ""; const d = await (await fb(path, q)).json(); return d && d.error ? null : await decTree(d); }
+const cache = new Map();
+async function dbGetC(path, ttl) { const c = cache.get(path), now = Date.now(); if (c && now - c.t < ttl) return c.v; const v = await dbGet(path); if (v !== null && v !== undefined) cache.set(path, { t: now, v }); return v; }
+async function dbPatch(map) { cache.clear(); const body = JSON.stringify(Object.fromEntries(await Promise.all(Object.entries(map).map(async ([k, v]) => [k, await encTree(v)])))); return (await fb("", undefined, { method: "PATCH", body })).ok; }
+
+/* ===== Сеанс: ВесперОС входит тем же аккаунтом, что и Vesper ===== */
+const SES = { ok: false, me: "", uid: "", isAdmin: false, banned: false };
+async function readSession() {
+  let c = null; try { c = JSON.parse(store.get("dp_consent") || "null"); } catch (e) {}
+  const ok = !!(store.get("dp_ok") && store.get("dp_k") && store.get("dp_nick") && store.get("dp_uid") && c && c.status === "given");
+  const was = SES.ok; SES.ok = ok; SES.me = ok ? store.get("dp_nick") : ""; SES.uid = ok ? store.get("dp_uid") : ""; KEY = ok ? KEY : null;
+  SES.isAdmin = ok ? (await sha(vipKey(SES.me))) === CFG.vip : false;
+  if (ok) { try { const b = (await dbGet("bans")) || {}; SES.banned = !SES.isAdmin && !!(b[SES.uid] || b["n_" + vipKey(SES.me)]); } catch (e) {} }
+  if (ok !== was) { paintUser(); refreshMeta(); renderHome(); }
+}
+function needSession(b) {
+  if (SES.ok && !SES.banned) return false;
+  b.textContent = ""; const d = el("div", "app"); d.appendChild(el("h3", "", SES.banned ? "Доступ закрыт" : "Нужен вход"));
+  d.appendChild(el("p", "sm", SES.banned ? "Администратор заблокировал этот аккаунт." : "Войди в Vesper: введи код класса и имя. Потом это приложение заработает само."));
+  if (!SES.banned) { const bt = el("button", "btn pri", "Открыть Vesper"); bt.type = "button"; bt.onclick = () => openApp("vesper"); d.appendChild(bt); } b.appendChild(d); return true;
+}
+
+/* ===== Настройки системы ===== */
+const SKEY = "dp_os";
+let CF = { wall: "auto", acc: "#f6d58e", mode: "auto", widgets: true, sound: false, stars: true, layout: {}, custom: [] };
+try { CF = Object.assign(CF, JSON.parse(store.get(SKEY) || "{}")); } catch (e) {}
+const saveCF = () => store.set(SKEY, JSON.stringify(CF));
+const ACCENTS = ["#f6d58e", "#f0a79a", "#8fe3a1", "#8fb8ff", "#c9a0ff", "#ffffff"];
+const WALLS = { auto: "Закат по времени суток", night: "Глубокая ночь", dusk: "Фиолетовый закат", dawn: "Рассвет", aurora: "Северное сияние", graphite: "Графит" };
+let mob = false;
+function applyMode() {
+  mob = CF.mode === "mobile" || (CF.mode === "auto" && (window.innerWidth < 820 || (window.matchMedia && matchMedia("(pointer:coarse)").matches && window.innerWidth < 1000)));
+  document.body.classList.toggle("mob", mob); document.documentElement.style.setProperty("--acc", CF.acc);
+  for (const w of wins.values()) layoutWin(w); renderTasks();
+}
+
+/* ===== Обои ===== */
+const PALW = { night: ["#05081a", "#0a0f26", "#1d2a63"], dusk: ["#1d1f5e", "#5b3fa0", "#f0a79a"], dawn: ["#0a0f26", "#2a2a70", "#7b4aa0"], aurora: ["#031a1f", "#0b3d3a", "#2a7f62"], graphite: ["#101114", "#1b1d22", "#2c2f38"] };
+const TOD = [[0, "#05081a", "#0a0f26", "#1d2a63"], [5.5, "#0a0f26", "#2a2a70", "#7b4aa0"], [8, "#16306e", "#2b57a8", "#6f94d4"], [16, "#1a2f78", "#3b5bb0", "#8aa4e0"], [19, "#1d1f5e", "#5b3fa0", "#f0a79a"], [21, "#0a0f26", "#1d2a63", "#5b3fa0"], [24, "#05081a", "#0a0f26", "#1d2a63"]];
+const hexa = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mixc = (a, b, t) => { const A = hexa(a), B = hexa(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; };
+function wallColors() {
+  if (CF.wall !== "auto" && PALW[CF.wall]) return PALW[CF.wall];
+  const n = new Date(), h = n.getHours() + n.getMinutes() / 60; let i = 0; while (i < TOD.length - 2 && h >= TOD[i + 1][0]) i++;
+  const a = TOD[i], b = TOD[i + 1], t = (h - a[0]) / (b[0] - a[0]); return [mixc(a[1], b[1], t), mixc(a[2], b[2], t), mixc(a[3], b[3], t)];
+}
+const wcv = $("wall"), wx = wcv.getContext("2d"); let WW = 0, WH = 0, starsPos = [];
+function wallResize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); WW = window.innerWidth; WH = window.innerHeight; wcv.width = Math.round(WW * dpr); wcv.height = Math.round(WH * dpr); if (wx.setTransform) wx.setTransform(dpr, 0, 0, dpr, 0, 0); starsPos = Array.from({ length: 70 }, (_, i) => { const h = Math.sin(i * 12.9898) * 43758.5453; const r = n => { const x = Math.sin(i * 78.233 + n * 39.425) * 43758.5453; return x - Math.floor(x); }; return { x: r(1), y: r(2) * .85, s: .5 + r(3) * 1.6, p: r(4) * 6.28 }; }); }
+function wallDraw(t) {
+  requestAnimationFrame(wallDraw); if (document.hidden || !WW) return;
+  const [c1, c2, c3] = wallColors(), g = wx.createLinearGradient(0, 0, 0, WH); g.addColorStop(0, c1); g.addColorStop(.6, c2); g.addColorStop(1, c3); wx.fillStyle = g; wx.fillRect(0, 0, WW, WH);
+  if (CF.stars) for (const s of starsPos) { wx.globalAlpha = .35 + .35 * Math.sin(t / 900 + s.p); wx.fillStyle = "#fff"; wx.beginPath(); wx.arc(s.x * WW, s.y * WH, s.s, 0, 6.283); wx.fill(); } wx.globalAlpha = 1;
+}
+
+/* ===== Окна ===== */
+const wins = new Map(); let zTop = 10, activeId = null, cascade = 0;
+const APPS = [];
+const allApps = () => [...APPS, ...(CF.custom || []).map(c => ({ id: "c_" + c.id, name: c.name, icon: c.icon || "🌐", kind: c.kind, src: c.src, custom: true, w: 460, h: 560 }))];
+const appById = id => allApps().find(a => a.id === id);
+function geom(app) { const g = CF.layout[app.id]; if (g) return g; cascade = (cascade + 1) % 6; return { x: 90 + cascade * 34, y: 40 + cascade * 30, w: app.w || 460, h: app.h || 520 }; }
+function layoutWin(w) { const e = w.el; if (mob) { e.style.left = e.style.top = e.style.width = e.style.height = ""; return; } const g = w.geom, dw = $("desk").clientWidth || window.innerWidth, dh = $("desk").clientHeight || window.innerHeight; g.w = Math.min(g.w, Math.max(280, dw)); g.h = Math.min(g.h, Math.max(200, dh)); g.x = Math.max(-g.w + 90, Math.min(g.x, dw - 90)); g.y = Math.max(0, Math.min(g.y, dh - 40)); e.style.left = g.x + "px"; e.style.top = g.y + "px"; e.style.width = g.w + "px"; e.style.height = g.h + "px"; }
+function openApp(id, opts) {
+  const app = appById(id); if (!app) return;
+  if (app.kind === "link") { window.open(app.src, "_blank", "noopener"); return; }
+  let w = wins.get(id); if (!w) w = createWin(app);
+  w.el.classList.remove("min"); focusWin(id); closeLayers(); if (id === "vesper") store.set("dp_os_seen", String(Date.now())), meta.chatNew = false, paintBadges();
+  return w;
+}
+function createWin(app) {
+  const e = el("div", "win"); e.dataset.app = app.id;
+  const tb = el("div", "tb"); tb.appendChild(el("span", "", app.icon)); const t = el("span", "t", app.name); tb.appendChild(t);
+  const mk = (cls, txt, label, fn) => { const b = el("button", cls, txt); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; b.onclick = ev => { ev.stopPropagation(); fn(); }; tb.appendChild(b); return b; };
+  if (app.kind === "frame") { mk("rl", "⟳", "Обновить", () => { const f = e.querySelector("iframe"); if (f) f.src = f.src; }); mk("op", "↗", "Открыть отдельно", () => window.open(app.src, "_blank")); }
+  mk("mn", "—", "Свернуть", () => minWin(app.id)); mk("mx", "▢", "Развернуть", () => e.classList.toggle("max")); mk("x", "✕", "Закрыть", () => closeWin(app.id));
+  const body = el("div", "wb"); e.appendChild(tb); e.appendChild(body); const rz = el("div", "rz"); e.appendChild(rz);
+  const w = { app, el: e, body, geom: Object.assign({}, geom(app)), cleanup: null }; wins.set(app.id, w);
+  if (app.kind === "frame") { const f = el("iframe"); f.src = app.src; f.title = app.name; f.setAttribute("allow", "clipboard-write; fullscreen"); body.appendChild(f); }
+  else { try { w.cleanup = app.mount(body, apiFor(app)) || null; } catch (er) { body.textContent = "Не удалось запустить приложение"; } }
+  $("wins").appendChild(e); layoutWin(w);
+  e.addEventListener("pointerdown", () => { if (activeId !== app.id) focusWin(app.id); });
+  tb.addEventListener("dblclick", () => { if (!mob) e.classList.toggle("max"); });
+  dragWire(w, tb, rz); renderTasks(); return w;
+}
+function dragWire(w, tb, rz) {
+  const start = (ev, mode) => {
+    if (mob || w.el.classList.contains("max") || (ev.button && ev.button !== 0)) return; ev.preventDefault();
+    const g = w.geom, sx = ev.clientX, sy = ev.clientY, ox = g.x, oy = g.y, ow = g.w, oh = g.h; document.body.classList.add("drag");
+    const mv = e2 => { const dx = e2.clientX - sx, dy = e2.clientY - sy; if (mode === "move") { g.x = ox + dx; g.y = oy + dy; } else { g.w = Math.max(280, ow + dx); g.h = Math.max(200, oh + dy); } layoutWin(w); };
+    const up = () => { document.body.classList.remove("drag"); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); CF.layout[w.app.id] = { x: g.x, y: g.y, w: g.w, h: g.h }; saveCF(); };
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+  };
+  tb.addEventListener("pointerdown", ev => { if (ev.target.closest("button")) return; start(ev, "move"); }); rz.addEventListener("pointerdown", ev => start(ev, "size"));
+}
+function focusWin(id) { const w = wins.get(id); if (!w) return; activeId = id; w.el.style.zIndex = ++zTop; for (const x of wins.values()) x.el.classList.toggle("act", x === w); $("home").classList.toggle("hide", mob && !w.el.classList.contains("min")); renderTasks(); }
+function minWin(id) { const w = wins.get(id); if (!w) return; w.el.classList.add("min"); w.el.classList.remove("act"); if (activeId === id) { activeId = null; const next = [...wins.values()].filter(x => !x.el.classList.contains("min")).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; if (next) focusWin(next.app.id); } $("home").classList.toggle("hide", mob && !!activeId); renderTasks(); }
+function closeWin(id) { const w = wins.get(id); if (!w) return; try { if (typeof w.cleanup === "function") w.cleanup(); } catch (e) {} w.el.remove(); wins.delete(id); if (activeId === id) { activeId = null; const next = [...wins.values()].filter(x => !x.el.classList.contains("min")).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; if (next) focusWin(next.app.id); } $("home").classList.toggle("hide", mob && !!activeId); renderTasks(); renderRecents(); }
+function goHome() { for (const w of wins.values()) w.el.classList.add("min"); activeId = null; $("home").classList.remove("hide"); closeLayers(); renderTasks(); }
+function renderTasks() {
+  const t = $("tasks"); t.textContent = "";
+  for (const w of wins.values()) { const b = el("button", (activeId === w.app.id && !w.el.classList.contains("min") ? "on" : "") + (w.el.classList.contains("min") ? " mn" : "")); b.type = "button"; b.appendChild(el("span", "", w.app.icon)); b.appendChild(el("span", "", w.app.name));
+    b.onclick = () => { if (activeId === w.app.id && !w.el.classList.contains("min")) minWin(w.app.id); else openApp(w.app.id); }; t.appendChild(b); }
+}
+function api(app) { return apiFor(app); }
+function apiFor(app) { return { toast, openApp, session: SES, dbGet, dbGetC, dbPatch, needSession, CF, saveCF, applyMode, refreshMeta: () => refreshMeta(true), vipKey, fmtWhen }; }
+
+/* ===== Лаунчер, обзор окон, центр уведомлений ===== */
+function closeLayers() { $("launcher").classList.add("hide"); $("recentsL").classList.add("hide"); $("notif").classList.add("hide"); }
+function renderLauncher(q) {
+  const g = $("lg2"); g.textContent = ""; q = String(q || "").trim().toLowerCase();
+  for (const a of allApps().filter(a => !q || a.name.toLowerCase().includes(q))) g.appendChild(iconBtn(a));
+}
+function iconBtn(a) {
+  const b = el("button", "ic"); b.type = "button"; b.dataset.app = a.id; b.appendChild(el("span", "g", a.icon)); b.appendChild(el("span", "n", a.name));
+  if (a.id === "vesper" && meta.chatNew) b.appendChild(el("span", "dot")); if (a.id === "ann" && meta.annNew) b.appendChild(el("span", "dot"));
+  b.onclick = () => openApp(a.id); return b;
+}
+function renderHome() { const g = $("grid"); g.textContent = ""; for (const a of allApps()) g.appendChild(iconBtn(a)); renderWidgets(); }
+function renderRecents() {
+  const r = $("recents"); r.textContent = ""; if (!wins.size) { r.appendChild(el("div", "sm", "Открытых приложений нет")); return; }
+  for (const w of wins.values()) { const c = el("div", "card"); const h = el("div", "h"); h.appendChild(el("span", "", w.app.icon)); h.appendChild(el("span", "", w.app.name)); const x = el("button", "cl", "✕"); x.type = "button"; x.setAttribute("aria-label", "Закрыть"); x.onclick = e => { e.stopPropagation(); closeWin(w.app.id); }; h.appendChild(x);
+    const b = el("div", "b", w.app.icon); b.onclick = () => openApp(w.app.id); c.appendChild(h); c.appendChild(b); r.appendChild(c); }
+}
+function openNotif() {
+  const n = $("notif"); if (!n.classList.contains("hide")) { n.classList.add("hide"); return; } n.textContent = ""; n.classList.remove("hide"); n.appendChild(el("h3", "", "Уведомления"));
+  const items = []; if (meta.chatNew) items.push(["💬 В чате есть новые сообщения", "vesper"]); if (meta.annNew && meta.ann) items.push(["📢 Объявление: " + String(meta.ann.text).slice(0, 80), "ann"]);
+  for (const e of meta.today) items.push(["📅 Сегодня: " + e.t + (e.answered || SES.isAdmin ? "" : " (ответь, идёшь ли)"), "cal"]);
+  if (!items.length) n.appendChild(el("div", "sm", SES.ok ? "Всё прочитано. Тишина." : "Войди в Vesper, чтобы видеть уведомления"));
+  for (const [t, app] of items) { const b = el("button", "nit", t); b.type = "button"; b.onclick = () => { n.classList.add("hide"); openApp(app); }; n.appendChild(b); }
+}
+
+/* ===== Данные для виджетов и уведомлений ===== */
+const meta = { chatNew: false, ann: null, annNew: false, events: [], rsvp: {}, today: [], moods: {}, next: null };
+function paintBadges() {
+  const cnt = (meta.chatNew ? 1 : 0) + (meta.annNew ? 1 : 0) + meta.today.length;
+  for (const id of ["bnb", "topnb"]) { const b = $(id); b.textContent = cnt; b.classList.toggle("hide", !cnt); }
+  renderHome();
+}
+async function refreshMeta(force) {
+  if (!SES.ok || SES.banned) { meta.chatNew = false; meta.ann = null; meta.annNew = false; meta.events = []; meta.today = []; paintBadges(); return; }
+  if (wins.has("vesper") && activeId === "vesper" && !wins.get("vesper").el.classList.contains("min")) store.set("dp_os_seen", String(Date.now()));
+  try {
+    const [h, a, ev, rs, mo] = await Promise.all([dbGet("chatHead"), dbGet("announce"), dbGetC("events", force ? 0 : 120000), dbGetC("rsvp", force ? 0 : 60000), dbGet("xmood/" + dayKey())]);
+    const seen = +store.get("dp_os_seen") || 0; meta.chatNew = !!(h && h.k && +h.ts > seen && h.u !== SES.uid && !(wins.has("vesper") && activeId === "vesper"));
+    meta.ann = a && a.text ? a : null; meta.annNew = !!meta.ann && store.get("dp_annx") !== String(meta.ann.ts) && !SES.isAdmin;
+    meta.events = Object.entries(ev || {}).filter(([, e]) => e && e.t && !e.pend).map(([k, e]) => Object.assign({ k }, e)); meta.rsvp = rs || {}; meta.moods = mo || {};
+    const now = Date.now(), me = vipKey(SES.me);
+    const mine = k => Object.values(meta.rsvp[k] || {}).some(v => v && vipKey(v.n) === me);
+    meta.today = meta.events.filter(e => { const t = new Date(e.d).getTime(); return t >= now && t <= now + 24 * 3600e3; }).map(e => ({ t: e.t, answered: mine(e.k) }));
+    meta.next = meta.events.map(e => Object.assign({}, e, { ms: new Date(e.d).getTime() })).filter(e => e.ms >= now).sort((x, y) => x.ms - y.ms)[0] || null;
+  } catch (e) {}
+  paintBadges();
+}
+const WEATHER = [[1, "ясно", "☀️"], [.2, "лёгкая облачность", "🌤"], [-.5, "облачно", "☁️"], [-1.2, "дождь", "🌧"], [-9, "гроза", "⛈"]];
+function renderWidgets() {
+  const w = $("widgets"); w.textContent = ""; w.classList.toggle("hide", !CF.widgets); if (!CF.widgets) return;
+  const n = new Date(), hr = n.getHours(), hi = hr < 5 ? "Доброй ночи" : hr < 12 ? "Доброе утро" : hr < 18 ? "Добрый день" : "Добрый вечер";
+  let c = el("div", "wd"); c.appendChild(el("h4", "", n.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" }))); c.appendChild(el("div", "big", pad2(hr) + ":" + pad2(n.getMinutes()))); c.appendChild(el("div", "sm", hi + (SES.ok ? ", " + String(SES.me).split(" ")[0] : ""))); w.appendChild(c);
+  if (SES.ok && !SES.banned) {
+    c = el("div", "wd"); c.appendChild(el("h4", "", "Ближайшее событие"));
+    if (meta.next) { c.appendChild(el("div", "", meta.next.t)); c.appendChild(el("div", "sm", fmtWhen(meta.next.ms) + (meta.next.p ? " · " + meta.next.p : ""))); } else c.appendChild(el("div", "sm", "Событий пока нет")); w.appendChild(c);
+    const mv = Object.values(meta.moods).filter(x => typeof x === "number"); const wt = mv.length >= 5 ? WEATHER.find(x => mv.reduce((s, y) => s + y, 0) / mv.length >= x[0]) : null;
+    c = el("div", "wd"); c.appendChild(el("h4", "", "Небо класса")); c.appendChild(el("div", "", wt ? wt[2] + " " + wt[1] : "ещё собираем настроение")); c.appendChild(el("div", "sm", "Отметь настроение в Vesper X")); w.appendChild(c);
+    if (meta.ann) { c = el("div", "wd"); c.appendChild(el("h4", "", "Объявление")); c.appendChild(el("div", "sm", String(meta.ann.text).slice(0, 120))); w.appendChild(c); }
+  }
+}
+function paintUser() { $("topu").textContent = SES.ok ? SES.me : "гость"; }
+function tickClock() { const n = new Date(), t = pad2(n.getHours()) + ":" + pad2(n.getMinutes()); $("topc").textContent = t; $("clock").textContent = t + "\n" + n.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }); $("clock").style.whiteSpace = "pre"; }
+
+/* ===== Встроенные приложения ===== */
+APPS.push({ id: "vesper", name: "Vesper", icon: "💬", kind: "frame", src: "index.html", w: 430, h: 640 });
+APPS.push({ id: "x", name: "Vesper X", icon: "✨", kind: "frame", src: "x.html", w: 560, h: 640 });
+
+// Календарь
+APPS.push({ id: "cal", name: "Календарь", icon: "📅", kind: "native", w: 460, h: 600, mount(b, A) {
+  if (A.needSession(b)) return;
+  let month = new Date(); month.setDate(1); let sel = null, ev = [], rs = {};
+  const root = el("div", "app"); b.appendChild(root);
+  const answerOf = k => { const me = A.vipKey(A.session.me); let best = null; for (const v of Object.values(rs[k] || {})) if (v && A.vipKey(v.n) === me && (!best || v.t > best.t)) best = v; return best; };
+  async function answer(k, a) { const rec = { a, t: Date.now(), n: A.session.me }; if (await A.dbPatch({ ["rsvp/" + k + "/" + A.session.uid]: rec })) { (rs[k] = rs[k] || {})[A.session.uid] = rec; draw(); A.refreshMeta(); } }
+  function draw() {
+    root.textContent = ""; const hd = el("div", "row"); const pv = el("button", "btn", "◀"), nx = el("button", "btn", "▶"); pv.type = nx.type = "button";
+    pv.onclick = () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); draw(); }; nx.onclick = () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); draw(); };
+    const tt = el("h3", "", month.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })); tt.style.cssText = "flex:1;margin:0;text-align:center"; hd.append(pv, tt, nx); root.appendChild(hd);
+    const days = {}; for (const e of ev) { const d = new Date(e.d); if (!isNaN(d)) (days[isoDay(d)] = days[isoDay(d)] || []).push(e); }
+    const g = el("div", "mg"); for (const n of ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]) g.appendChild(el("div", "h", n));
+    const first = (month.getDay() + 6) % 7, dim = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(); for (let i = 0; i < first; i++) g.appendChild(el("div"));
+    for (let d = 1; d <= dim; d++) { const dt = new Date(month.getFullYear(), month.getMonth(), d), key = isoDay(dt); const c = el("div", "d" + (days[key] ? " ev" : "") + (key === isoDay(new Date()) ? " today" : "") + (sel === key ? " sel" : ""), String(d)); c.onclick = () => { sel = sel === key ? null : key; draw(); }; g.appendChild(c); }
+    root.appendChild(g);
+    const list = ev.filter(e => { const t = new Date(e.d); return !isNaN(t) && (sel ? isoDay(t) === sel : t.getTime() >= Date.now() - 3 * 3600e3); }).sort((x, y) => new Date(x.d) - new Date(y.d));
+    root.appendChild(el("h3", "", sel ? "События дня" : "Ближайшие события")); root.lastChild.style.marginTop = "14px";
+    if (!list.length) root.appendChild(el("div", "sm", "Событий нет"));
+    for (const e of list) {
+      const c = el("div", "evc"); c.appendChild(el("b", "", e.t)); c.appendChild(el("div", "sm", fmtWhen(new Date(e.d).getTime()) + (e.p ? " · " + e.p : ""))); if (e.n) c.appendChild(el("div", "sm", e.n));
+      const by = {}; for (const v of Object.values(rs[e.k] || {})) if (v && typeof v === "object") { const kk = A.vipKey(v.n); if (!by[kk] || v.t >= by[kk].t) by[kk] = v; }
+      const cnt = [0, 0, 0]; for (const v of Object.values(by)) cnt[v.a === 1 ? 0 : v.a === 0 ? 1 : 2]++;
+      if (!A.session.isAdmin) { const mine = answerOf(e.k), an = el("div", "ans"); for (const [a, lb] of [[1, "Иду"], [0, "Не иду"], [2, "Не знаю"]]) { const bt = el("button", mine && mine.a === a ? "on" : "", lb); bt.type = "button"; bt.onclick = () => answer(e.k, a); an.appendChild(bt); } c.appendChild(an); }
+      c.appendChild(el("div", "sm", "Идут " + cnt[0] + " · Не идут " + cnt[1] + " · Не знают " + cnt[2] + " · Нет ответа " + Math.max(0, CLASS_SIZE - Object.keys(by).length))); root.appendChild(c);
+    }
+  }
+  (async () => { root.textContent = "Загружаю…"; const [e, r] = await Promise.all([A.dbGet("events"), A.dbGet("rsvp")]); ev = Object.entries(e || {}).filter(([, x]) => x && x.t && !x.pend).map(([k, x]) => Object.assign({ k }, x)); rs = r || {}; draw(); })();
+} });
+
+// Объявления
+APPS.push({ id: "ann", name: "Объявления", icon: "📢", kind: "native", w: 420, h: 420, mount(b, A) {
+  if (A.needSession(b)) return; const root = el("div", "app"); b.appendChild(root);
+  async function draw() {
+    root.textContent = ""; const a = await A.dbGet("announce"); root.appendChild(el("h3", "", "Объявление"));
+    if (!a || !a.text) { root.appendChild(el("p", "sm", "Сейчас объявлений нет")); return; }
+    root.appendChild(el("p", "", a.text)); root.appendChild(el("p", "sm", "Автор: " + (a.by || "учитель") + " · " + new Date(+a.ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
+    if (A.session.isAdmin) { root.appendChild(el("p", "sm", "Кто прочитал, смотрите в обычном Vesper: «Кто прочитал» над чатом.")); return; }
+    const read = store.get("dp_annx") === String(a.ts), bt = el("button", "btn pri", read ? "Прочитано ✓" : "Прочитано ✓"); bt.type = "button"; bt.disabled = read; if (read) bt.textContent = "Уже отмечено ✓";
+    bt.onclick = async () => { store.set("dp_annx", String(a.ts)); try { await A.dbPatch({ ["annread/" + A.session.uid]: { a: +a.ts, t: Date.now() } }); } catch (e) {} bt.disabled = true; bt.textContent = "Отмечено ✓"; A.refreshMeta(); };
+    root.appendChild(bt);
+  }
+  draw();
+} });
+
+// Заметки (только на этом устройстве)
+APPS.push({ id: "notes", name: "Заметки", icon: "📝", kind: "native", w: 520, h: 520, mount(b, A) {
+  const KEY2 = "dp_os_notes"; let list = []; try { list = JSON.parse(store.get(KEY2) || "[]") || []; } catch (e) {} let cur = list[0] ? list[0].id : null, q = "";
+  const root = el("div", "app"); b.appendChild(root); const save = () => store.set(KEY2, JSON.stringify(list));
+  function draw() {
+    root.textContent = ""; const top = el("div", "row"); const nw = el("button", "btn pri", "+ Заметка"); nw.type = "button"; nw.onclick = () => { const n = { id: Date.now().toString(36), txt: "", ts: Date.now() }; list.unshift(n); cur = n.id; save(); draw(); setTimeout(() => ta && ta.focus(), 0); };
+    const s = el("input"); s.type = "text"; s.placeholder = "Поиск"; s.value = q; s.style.flex = "1"; s.oninput = () => { q = s.value; drawList(); }; top.append(nw, s); root.appendChild(top);
+    const lw = el("div"); lw.id = "nl"; root.appendChild(lw); const ta = el("textarea"); ta.placeholder = "Пиши здесь. Заметки хранятся только на этом устройстве."; const n0 = list.find(x => x.id === cur); ta.value = n0 ? n0.txt : ""; ta.disabled = !n0;
+    ta.oninput = () => { const n = list.find(x => x.id === cur); if (n) { n.txt = ta.value; n.ts = Date.now(); save(); drawList(); } }; root.appendChild(ta);
+    const del = el("button", "btn", "Удалить заметку"); del.type = "button"; del.style.marginTop = "8px"; del.onclick = () => { list = list.filter(x => x.id !== cur); cur = list[0] ? list[0].id : null; save(); draw(); }; if (n0) root.appendChild(del);
+    function drawList() { lw.textContent = ""; for (const n of list.filter(x => !q || x.txt.toLowerCase().includes(q.toLowerCase()))) { const c = el("div", "note" + (n.id === cur ? " on" : ""), (n.txt.split("\n")[0] || "Пустая заметка").slice(0, 60)); c.onclick = () => { cur = n.id; draw(); }; lw.appendChild(c); } if (!lw.children.length) lw.appendChild(el("div", "sm", list.length ? "Ничего не найдено" : "Пока нет заметок")); }
+    drawList();
+  }
+  draw();
+} });
+
+// Калькулятор
+APPS.push({ id: "calc", name: "Калькулятор", icon: "🧮", kind: "native", w: 330, h: 480, mount(b) {
+  let acc = null, op = null, cur = "0", fresh = true; const root = el("div", "app"); b.appendChild(root); const hist = el("div", "chist"), disp = el("div", "cdisp", "0"); root.append(hist, disp);
+  const ap = (a, o, c) => o === "+" ? a + c : o === "−" ? a - c : o === "×" ? a * c : o === "÷" ? (c === 0 ? NaN : a / c) : c;
+  const fmt = n => { if (!isFinite(n)) return "Ошибка"; const s = String(+n.toPrecision(12)); return s.length > 14 ? n.toExponential(6) : s; };
+  const show = () => { disp.textContent = cur === "Ошибка" ? cur : cur.replace(".", ","); };
+  function press(k) {
+    if (cur === "Ошибка" && k !== "AC") { cur = "0"; acc = null; op = null; fresh = true; hist.textContent = ""; }
+    if (/^\d$/.test(k)) { cur = fresh || cur === "0" ? k : (cur.length < 14 ? cur + k : cur); fresh = false; }
+    else if (k === ",") { if (fresh) { cur = "0."; fresh = false; } else if (!cur.includes(".")) cur += "."; }
+    else if (k === "AC") { acc = null; op = null; cur = "0"; fresh = true; hist.textContent = ""; }
+    else if (k === "±") { if (cur !== "0") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur; }
+    else if (k === "%") { cur = fmt(+cur / 100); fresh = true; }
+    else if (k === "⌫") { cur = cur.length > 1 && !fresh ? cur.slice(0, -1) : "0"; if (cur === "-") cur = "0"; }
+    else if (k === "=") { if (op !== null) { const r = ap(acc, op, +cur); hist.textContent = fmt(acc) + " " + op + " " + cur + " ="; cur = fmt(r); acc = null; op = null; fresh = true; } }
+    else { if (op !== null && !fresh) { acc = ap(acc, op, +cur); cur = fmt(acc); } else acc = +cur; op = k; fresh = true; hist.textContent = fmt(acc) + " " + k; }
+    show();
+  }
+  const g = el("div", "ckeys"); for (const k of ["AC", "±", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ",", "⌫", "="]) { const bt = el("button", k === "=" ? "eq" : "÷×−+".includes(k) ? "op" : "", k); bt.type = "button"; bt.onclick = () => press(k); g.appendChild(bt); } root.appendChild(g);
+  const kd = e => { if (!b.closest(".win.act")) return; const m = { "*": "×", "/": "÷", "-": "−", ".": ",", Enter: "=", Backspace: "⌫", Escape: "AC", "=": "=", "+": "+", "%": "%" }; const k = m[e.key] || (/^\d$/.test(e.key) ? e.key : null); if (k) { e.preventDefault(); press(k); } };
+  document.addEventListener("keydown", kd); b.__press = press; b.__read = () => disp.textContent; return () => document.removeEventListener("keydown", kd);
+} });
+
+// Таймер, секундомер, помодоро
+APPS.push({ id: "timer", name: "Таймер", icon: "⏱", kind: "native", w: 380, h: 470, mount(b, A) {
+  const root = el("div", "app"); b.appendChild(root); let tab = "timer", iv = null;
+  const T = { endAt: 0, left: 0, run: false, total: 0 }, SW = { start: 0, acc: 0, run: false, laps: [] }, PO = { phase: "work", n: 0 };
+  const fmtMs = (ms, cs) => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), m = Math.floor(s / 60); return pad2(m) + ":" + pad2(s % 60) + (cs ? "." + pad2(Math.floor(ms % 1000 / 10)) : ""); };
+  function beep() { if (!A.CF.sound) return; try { const ac = new (window.AudioContext || window.webkitAudioContext)(), o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(ac.destination); o.start(); setTimeout(() => o.stop(), 600); } catch (e) {} }
+  function done(msg) { T.run = false; T.left = 0; A.toast("⏱ " + msg); beep(); try { if (window.Notification && Notification.permission === "granted") new Notification("Таймер", { body: msg }); } catch (e) {} draw(); }
+  function setT(sec) { T.total = sec * 1000; T.left = T.total; T.run = false; }
+  function startT() { if (T.left <= 0) return; T.endAt = Date.now() + T.left; T.run = true; }
+  function tick() { if (T.run) { T.left = T.endAt - Date.now(); if (T.left <= 0) { if (tab === "pomo" || PO.auto) { PO.phase = PO.phase === "work" ? "rest" : "work"; if (PO.phase === "rest") PO.n++; setT(PO.phase === "work" ? 25 * 60 : 5 * 60); startT(); done(PO.phase === "work" ? "Работаем 25 минут" : "Перерыв 5 минут"); T.run = true; } else done("Время вышло"); } } upd(); }
+  let dispEl = null, mainBtn = null;
+  function upd() { if (!dispEl) return; if (tab === "stop") dispEl.textContent = fmtMs(SW.run ? SW.acc + Date.now() - SW.start : SW.acc, true); else dispEl.textContent = fmtMs(T.left); if (mainBtn) mainBtn.textContent = (tab === "stop" ? SW.run : T.run) ? "Пауза" : "Старт"; }
+  function draw() {
+    root.textContent = ""; const tabs = el("div", "tabs"); for (const [k, n] of [["timer", "Таймер"], ["stop", "Секундомер"], ["pomo", "Помодоро"]]) { const bt = el("button", tab === k ? "on" : "", n); bt.type = "button"; bt.onclick = () => { tab = k; if (k === "pomo") { PO.phase = "work"; PO.n = 0; setT(25 * 60); } else if (k === "timer") setT(5 * 60); draw(); }; tabs.appendChild(bt); } root.appendChild(tabs);
+    dispEl = el("div", "tdisp", "00:00"); root.appendChild(dispEl);
+    if (tab === "timer") { const r = el("div", "row"); for (const m of [1, 5, 10, 15, 25]) { const bt = el("button", "btn", m + " мин"); bt.type = "button"; bt.onclick = () => { setT(m * 60); upd(); }; r.appendChild(bt); } root.appendChild(r); const r2 = el("div", "row"); const mi = el("input"); mi.type = "number"; mi.min = 0; mi.max = 600; mi.placeholder = "минут"; mi.style.width = "90px"; const se = el("input"); se.type = "number"; se.min = 0; se.max = 59; se.placeholder = "секунд"; se.style.width = "90px"; const go = el("button", "btn", "Задать"); go.type = "button"; go.onclick = () => { setT((+mi.value || 0) * 60 + (+se.value || 0)); upd(); }; r2.append(mi, se, go); root.appendChild(r2); }
+    if (tab === "pomo") root.appendChild(el("div", "sm", (PO.phase === "work" ? "Работа 25 мин" : "Перерыв 5 мин") + " · пройдено циклов: " + PO.n));
+    const r3 = el("div", "row"); mainBtn = el("button", "btn pri", "Старт"); mainBtn.type = "button";
+    mainBtn.onclick = () => { if (tab === "stop") { if (SW.run) { SW.acc += Date.now() - SW.start; SW.run = false; } else { SW.start = Date.now(); SW.run = true; } } else if (T.run) { T.left = T.endAt - Date.now(); T.run = false; } else { if (tab === "pomo" && T.left <= 0) setT(25 * 60); startT(); } upd(); };
+    const rs = el("button", "btn", tab === "stop" ? "Круг" : "Сброс"); rs.type = "button"; rs.onclick = () => { if (tab === "stop") { if (SW.run) { SW.laps.push(SW.acc + Date.now() - SW.start); draw(); } else { SW.acc = 0; SW.laps = []; draw(); } } else { setT(tab === "pomo" ? 25 * 60 : T.total / 1000 || 300); PO.phase = "work"; upd(); } };
+    r3.append(mainBtn, rs); root.appendChild(r3);
+    if (tab === "stop") for (const [i, l] of SW.laps.entries()) root.appendChild(el("div", "sm", "Круг " + (i + 1) + ": " + fmtMs(l, true)));
+    upd();
+  }
+  setT(5 * 60); draw(); iv = setInterval(tick, 250); b.__tick = tick; b.__T = T; b.__setT = setT; b.__start = startT; return () => clearInterval(iv);
+} });
+
+// Холст
+APPS.push({ id: "paint", name: "Холст", icon: "🎨", kind: "native", w: 560, h: 560, mount(b, A) {
+  const root = el("div", "app"); b.appendChild(root); let color = "#ffffff", size = 6, tool = "pen";
+  const cv = el("canvas", "pc"); cv.width = 640; cv.height = 440; const cx = cv.getContext("2d"); if (cx) { cx.fillStyle = "#12183e"; cx.fillRect(0, 0, 640, 440); cx.lineCap = cx.lineJoin = "round"; }
+  const bar = el("div", "row"); for (const c of ["#ffffff", "#f6d58e", "#f0a79a", "#8fe3a1", "#8fb8ff", "#c9a0ff", "#ff6b6b", "#000000"]) { const s = el("button", "sw" + (c === color ? " on" : "")); s.type = "button"; s.style.background = c; s.setAttribute("aria-label", "Цвет " + c); s.onclick = () => { color = c; tool = "pen"; [...bar.querySelectorAll(".sw")].forEach(x => x.classList.toggle("on", x === s)); }; bar.appendChild(s); }
+  const sz = el("input"); sz.type = "range"; sz.min = 2; sz.max = 30; sz.value = size; sz.style.width = "110px"; sz.oninput = () => size = +sz.value; bar.appendChild(sz);
+  const er = el("button", "btn", "Ластик"); er.type = "button"; er.onclick = () => tool = "eraser"; const cl = el("button", "btn", "Очистить"); cl.type = "button"; cl.onclick = () => { if (cx) { cx.fillStyle = "#12183e"; cx.fillRect(0, 0, 640, 440); } };
+  const sv = el("button", "btn", "Сохранить PNG"); sv.type = "button"; sv.onclick = () => { try { const a = el("a"); a.href = cv.toDataURL("image/png"); a.download = "vesper-holst.png"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} };
+  bar.append(er, cl, sv); root.appendChild(bar); root.appendChild(cv);
+  let drawing = false, lx = 0, ly = 0; const pt = e => { const r = cv.getBoundingClientRect(), k = 640 / (r.width || 640); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  cv.addEventListener("pointerdown", e => { drawing = true; [lx, ly] = pt(e); try { cv.setPointerCapture(e.pointerId); } catch (er2) {} e.preventDefault(); });
+  cv.addEventListener("pointermove", e => { if (!drawing || !cx) return; const [x, y] = pt(e); cx.strokeStyle = tool === "eraser" ? "#12183e" : color; cx.lineWidth = tool === "eraser" ? size * 2 : size; cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(x, y); cx.stroke(); lx = x; ly = y; });
+  const end = () => drawing = false; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+} });
+
+// Настройки
+APPS.push({ id: "set", name: "Настройки", icon: "⚙️", kind: "native", w: 460, h: 620, mount(b, A) {
+  const root = el("div", "app"); b.appendChild(root);
+  function draw() {
+    root.textContent = ""; root.appendChild(el("h3", "", "Обои"));
+    const ws = el("select"); for (const [k, n] of Object.entries(WALLS)) { const o = el("option", "", n); o.value = k; ws.appendChild(o); } ws.value = CF.wall; ws.onchange = () => { CF.wall = ws.value; saveCF(); }; root.appendChild(ws);
+    const st = el("label", "row"); const sc = el("input"); sc.type = "checkbox"; sc.checked = CF.stars; sc.style.width = "auto"; sc.onchange = () => { CF.stars = sc.checked; saveCF(); }; st.append(sc, el("span", "", "Звёзды на обоях")); root.appendChild(st);
+    root.appendChild(el("h3", "", "Цвет акцента")); root.lastChild.style.marginTop = "14px"; const ar = el("div"); for (const c of ACCENTS) { const s = el("button", "sw" + (c === CF.acc ? " on" : "")); s.type = "button"; s.style.background = c; s.setAttribute("aria-label", "Акцент " + c); s.onclick = () => { CF.acc = c; saveCF(); applyMode(); draw(); }; ar.appendChild(s); } root.appendChild(ar);
+    root.appendChild(el("h3", "", "Режим")); root.lastChild.style.marginTop = "14px"; const ms = el("select"); for (const [k, n] of [["auto", "Авто: по размеру экрана"], ["desktop", "Рабочий стол (окна)"], ["mobile", "Телефон (на весь экран)"]]) { const o = el("option", "", n); o.value = k; ms.appendChild(o); } ms.value = CF.mode; ms.onchange = () => { CF.mode = ms.value; saveCF(); applyMode(); }; root.appendChild(ms);
+    const opt = (label, key) => { const l = el("label", "row"); const c = el("input"); c.type = "checkbox"; c.checked = !!CF[key]; c.style.width = "auto"; c.onchange = () => { CF[key] = c.checked; saveCF(); renderHome(); }; l.append(c, el("span", "", label)); root.appendChild(l); };
+    opt("Виджеты на рабочем столе", "widgets"); opt("Звук таймера", "sound");
+    const rl = el("button", "btn", "Сбросить расположение окон"); rl.type = "button"; rl.onclick = () => { CF.layout = {}; saveCF(); toast("Расположение сброшено"); }; root.appendChild(rl);
+    root.appendChild(el("h3", "", "Свои приложения")); root.lastChild.style.marginTop = "16px"; root.appendChild(el("div", "sm", "Добавь сайт или страницу рядом с ВесперОС. Страницы с этого же сайта откроются в окне, внешние сайты в новой вкладке."));
+    const nm = el("input"); nm.type = "text"; nm.placeholder = "Название"; nm.style.marginTop = "8px"; const ic = el("input"); ic.type = "text"; ic.placeholder = "Значок (эмодзи)"; ic.maxLength = 2; ic.style.marginTop = "6px"; const ur = el("input"); ur.type = "text"; ur.placeholder = "Адрес: https://… или страница.html"; ur.style.marginTop = "6px"; const ad = el("button", "btn pri", "Добавить"); ad.type = "button"; ad.style.marginTop = "8px"; const msg = el("div", "sm");
+    ad.onclick = () => { const name = nm.value.trim(), src = ur.value.trim(); if (!name || !src) { msg.textContent = "Укажи название и адрес"; return; } let kind = "link", href = src; try { const u = new URL(src, location.href); if (!/^https?:$/.test(u.protocol)) { msg.textContent = "Допустимы только http и https"; return; } kind = u.origin === location.origin ? "frame" : "link"; href = u.href; } catch (e) { msg.textContent = "Неверный адрес"; return; } CF.custom.push({ id: Date.now().toString(36), name: name.slice(0, 24), icon: ic.value.trim() || "🌐", kind, src: href }); saveCF(); renderHome(); draw(); };
+    root.append(nm, ic, ur, ad, msg);
+    for (const c of CF.custom) { const r = el("div", "row"); r.appendChild(el("span", "", (c.icon || "🌐") + " " + c.name + " · " + (c.kind === "frame" ? "в окне" : "новая вкладка"))); const rm = el("button", "btn", "Удалить"); rm.type = "button"; rm.onclick = () => { CF.custom = CF.custom.filter(x => x.id !== c.id); closeWin("c_" + c.id); saveCF(); renderHome(); draw(); }; r.appendChild(rm); root.appendChild(r); }
+    root.appendChild(el("h3", "", "О системе")); root.lastChild.style.marginTop = "16px"; root.appendChild(el("div", "sm", "ВесперОС " + OS_VERSION + " · аккаунт: " + (SES.ok ? SES.me : "гость (войди в Vesper)")));
+  }
+  draw();
+} });
+
+/* ===== Запуск ===== */
+function wire() {
+  $("start").onclick = () => { closeLayers(); $("launcher").classList.remove("hide"); $("lsearch").value = ""; renderLauncher(""); $("lsearch").focus(); }; $("launchX").onclick = closeLayers; $("recX").onclick = closeLayers;
+  $("lsearch").oninput = () => renderLauncher($("lsearch").value); $("lsearch").onkeydown = e => { if (e.key === "Enter") { const f = $("lg2").querySelector(".ic"); if (f) openApp(f.dataset.app); } };
+  $("bn").onclick = openNotif; $("topn").onclick = openNotif;
+  $("mnHome").onclick = () => goHome(); $("mnBack").onclick = () => { if (activeId) closeWin(activeId); else goHome(); }; $("mnRec").onclick = () => { closeLayers(); renderRecents(); $("recentsL").classList.remove("hide"); };
+  window.addEventListener("resize", () => { wallResize(); applyMode(); }); window.addEventListener("storage", e => { if (!e.key || e.key.startsWith("dp_")) readSession(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLayers(); });
+  window.addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.vos === "open" && typeof e.data.app === "string") openApp(e.data.app); });
+}
+async function start() {
+  wire(); wallResize(); applyMode(); tickClock(); setInterval(tickClock, 15000); requestAnimationFrame(wallDraw);
+  await readSession(); renderHome(); paintUser(); refreshMeta();
+  setInterval(() => { readSession(); refreshMeta(); }, 30000);
+  const b = $("boot"); const quick = (() => { try { return sessionStorage.getItem("vos_boot") === "1"; } catch (e) { return false; } })(); try { sessionStorage.setItem("vos_boot", "1"); } catch (e) {}
+  setTimeout(() => { b.style.opacity = 0; setTimeout(() => b.classList.add("hide"), 800); }, quick ? 150 : 1800);
+  if (new URLSearchParams(location.search).get("app")) openApp(new URLSearchParams(location.search).get("app"));
+}
+window.VOS = { openApp, closeWin, goHome, minWin, wins, get active() { return activeId; }, get mob() { return mob; }, CF, SES, meta, applyMode, readSession, refreshMeta, renderLauncher, allApps };
+start();
+</script></body></html>
