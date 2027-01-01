@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0f26">
 <!-- Если измените адрес базы, поправьте его же в connect-src -->
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; connect-src 'self' https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -199,6 +203,12 @@ body.mob .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 body.mob #grid2{grid-template-columns:repeat(4,1fr);gap:22px 4px;margin:0}
 body.mob #grid{margin:0}
 body.mob #dots{display:flex}
+/* приложения на весь экран */
+html,body{height:100dvh}
+body.mob .win .tb{display:none}
+body.mob:has(.win.act) #top{display:none}
+body.mob .win.act{padding-top:env(safe-area-inset-top,0px)}
+body.mob.gest:has(.win.act) #mobnav{height:calc(22px + env(safe-area-inset-bottom,0px))}
 </style></head><body>
 <canvas id="wall"></canvas>
 <div id="os">

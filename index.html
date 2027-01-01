@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <script>if (window.top === window.self && !/[?&]chat\b/.test(location.search)) location.replace("os.html");</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7f5f0">
 <!-- Если заполните AI_ENDPOINT или TURN_ENDPOINT, добавьте их адреса в connect-src -->
@@ -366,7 +366,18 @@ html.navico32 #app #tabs button{font-size:0!important}html.navico32 #app #tabs b
 #tools>*{flex:none;white-space:nowrap}
 html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
 .box{max-width:100%}
-</style></head><body>
+</style><style>
+@media(max-width:600px){
+#app{border:0}#dl{padding:3px 10px}
+header{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 4px}header b{font-size:20px}
+#tools{padding:4px 10px}#stbar{padding:4px 10px}#msgs{padding:4px 10px;min-height:120px}
+form#f{flex-wrap:wrap;gap:6px;padding:6px 8px}
+form#f input#tx{order:-2;flex:1 1 calc(100% - 60px)!important;min-height:44px;font-size:16px}
+form#f button[type=submit]{order:-1;flex:none;width:48px;min-height:44px}
+}
+@media(max-height:520px){header,#tools,#stbar,#app #tabs{display:none!important}}
+</style>
+</head><body>
 
 <div id="gate"><div class="box">
  <img data-logo class="logo" alt="">
@@ -565,6 +576,7 @@ html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
 <div id="news" class="hide"><div class="box">
  <h2>Vesper</h2><div class="sub" style="margin:6px 0 10px" id="nver"></div><p class="beta">Мессенджер в раннем тестировании: возможны ошибки, сообщайте о них</p>
 <div id="thanks"></div>
+<h3>Версия 3.5</h3><ul><li>Сайт сразу открывает ВесперОС с экраном блокировки</li><li>Новые обои, настройки и приложения, вторая страница</li><li>Чат на телефоне: поле ввода на отдельной строке</li><li>Исправлен бан имён с точкой и другими символами</li></ul>
 <h3>Версия 3.4.5 «ВесперОС»</h3><ul><li>🖥 ВесперОС: рабочий стол класса с окнами. Внутри Vesper, Vesper X, календарь, объявления, заметки, калькулятор, таймер, холст и настройки. Pro заходят первыми (кнопка «🖥 ВесперОС»).</li></ul>
 <h3>Версия 3.4.4 «Икс»</h3><ul><li>✨ Vesper X: новый мессенджер-небо класса (страница x.html). Pro и админ заходят раньше всех, остальным он откроется 15 января.</li><li>🛠 Админ может очистить общий чат целиком и забанить любого по имени, даже если его нет в списке.</li></ul>
 <h3>Версия 3.4.3 «Лаборатория»</h3><ul><li>🧪 Ранний доступ: новые функции сначала включаются у Pro, а потом админ открывает их всем.</li><li>🗞 Дайджест «Что пропустил»: сводка с прошлого визита (бета для Pro).</li><li>💡 Pro могут отправить идею для Vesper админу прямо из «Лаборатории».</li></ul>
@@ -631,7 +643,7 @@ async function isVip(n) {
   if (!(k in vipCache)) vipCache[k] = (await sha(k)) === VIP_HASH;
   return vipCache[k];
 }
-const VERSION = "3.4.5";
+const VERSION = "3.5";
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (IS_IOS) document.documentElement.classList.add("ios");
 function pushN(title, body) {
