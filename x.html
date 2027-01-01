@@ -72,7 +72,7 @@ a.alt{display:inline-block;text-decoration:none}
     <button class="ibtn" id="bCalm" type="button" aria-label="Спокойный режим" title="Спокойный режим">☾</button>
     <button class="ibtn" id="bSound" type="button" aria-label="Звук" title="Звук">🔇</button>
     <button class="ibtn hide" id="bCare" type="button" aria-label="Кого заметить" title="Кого заметить">♡</button>
-    <a class="ibtn" id="bBack" href="index.html" aria-label="В чат" title="В обычный Vesper" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">✕</a>
+    <a class="ibtn" id="bBack" href="index.html?chat" aria-label="В чат" title="В обычный Vesper" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">✕</a>
   </div>
 </div>
 <div id="status"></div>
@@ -119,14 +119,14 @@ a.alt{display:inline-block;text-decoration:none}
   <p id="lockT"></p>
   <div id="cd" class="hide"></div>
   <p class="sm" id="lockS"></p>
-  <div class="row" style="justify-content:center"><a class="alt" id="lockA" href="index.html" style="padding:10px 18px;border:1px solid #ffffff55;border-radius:20px;color:inherit;text-decoration:none">Открыть Vesper</a></div>
+  <div class="row" style="justify-content:center"><a class="alt" id="lockA" href="index.html?chat" style="padding:10px 18px;border:1px solid #ffffff55;border-radius:20px;color:inherit;text-decoration:none">Открыть Vesper</a></div>
 </div>
 
 <script>
 /* ===== Vesper X: небо класса. Настройки ===== */
 const DEF = { db: "https://projectx-447a1-default-rtdb.europe-west1.firebasedatabase.app", key: "", email: "class@vesper.app", vip: "252df6407b153620d3f3994c172a89f4eba2c55ac03418fb32176fbb3c2e652b" };
-const RELEASE = new Date("2027-01-15T15:00:00");   // как в трейлере; Pro и учитель могут зайти раньше
-const CHAT_URL = "index.html";
+const RELEASE = new Date("2027-01-15T15:00:00");   // как в трейлере; Pro и админ могут зайти раньше
+const CHAT_URL = "index.html?chat";
 const QUIET_HOURS = [22, 7];
 /* Если обычный Vesper (3.4.4+) уже открывался на этом устройстве, он сам передаёт сюда адрес базы и ключи (dp_cfg) */
 
@@ -187,7 +187,7 @@ function lock(kind, extra) {
   if (kind === "nosession") { $("lockT").textContent = "Чтобы войти в Vesper X, сначала войди в обычный Vesper на этом устройстве: введи код класса и имя. Потом возвращайся сюда."; }
   else if (kind === "banned") { $("lockT").textContent = "Доступ закрыт: администратор заблокировал этот аккаунт."; $("lockA").classList.add("hide"); }
   else if (kind === "early") {
-    $("lockT").textContent = "Vesper X откроется 15 января в 15:00. Те, кто помог Vesper стать лучше, и учитель могут зайти раньше."; $("cd").classList.remove("hide"); $("lockS").textContent = "Пока можно открыть обычный Vesper."; tickCd();
+    $("lockT").textContent = "Vesper X откроется 15 января в 15:00. Те, кто помог Vesper стать лучше, и админ могут зайти раньше."; $("cd").classList.remove("hide"); $("lockS").textContent = "Пока можно открыть обычный Vesper."; tickCd();
   }
 }
 function tickCd() {
@@ -281,7 +281,7 @@ function pulse(m) {
 function lastSeen(s) { if (s.online) return "в сети"; if (!s.ts) return "давно не заходил(а)"; const m = Math.round((Date.now() - s.ts) / 60000); return m < 60 ? "был(а) " + m + " мин назад" : m < 1440 ? "был(а) " + Math.round(m / 60) + " ч назад" : "был(а) " + Math.round(m / 1440) + " дн назад"; }
 function openCard(s) {
   selStar = s; const c = $("card"); c.textContent = ""; c.classList.remove("hide");
-  const h = el("h3", "", s.vip ? "Vesper · учитель" : s.nick); if (s.pro) h.appendChild(el("span", "tag", "PRO")); if (s.vip) h.appendChild(el("span", "tag t", "ВЕЧЕРНЯЯ ЗВЕЗДА")); c.appendChild(h);
+  const h = el("h3", "", s.vip ? "Vesper · админ" : s.nick); if (s.pro) h.appendChild(el("span", "tag", "PRO")); if (s.vip) h.appendChild(el("span", "tag t", "ВЕЧЕРНЯЯ ЗВЕЗДА")); c.appendChild(h);
   const p = s.prof || {}, st = [p.mood, p.st].filter(Boolean).join(" "); c.appendChild(el("div", "sm", (st ? st + " · " : "") + lastSeen(s)));
   if (s.act) c.appendChild(el("div", "sm", "Сегодня в разговоре: " + s.act + " " + (s.act === 1 ? "сообщение" : "сообщений")));
   if (s.pro && proData[s.key] && proData[s.key].why) c.appendChild(el("div", "sm", "Pro: " + proData[s.key].why));
@@ -332,7 +332,7 @@ async function tickMsgs() {
       return;
     }
     const d = await dbGet("messages", 60);
-    if (!d) { if (!h.k) { msgs = []; lastKey = null; renderMsgs(); await rebuild(); } fullAt = now; headSeen = { k: h.k, e: h.e }; return; }   // чат очищен учителем
+    if (!d) { if (!h.k) { msgs = []; lastKey = null; renderMsgs(); await rebuild(); } fullAt = now; headSeen = { k: h.k, e: h.e }; return; }   // чат очищен админом
     const keys = Object.keys(d).sort(), tail = keys[keys.length - 1], prevLast = lastKey;
     if (h.k && tail > h.k) dbPatch({ "chatHead/k": tail, "chatHead/ts": (d[tail] || {}).ts || 0, "chatHead/u": (d[tail] || {}).uid || "" });   // старая версия без «головы»: чиним
     msgs = keys.map(k => Object.assign({}, d[k], { _k: k })); lastKey = tail; headSeen = { k: h.k || tail, e: h.e }; fullAt = now;
@@ -495,7 +495,7 @@ async function boot() {
   try { bans = (await dbGet("bans")) || {}; } catch (e) {}
   if (!isAdmin && (bans[uid] || bans["n_" + vipKey(me)])) { lock("banned"); return; }
   try { proData = (await dbGetC("pro", 60000)) || {}; flags = (await dbGetC("flags", 60000)) || {}; } catch (e) {}
-  const myPro = !!proData[vipKey(me)], mode = flags.vx || "pro";   // учитель может открыть Vesper X всем («all») или закрыть («off») из Лаборатории
+  const myPro = !!proData[vipKey(me)], mode = flags.vx || "pro";   // админ может открыть Vesper X всем («all») или закрыть («off») из Лаборатории
   const open = Date.now() >= RELEASE.getTime() || isAdmin || mode === "all" || (mode !== "off" && myPro);
   if (!open) { lock("early"); return; }
   start();

@@ -120,13 +120,92 @@ body.mob .tb{cursor:default}
 body.mob .tb .mn,body.mob .tb .mx,body.mob .rz{display:none}
 body.mob #notif{bottom:calc(var(--bar) + 10px + env(safe-area-inset-bottom,0px))}
 body.mob #widgets .wd{max-width:none}
+
+/* оболочка: смесь iOS, HyperOS, ColorOS и Android */
+.ic .g{border-radius:var(--ir,30%);box-shadow:inset 0 1px 0 #ffffff40,0 6px 16px #0006}
+.ic{transition:transform .15s}.ic:active{transform:scale(.9)}
+#grid{grid-template-columns:repeat(auto-fill,minmax(var(--cell,84px),1fr))}
+.wd{border-radius:26px}
+#dock{display:none;position:absolute;left:12px;right:12px;bottom:10px;padding:10px;justify-content:space-around;border-radius:30px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(20px)}
+#dock .n{display:none}
+body.mob #dock.on{display:flex}body.mob #home{padding-bottom:110px}
+#top{cursor:pointer;min-height:44px}
+#cc{position:fixed;z-index:70;left:8px;right:8px;max-width:420px;margin:auto;top:calc(8px + env(safe-area-inset-top,0px));max-height:85vh;overflow:auto;padding:14px;border-radius:30px;background:#141b3ff2;border:1px solid var(--line);backdrop-filter:blur(24px)}
+#cc .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#cc .tiles button{min-height:58px;border:0;border-radius:22px;background:#ffffff1a;text-align:left;padding:8px 14px}
+#cc .tiles button.on{background:var(--acc);color:#141024}
+#cc input,.app input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+#dim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:99}
+body.gest #mobnav{height:30px}body.gest #mnBack,body.gest #mnRec{display:none}
+body.gest #mnHome{font-size:0}body.gest #mnHome::after{content:"";display:block;width:130px;height:5px;border-radius:3px;background:var(--pale);margin:auto}
+#boot h1{text-align:center}
+
+/* главный экран по образцу */
+#clk{display:none;text-align:center;padding:4vh 0 4vh;font-family:system-ui,sans-serif;color:#fff}
+#clk div{font-size:22px}#clk b{display:block;font-size:min(27vw,130px);line-height:1.05;font-variant-numeric:tabular-nums}
+#find{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:112px;min-height:44px;padding:0 22px;border-radius:22px;border:1px solid var(--line);background:#ffffff1c;backdrop-filter:blur(14px);font-family:system-ui,sans-serif}
+body.mob #clk,body.mob #find{display:block}
+body.mob #home{padding-bottom:170px}
+body.mob #grid{grid-template-columns:repeat(4,1fr);gap:22px 4px;margin:auto}
+body.mob .ic .g{width:64px;height:64px;font-size:32px;border:1px solid #ffffff33;box-shadow:inset 0 10px 18px #ffffff30,inset 0 -8px 14px #0004,0 6px 14px #0008}
+body.mob .ic .n{font-family:system-ui,sans-serif;color:#fff}
+body.mob #dock{background:none;border:0;backdrop-filter:none}
+.ic .g{background:linear-gradient(160deg,#6b6f7a,#2b2e36)}
+.ic[data-app=vesper] .g{background:linear-gradient(160deg,#6aa8ff,#2855c8)}
+.ic[data-app=x] .g{background:linear-gradient(160deg,#a47bff,#4a2a9c)}
+.ic[data-app=cal] .g{background:linear-gradient(160deg,#fff,#c9ccd4)}
+.ic[data-app=ann] .g{background:linear-gradient(160deg,#ff8a7a,#c7374a)}
+.ic[data-app=notes] .g{background:linear-gradient(160deg,#ffd76a,#d99413)}
+.ic[data-app=calc] .g{background:linear-gradient(160deg,#6fd0a8,#22805f)}
+.ic[data-app=timer] .g{background:linear-gradient(160deg,#444,#0c0c0e)}
+.ic[data-app=paint] .g{background:linear-gradient(160deg,#ff9ad0,#7d5cff)}
+body.mob #top::after{content:"";position:absolute;left:50%;bottom:8px;width:110px;height:30px;margin-left:-55px;border-radius:15px;background:#000;box-shadow:0 0 10px #fff9;pointer-events:none}
+body.mob #topu{margin-left:auto;margin-right:8px;max-width:22vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* настройки в светлом стиле */
+.app.mi{background:#fff;color:#111;font-family:system-ui,sans-serif;padding:16px 12px;color-scheme:light}
+.app.mi h2{font-weight:400;font-size:34px;margin:22px 10px 14px}
+.app.mi h3{color:#111;font-family:system-ui,sans-serif;font-size:15px;margin:16px 0 8px}
+.app.mi input[type=text],.app.mi select{width:100%;background:#f2f2f2;color:#111;border:0;border-radius:18px;padding:13px 16px}
+.app.mi .btn{background:#f2f2f2;border:0;border-radius:14px;min-height:44px}
+.mcard{background:#f8f8f8;border-radius:24px;margin:12px 0;overflow:hidden}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;border:0;background:none;color:#111;text-align:left}
+.mrow i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-style:normal;background:linear-gradient(#cbd1d0,#7d8a89);color:#fff}
+.mrow span{flex:1}.mrow small{color:#666;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow.kv{flex-wrap:wrap}.mrow.kv small{max-width:100%;white-space:normal;word-break:break-all;user-select:text}
+
+/* экран блокировки */
+body.locked #os{visibility:hidden}
+#lock{position:fixed;inset:0;z-index:80;touch-action:none;text-align:center;font-family:system-ui,sans-serif;color:#eee;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));transition:transform .3s,opacity .3s}
+#lock.up{transform:translateY(-100%);opacity:0}
+#lock .isle{width:120px;height:34px;border-radius:17px;background:#000;box-shadow:0 0 12px #fff9;margin-bottom:5vh}
+#lkd{font-size:21px}#lkt{font-size:min(30vw,140px);font-weight:700;line-height:1.05;color:var(--lkc,#ffffff8c);text-shadow:-1px -1px 0 #ffffff70;font-variant-numeric:tabular-nums}
+#lock p{color:#ffffff8c;max-width:250px;margin:0}
+#lkb{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+#lkb button{width:52px;height:52px;border:0;background:none;font-size:28px}
+#lkb #lko{width:68px;height:68px;border-radius:50%;border:5px solid #ffffff80;margin-bottom:14px}
+.ic[data-app=cloud] .g{background:linear-gradient(160deg,#8fd8ff,#1c78d6)}
+.ic[data-app=safety] .g{background:linear-gradient(160deg,#7be08a,#137a3c)}
+.ic[data-app=music] .g{background:linear-gradient(160deg,#ff8f9d,#c92d5c)}
+.ic[data-app=todo] .g{background:linear-gradient(160deg,#9db4ff,#4b54c9)}
+.ic[data-app=conv] .g{background:linear-gradient(160deg,#ffb36b,#d4621c)}
+.ic[data-app=dice] .g{background:linear-gradient(160deg,#f2f2f5,#a9adb8)}
+.ic[data-app=rec] .g{background:linear-gradient(160deg,#ff7a6b,#8f1d2c)}
+/* страницы рабочего стола */
+#grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cell,84px),1fr));gap:14px 8px;max-width:760px;margin-top:14px}
+#dots{display:none;justify-content:center;gap:8px;margin-top:22px}#dots i{width:7px;height:7px;border-radius:50%;background:#fff5}#dots i.on{background:#fff}
+body.mob #pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+body.mob .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+body.mob #grid2{grid-template-columns:repeat(4,1fr);gap:22px 4px;margin:0}
+body.mob #grid{margin:0}
+body.mob #dots{display:flex}
 </style></head><body>
 <canvas id="wall"></canvas>
 <div id="os">
   <div id="top"><span id="topc">--:--</span><span id="topu"></span><button class="tbtn" id="topn" type="button" aria-label="Уведомления" style="width:32px;height:32px;font-size:15px">🔔<span class="bd hide" id="topnb"></span></button></div>
   <div id="desk">
-    <div id="home"><div id="widgets"></div><div id="grid"></div></div>
-    <div id="wins"></div>
+    <div id="home"><div id="clk"><div id="cld"></div><b id="clt"></b></div><div id="widgets"></div><div id="pages"><div class="pg"><div id="grid"></div></div><div class="pg"><div id="grid2"></div></div></div><div id="dots"><i class="on"></i><i></i></div></div>
+    <button id="find" type="button">🔍 Поиск</button><div id="dock"></div><div id="wins"></div>
   </div>
   <div id="bar">
     <button id="start" type="button" aria-label="Меню приложений">✦ Vesper</button>
@@ -139,10 +218,10 @@ body.mob #widgets .wd{max-width:none}
   <div id="mobnav"><button id="mnBack" type="button" aria-label="Закрыть приложение">◀</button><button id="mnHome" type="button" aria-label="Домой">⌂</button><button id="mnRec" type="button" aria-label="Открытые приложения">▣</button></div>
 </div>
 <div id="notif" class="hide"></div>
-<div id="toasts"></div>
+<div id="toasts"></div><div id="cc" class="hide" role="dialog" aria-label="Пункт управления"></div><div id="dim"></div><div id="lock" class="hide"><div class="isle"></div><div id="lkd"></div><div id="lkt"></div><p>Смахните вверх для разблокировки.</p><div id="lkb"><button id="lkp" type="button" aria-label="Холст">🎨</button><span></span><button id="lkc" type="button" aria-label="Камера: фото на обои">📷</button></div></div><input id="wfile" type="file" accept="image/*" class="hide"><input id="wcam" type="file" accept="image/*" capture="environment" class="hide">
 <div id="launcher" class="layer hide"><button class="xx" id="launchX" type="button" aria-label="Закрыть">✕</button><h2>Приложения</h2><input id="lsearch" type="search" placeholder="Найти приложение" autocomplete="off"><div id="lgrid"><div id="lg2" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 8px"></div></div></div>
 <div id="recentsL" class="layer hide"><button class="xx" id="recX" type="button" aria-label="Закрыть">✕</button><h2>Открытые приложения</h2><div id="recents"></div></div>
-<div id="boot"><div class="st">✦</div><h1>ВесперОС</h1><div class="sm" style="margin-top:8px;opacity:.7">закрытая система класса 6Б</div></div>
+<div id="boot" class="hide"><div class="st">✦</div><h1>Never Seetle</h1><div class="sm" style="margin-top:8px;opacity:.7">закрытая система класса 6Б</div></div>
 
 <script>
 /* ===== ВесперОС: настройки ===== */
@@ -211,7 +290,7 @@ let CF = { wall: "auto", acc: "#f6d58e", mode: "auto", widgets: true, sound: fal
 try { CF = Object.assign(CF, JSON.parse(store.get(SKEY) || "{}")); } catch (e) {}
 const saveCF = () => store.set(SKEY, JSON.stringify(CF));
 const ACCENTS = ["#f6d58e", "#f0a79a", "#8fe3a1", "#8fb8ff", "#c9a0ff", "#ffffff"];
-const WALLS = { auto: "Закат по времени суток", night: "Глубокая ночь", dusk: "Фиолетовый закат", dawn: "Рассвет", aurora: "Северное сияние", graphite: "Графит" };
+const WALLS = { mono: "Чёрно-белые волны", sea: "Волны: море", sunset: "Волны: закат", forest: "Волны: лес", violet: "Волны: фиолет", rose: "Волны: роза", photo: "Моё фото", auto: "Закат по времени суток", night: "Глубокая ночь", dusk: "Фиолетовый закат", dawn: "Рассвет", aurora: "Северное сияние", graphite: "Графит" };
 let mob = false;
 function applyMode() {
   mob = CF.mode === "mobile" || (CF.mode === "auto" && (window.innerWidth < 820 || (window.matchMedia && matchMedia("(pointer:coarse)").matches && window.innerWidth < 1000)));
@@ -233,6 +312,13 @@ const wcv = $("wall"), wx = wcv.getContext("2d"); let WW = 0, WH = 0, starsPos =
 function wallResize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); WW = window.innerWidth; WH = window.innerHeight; wcv.width = Math.round(WW * dpr); wcv.height = Math.round(WH * dpr); if (wx.setTransform) wx.setTransform(dpr, 0, 0, dpr, 0, 0); starsPos = Array.from({ length: 70 }, (_, i) => { const h = Math.sin(i * 12.9898) * 43758.5453; const r = n => { const x = Math.sin(i * 78.233 + n * 39.425) * 43758.5453; return x - Math.floor(x); }; return { x: r(1), y: r(2) * .85, s: .5 + r(3) * 1.6, p: r(4) * 6.28 }; }); }
 function wallDraw(t) {
   requestAnimationFrame(wallDraw); if (document.hidden || !WW) return;
+  if (CF.wall === "photo" && photo) { const k = Math.max(WW / photo.width, WH / photo.height); wx.drawImage(photo, (WW - photo.width * k) / 2, (WH - photo.height * k) / 2, photo.width * k, photo.height * k); return; }
+  const wv = WAVES[CF.wall === "photo" ? "mono" : CF.wall];
+  if (wv) {
+    wx.fillStyle = wv[0]; wx.fillRect(0, 0, WW, WH);
+    for (const [a, b] of [[.48, .02], [.72, .3]]) { const g = wx.createLinearGradient(0, WH * b, WW, WH * a); g.addColorStop(0, wv[0]); g.addColorStop(1, wv[1]); wx.fillStyle = g; wx.beginPath(); wx.moveTo(0, WH * a); wx.quadraticCurveTo(WW * .65, WH * (a - .12), WW, WH * b); wx.lineTo(WW, WH * (b + .14)); wx.quadraticCurveTo(WW * .65, WH * (a + .02), 0, WH * (a + .14)); wx.fill(); }
+    return;
+  }
   const [c1, c2, c3] = wallColors(), g = wx.createLinearGradient(0, 0, 0, WH); g.addColorStop(0, c1); g.addColorStop(.6, c2); g.addColorStop(1, c3); wx.fillStyle = g; wx.fillRect(0, 0, WW, WH);
   if (CF.stars) for (const s of starsPos) { wx.globalAlpha = .35 + .35 * Math.sin(t / 900 + s.p); wx.fillStyle = "#fff"; wx.beginPath(); wx.arc(s.x * WW, s.y * WH, s.s, 0, 6.283); wx.fill(); } wx.globalAlpha = 1;
 }
@@ -391,7 +477,7 @@ APPS.push({ id: "ann", name: "Объявления", icon: "📢", kind: "native
   async function draw() {
     root.textContent = ""; const a = await A.dbGet("announce"); root.appendChild(el("h3", "", "Объявление"));
     if (!a || !a.text) { root.appendChild(el("p", "sm", "Сейчас объявлений нет")); return; }
-    root.appendChild(el("p", "", a.text)); root.appendChild(el("p", "sm", "Автор: " + (a.by || "учитель") + " · " + new Date(+a.ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
+    root.appendChild(el("p", "", a.text)); root.appendChild(el("p", "sm", "Автор: " + (a.by || "админ") + " · " + new Date(+a.ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
     if (A.session.isAdmin) { root.appendChild(el("p", "sm", "Кто прочитал, смотрите в обычном Vesper: «Кто прочитал» над чатом.")); return; }
     const read = store.get("dp_annx") === String(a.ts), bt = el("button", "btn pri", read ? "Прочитано ✓" : "Прочитано ✓"); bt.type = "button"; bt.disabled = read; if (read) bt.textContent = "Уже отмечено ✓";
     bt.onclick = async () => { store.set("dp_annx", String(a.ts)); try { await A.dbPatch({ ["annread/" + A.session.uid]: { a: +a.ts, t: Date.now() } }); } catch (e) {} bt.disabled = true; bt.textContent = "Отмечено ✓"; A.refreshMeta(); };
@@ -485,7 +571,7 @@ APPS.push({ id: "paint", name: "Холст", icon: "🎨", kind: "native", w: 56
 APPS.push({ id: "set", name: "Настройки", icon: "⚙️", kind: "native", w: 460, h: 620, mount(b, A) {
   const root = el("div", "app"); b.appendChild(root);
   function draw() {
-    root.textContent = ""; root.appendChild(el("h3", "", "Обои"));
+    root.textContent = ""; skinSettings(root, draw); lockSettings(root, draw); root.appendChild(el("h3", "", "Обои"));
     const ws = el("select"); for (const [k, n] of Object.entries(WALLS)) { const o = el("option", "", n); o.value = k; ws.appendChild(o); } ws.value = CF.wall; ws.onchange = () => { CF.wall = ws.value; saveCF(); }; root.appendChild(ws);
     const st = el("label", "row"); const sc = el("input"); sc.type = "checkbox"; sc.checked = CF.stars; sc.style.width = "auto"; sc.onchange = () => { CF.stars = sc.checked; saveCF(); }; st.append(sc, el("span", "", "Звёзды на обоях")); root.appendChild(st);
     root.appendChild(el("h3", "", "Цвет акцента")); root.lastChild.style.marginTop = "14px"; const ar = el("div"); for (const c of ACCENTS) { const s = el("button", "sw" + (c === CF.acc ? " on" : "")); s.type = "button"; s.style.background = c; s.setAttribute("aria-label", "Акцент " + c); s.onclick = () => { CF.acc = c; saveCF(); applyMode(); draw(); }; ar.appendChild(s); } root.appendChild(ar);
@@ -499,8 +585,196 @@ APPS.push({ id: "set", name: "Настройки", icon: "⚙️", kind: "native
     root.append(nm, ic, ur, ad, msg);
     for (const c of CF.custom) { const r = el("div", "row"); r.appendChild(el("span", "", (c.icon || "🌐") + " " + c.name + " · " + (c.kind === "frame" ? "в окне" : "новая вкладка"))); const rm = el("button", "btn", "Удалить"); rm.type = "button"; rm.onclick = () => { CF.custom = CF.custom.filter(x => x.id !== c.id); closeWin("c_" + c.id); saveCF(); renderHome(); draw(); }; r.appendChild(rm); root.appendChild(r); }
     root.appendChild(el("h3", "", "О системе")); root.lastChild.style.marginTop = "16px"; root.appendChild(el("div", "sm", "ВесперОС " + OS_VERSION + " · аккаунт: " + (SES.ok ? SES.me : "гость (войди в Vesper)")));
+    miui(root);
   }
+  miRedraw = () => { draw(); b.scrollTop = 0; };
   draw();
+} });
+
+/* ===== Оболочка ===== */
+const SKINS = { mix: ["Смесь всех", "30%", "gest", true], ios: ["Как iOS", "23%", "gest", true], hyper: ["Как HyperOS", "34%", "gest", true], color: ["Как ColorOS", "40%", "btn", true], android: ["Чистый Android", "50%", "btn", false] };
+const UI = { skin: "mix", ir: "30%", nav: "gest", dock: true, cell: 84, dim: 0, greet: true };
+for (const k in UI) if (CF[k] === undefined) CF[k] = UI[k];
+function paintSkin() {
+  const R = document.documentElement.style;
+  R.setProperty("--ir", CF.ir); R.setProperty("--cell", CF.cell + "px");
+  document.body.classList.toggle("gest", CF.nav === "gest");
+  $("dim").style.opacity = Math.min(70, CF.dim) / 100;
+  const d = $("dock"); d.classList.toggle("on", !!CF.dock); d.textContent = "";
+  for (const id of ["vesper", "cal", "notes", "set"]) { const a = allApps().find(x => x.id === id); if (a) d.appendChild(iconBtn(a)); if (a && mob && CF.dock) { const g = $("grid").querySelector('[data-app="' + id + '"]'); if (g) g.remove(); } }
+}
+function saveSkin() { saveCF(); renderHome(); }
+const baseHome = renderHome; renderHome = function () { baseHome(); paintSkin(); const g2 = $("grid2"); g2.textContent = ""; for (const id of ["todo", "conv", "dice", "rec"]) { const b = $("grid").querySelector('[data-app="' + id + '"]'); if (b) g2.appendChild(b); } };
+function dimRange() { const r = el("input"); r.type = "range"; r.min = 0; r.max = 70; r.value = CF.dim; r.setAttribute("aria-label", "Затемнение экрана"); r.oninput = () => { CF.dim = +r.value; saveSkin(); }; return r; }
+function drawCC() {
+  const c = $("cc"); c.textContent = ""; const t = el("div", "tiles");
+  const tile = (name, on, fn) => { const b = el("button", on ? "on" : "", name); b.type = "button"; b.onclick = () => { fn(); if (!c.classList.contains("hide")) drawCC(); }; t.appendChild(b); };
+  const flip = k => () => { CF[k] = !CF[k]; saveCF(); renderHome(); };
+  tile("✨ Звёзды", CF.stars, flip("stars")); tile("🔊 Звук", CF.sound, flip("sound"));
+  tile("▦ Виджеты", CF.widgets, flip("widgets")); tile("▂ Док", CF.dock, flip("dock"));
+  tile("⛶ Весь экран", !!document.fullscreenElement, () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p) p.then(drawCC).catch(() => {}); else toast("На этом устройстве не поддерживается"); });
+  tile("⚙️ Настройки", false, () => { c.classList.add("hide"); openApp("set"); });
+  const x = el("button", "btn", "Закрыть"); x.type = "button"; x.onclick = () => c.classList.add("hide");
+  c.append(t, el("div", "sm", "Затемнение экрана"), dimRange(), x);
+}
+function openCC() { closeLayers(); drawCC(); $("cc").classList.remove("hide"); }
+function skinSettings(root, redraw) {
+  const pick = (title, list, val, fn) => { root.appendChild(el("h3", "", title)); const s = el("select"); for (const [k, n] of list) { const o = el("option", "", n); o.value = k; s.appendChild(o); } s.value = val; s.onchange = () => { fn(s.value); saveSkin(); redraw(); }; root.appendChild(s); };
+  pick("Стиль оболочки", Object.entries(SKINS).map(([k, v]) => [k, v[0]]), CF.skin, k => { CF.skin = k; [, CF.ir, CF.nav, CF.dock] = SKINS[k]; });
+  pick("Форма значков", [["23%", "Скруглённый квадрат"], ["30%", "Мягкая"], ["34%", "Суперэллипс"], ["40%", "Капля"], ["50%", "Круг"]], CF.ir, v => CF.ir = v);
+  pick("Размер значков", [["72", "Мелкие"], ["84", "Обычные"], ["108", "Крупные"]], String(CF.cell), v => CF.cell = +v);
+  pick("Навигация", [["gest", "Полоска: нажать — домой, удерживать — приложения"], ["btn", "Три кнопки"]], CF.nav, v => CF.nav = v);
+  root.append(el("h3", "", "Затемнение экрана"), dimRange());
+}
+function bigClock() { const n = new Date(); $("clt").textContent = pad2(n.getHours()) + ":" + pad2(n.getMinutes()); $("cld").textContent = n.toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "short" }); }
+function wireSkin() {
+  $("pages").addEventListener("scroll", () => { const p = $("pages"), n = Math.round(p.scrollLeft / (p.clientWidth || 1)); [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i === n)); }, { passive: true });
+  if (CF.look !== 2) { Object.assign(CF, { look: 2, wall: "mono", stars: false, widgets: false, dock: true, nav: "gest", ir: "30%", cell: 84 }); saveCF(); }
+  bigClock(); setInterval(bigClock, 5000); $("find").onclick = () => $("start").onclick();
+  $("topc").onclick = $("topu").onclick = openCC; $("clock").onclick = openCC;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") $("cc").classList.add("hide"); });
+  let hold = 0, held = false; const h = $("mnHome"), home = h.onclick;
+  h.addEventListener("pointerdown", () => { held = false; hold = setTimeout(() => { if (CF.nav === "gest") { held = true; $("mnRec").onclick(); } }, 450); });
+  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) h.addEventListener(ev, () => clearTimeout(hold));
+  h.onclick = () => { if (!held) home(); };
+  paintSkin();
+}
+/* ===== Настройки: список и страницы ===== */
+let miPage = "";
+function miui(root) {
+  root.classList.add("mi");
+  const sec = {}; let cur = null;
+  for (const n of [...root.children]) { if (n.tagName === "H3") sec[cur = n.textContent] = [n]; else if (cur) sec[cur].push(n); }
+  const uid = store.get("dp_uid") || "ещё не создан", name = SES.ok ? SES.me : "Гость";
+  const kv = (k, v) => { const r = el("div", "mrow kv"); r.append(el("span", "", k), el("small", "", v)); return r; };
+  const card = (...n) => { const c = el("div", "mcard"); c.append(...n); return c; };
+  const copy = el("button", "btn", "Копировать ID"); copy.type = "button"; copy.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(uid) : Promise.reject()).then(() => toast("ID скопирован")).catch(() => toast("Не получилось, выделите ID вручную")); };
+  const chat = el("button", "btn", "Открыть Vesper"); chat.type = "button"; chat.onclick = () => openApp("vesper");
+  const take = (...k) => k.flatMap(x => sec[Object.keys(sec).find(t => t.startsWith(x))] || []);
+  const PAGES = [
+    [["acc", "👤", "Аккаунт", name, () => [card(kv("Имя", name), kv("ID", uid), kv("Состояние", SES.ok ? "Вход выполнен" : "Войдите в Vesper")), copy, chat]],
+     ["about", "📱", "О системе", "", () => [card(kv("Система", "ВесперОС " + OS_VERSION), kv("Экран", innerWidth + " × " + innerHeight), kv("Язык", navigator.language), kv("Сеть", navigator.onLine ? "В сети" : "Нет интернета"))]]],
+    [["screen", "☀", "Обои и блокировка", "", () => take("Обои", "Блокировка", "Цвет", "Затемнение")],
+     ["desk", "⌂", "Рабочий стол", "", () => take("Стиль", "Форма", "Размер", "Навигация", "Режим")],
+     ["apps", "▦", "Приложения", String(allApps().length), () => take("Свои")]]
+  ];
+  root.textContent = "";
+  const page = PAGES.flat().find(p => p[0] === miPage);
+  if (page) {
+    const back = el("button", "btn", "‹ Настройки"); back.type = "button"; back.onclick = () => { miPage = ""; miRedraw(); };
+    root.append(back, el("h2", "", page[2]), ...page[4]()); return;
+  }
+  const q = el("input"); q.type = "text"; q.placeholder = "🔍 Поиск настроек"; root.append(el("h2", "", "Настройки"), q);
+  const rows = [];
+  for (const g of PAGES) { const c = card(); for (const [id, ic, title, val] of g) { const b = el("button", "mrow"); b.type = "button"; b.append(el("i", "", ic), el("span", "", title), el("small", "", val), el("small", "", "›")); b.onclick = () => { miPage = id; miRedraw(); }; c.appendChild(b); rows.push([b, title]); } root.appendChild(c); }
+  q.oninput = () => { for (const [b, t] of rows) b.classList.toggle("hide", !t.toLowerCase().includes(q.value.trim().toLowerCase())); };
+}
+let miRedraw = () => {};
+/* ===== Обои и блокировка ===== */
+const WAVES = { mono: ["#0b0b0d", "#a8a8ad"], sea: ["#04121f", "#3f9fd0"], sunset: ["#1c0a1e", "#f08a5d"], forest: ["#06130d", "#5fae7a"], violet: ["#0e0820", "#9b7bff"], rose: ["#1d0a12", "#ef8fb0"] };
+const LOCKC = [["#ffffff8c", "Стеклянный серый"], ["#ffffff", "Белый"], ["#f6d58e", "Золотой"], ["#8fd3ff", "Голубой"], ["#ff9ac1", "Розовый"]];
+if (CF.lock === undefined) CF.lock = true;
+if (!CF.lockc) CF.lockc = LOCKC[0][0];
+let photo = null;
+function loadPhoto() { const d = store.get("vos_wall"); photo = null; if (d) { const i = new Image(); i.onload = () => photo = i; i.src = d; } }
+function setPhoto(input) {
+  const f = input.files && input.files[0]; input.value = ""; if (!f) return;
+  const u = URL.createObjectURL(f), i = new Image();
+  i.onload = () => { const k = Math.min(1, 1400 / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = i.width * k; c.height = i.height * k; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+    try { localStorage.setItem("vos_wall", c.toDataURL("image/jpeg", .8)); CF.wall = "photo"; saveCF(); loadPhoto(); toast("Фото стало обоями"); } catch (e) { toast("Не хватает места, выберите фото поменьше"); }
+    URL.revokeObjectURL(u); };
+  i.onerror = () => toast("Не получилось открыть фото"); i.src = u;
+}
+function lockClock() { $("lkt").textContent = $("clt").textContent; $("lkd").textContent = $("cld").textContent; }
+function unlock() { const l = $("lock"); document.body.classList.remove("locked"); l.classList.add("up"); setTimeout(() => l.classList.add("hide"), 300); }
+function lockNow() { const l = $("lock"); closeLayers(); $("cc").classList.add("hide"); document.documentElement.style.setProperty("--lkc", CF.lockc); lockClock(); l.classList.remove("hide", "up"); document.body.classList.add("locked"); }
+function wireLock() {
+  loadPhoto(); $("wfile").onchange = () => setPhoto($("wfile")); $("wcam").onchange = () => setPhoto($("wcam"));
+  let y = null; const l = $("lock");
+  l.addEventListener("pointerdown", e => { y = e.clientY; });
+  l.addEventListener("pointerup", e => { if (y !== null && y - e.clientY > 60) unlock(); y = null; });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && document.body.classList.contains("locked")) unlock(); }); $("lkp").onclick = () => { unlock(); openApp("paint"); }; $("lkc").onclick = () => $("wcam").click();
+  setInterval(lockClock, 5000); if (CF.lock) lockNow();
+}
+function lockSettings(root, redraw) {
+  root.appendChild(el("h3", "", "Блокировка и своё фото"));
+  const pick = (label, list, val, fn) => { root.appendChild(el("div", "sm", label)); const s = el("select"); for (const [k, n] of list) { const o = el("option", "", n); o.value = k; s.appendChild(o); } s.value = val; s.onchange = () => { fn(s.value); saveCF(); redraw(); }; root.appendChild(s); };
+  pick("Экран блокировки", [["1", "Показывать при открытии"], ["0", "Выключен"]], CF.lock ? "1" : "0", v => CF.lock = v === "1");
+  pick("Цвет часов", LOCKC, CF.lockc, v => CF.lockc = v);
+  for (const [name, fn] of [["Выбрать фото на обои", () => $("wfile").click()], ["Убрать своё фото", () => { store.del("vos_wall"); photo = null; if (CF.wall === "photo") CF.wall = "mono"; saveCF(); redraw(); }], ["Заблокировать сейчас", lockNow]]) { const b = el("button", "btn", name); b.type = "button"; b.style.marginTop = "8px"; b.onclick = fn; root.appendChild(b); }
+}
+/* ===== Vesper Cloud, Safety, Music ===== */
+const vbtn = (t, fn, cls) => { const b = el("button", "btn" + (cls ? " " + cls : ""), t); b.type = "button"; b.onclick = fn; return b; };
+APPS.push({ id: "cloud", name: "Vesper Cloud", icon: "☁️", kind: "native", w: 420, h: 520, mount(b, A) {
+  if (A.needSession(b)) return;
+  const root = el("div", "app"), ta = el("textarea"), list = el("div"), path = "cloud/" + (store.get("dp_uid") || vipKey(SES.me));
+  ta.maxLength = 2000; ta.placeholder = "Текст, который нужно сохранить в облаке"; ta.style.width = "100%";
+  async function draw() {
+    list.textContent = "Загрузка…";
+    try { const all = Object.entries((await A.dbGet(path)) || {}).filter(([, v]) => v && v.txt).sort((a, c) => c[1].ts - a[1].ts); list.textContent = all.length ? "" : "Пока пусто";
+      for (const [k, v] of all) { const n = el("div", "evc"); n.append(el("div", "", v.txt), el("div", "sm", fmtWhen(v.ts)), vbtn("Удалить", async () => { try { if (await A.dbPatch({ [path + "/" + k]: null })) draw(); else toast("Не удалось удалить"); } catch (e) { toast("Нет связи"); } })); list.appendChild(n); }
+    } catch (e) { list.textContent = "Не удалось загрузить. Проверьте интернет."; }
+  }
+  const save = vbtn("Сохранить в облако", async () => { const txt = ta.value.trim(); if (!txt) return; try { if (await A.dbPatch({ [path + "/k" + Date.now()]: { txt, ts: Date.now() } })) { ta.value = ""; draw(); } else toast("База не приняла запись"); } catch (e) { toast("Нет связи"); } }, "pri");
+  root.append(el("h3", "", "Vesper Cloud"), el("div", "sm", "Не храните здесь пароли и личные данные."), ta, save, list); b.appendChild(root); draw();
+} });
+APPS.push({ id: "safety", name: "Vesper Safety", icon: "🛡️", kind: "native", w: 420, h: 560, mount(b, A) {
+  const root = el("div", "app"); root.appendChild(el("h3", "", "Проверка защиты"));
+  for (const [ok, t] of [[location.protocol === "https:", "Соединение с сайтом по HTTPS"], [!!CFG.key, "Вход в базу по паролю"], [SES.ok, "Вы вошли в Vesper"]]) root.appendChild(el("div", "evc", (ok ? "✅ " : "⚠️ ") + t + (ok ? "" : ": нет")));
+  root.appendChild(el("h3", "", "Правила"));
+  for (const t of ["Не сообщай никому пароли и коды.", "Не отправляй адрес, документы и личные фото.", "Если тебя обижают или пугают, расскажи взрослому."]) root.appendChild(el("div", "sm", "• " + t));
+  root.appendChild(el("h3", "", "Жалоба админу"));
+  const ta = el("textarea"); ta.maxLength = 300; ta.placeholder = "Что случилось?"; ta.style.width = "100%";
+  root.append(ta, vbtn("Отправить жалобу", async () => { const t = ta.value.trim(); if (!t) return; if (!SES.ok) { toast("Сначала войди в Vesper"); return; } try { if (await A.dbPatch({ ["reports/k" + Date.now()]: { n: SES.me, u: store.get("dp_uid"), t, ts: Date.now(), c: "os" } })) { ta.value = ""; toast("Жалоба отправлена"); } else toast("Не отправилось"); } catch (e) { toast("Нет связи"); } }, "pri"));
+  b.appendChild(root);
+} });
+APPS.push({ id: "music", name: "Vesper Music", icon: "🎵", kind: "native", w: 380, h: 460, mount(b) {
+  const root = el("div", "app"), au = el("audio"), inp = el("input"), now = el("div", "sm", "Выбери песни на телефоне"), list = el("div"); let files = [], url = "", at = 0;
+  au.controls = true; au.style.width = "100%"; inp.type = "file"; inp.accept = "audio/*"; inp.multiple = true;
+  const play = i => { if (!files[i]) return; at = i; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(files[i]); au.src = url; now.textContent = files[i].name; au.play().catch(() => {}); };
+  inp.onchange = () => { files = [...inp.files]; list.textContent = ""; files.forEach((f, i) => { const n = el("div", "note", f.name); n.onclick = () => play(i); list.appendChild(n); }); play(0); };
+  au.onended = () => play((at + 1) % files.length);
+  root.append(el("h3", "", "Vesper Music"), now, au, inp, list); b.appendChild(root);
+  return () => { au.pause(); if (url) URL.revokeObjectURL(url); };
+} });
+
+/* ===== Задачи, Конвертер, Жребий, Диктофон ===== */
+const appRoot = (b, title) => { const r = el("div", "app"); r.appendChild(el("h3", "", title)); b.appendChild(r); return r; };
+const vin = (ph, type) => { const i = el("input"); i.type = type || "text"; i.placeholder = ph; i.style.width = "100%"; return i; };
+APPS.push({ id: "todo", name: "Задачи", icon: "✅", kind: "native", w: 400, h: 520, mount(b) {
+  const root = appRoot(b, "Задачи"), inp = vin("Новая задача"), list = el("div"); let t = [];
+  try { t = JSON.parse(store.get("vos_todo") || "[]"); } catch (e) {}
+  const draw = () => { store.set("vos_todo", JSON.stringify(t)); list.textContent = ""; t.forEach((x, i) => { const r = el("div", "row"), n = el("span", "", (x.d ? "☑ " : "☐ ") + x.t); n.style.cssText = "flex:1;cursor:pointer;min-height:32px"; n.onclick = () => { x.d = !x.d; draw(); }; r.append(n, vbtn("✕", () => { t.splice(i, 1); draw(); })); list.appendChild(r); }); };
+  const add = () => { const v = inp.value.trim(); if (v) { t.push({ t: v, d: false }); inp.value = ""; draw(); } };
+  inp.onkeydown = e => { if (e.key === "Enter") add(); };
+  root.append(inp, vbtn("Добавить", add, "pri"), list); draw();
+} });
+APPS.push({ id: "conv", name: "Конвертер", icon: "📐", kind: "native", w: 360, h: 380, mount(b) {
+  const root = appRoot(b, "Конвертер"), U = [["м → см", 100], ["км → м", 1000], ["кг → г", 1000], ["т → кг", 1000], ["ч → мин", 60], ["мин → с", 60], ["м² → см²", 10000], ["л → мл", 1000]];
+  const s = el("select"); U.forEach(([n], i) => { const o = el("option", "", n); o.value = i; s.appendChild(o); });
+  const inp = vin("Число", "number"), out = el("div", "tdisp", "0");
+  const calc = () => out.textContent = +((+inp.value || 0) * U[s.value][1]).toFixed(6);
+  s.onchange = inp.oninput = calc; root.append(s, inp, out);
+} });
+APPS.push({ id: "dice", name: "Жребий", icon: "🎲", kind: "native", w: 360, h: 440, mount(b) {
+  const root = appRoot(b, "Жребий"), out = el("div", "tdisp", "?"), ta = el("textarea"), rnd = n => Math.floor(Math.random() * n);
+  ta.placeholder = "Имена или варианты, каждый с новой строки"; ta.style.width = "100%";
+  root.append(out, vbtn("Кубик", () => out.textContent = 1 + rnd(6), "pri"), vbtn("Монетка", () => out.textContent = rnd(2) ? "Орёл" : "Решка"), ta, vbtn("Выбрать из списка", () => { const a = ta.value.split("\n").map(x => x.trim()).filter(Boolean); out.textContent = a.length ? a[rnd(a.length)] : "?"; }));
+} });
+APPS.push({ id: "rec", name: "Диктофон", icon: "🎙️", kind: "native", w: 380, h: 420, mount(b) {
+  const root = appRoot(b, "Диктофон"), list = el("div"), urls = []; let mr = null, closed = false;
+  const stop = () => { if (mr && mr.state !== "inactive") mr.stop(); };
+  const btn = vbtn("Начать запись", async () => {
+    if (mr && mr.state !== "inactive") { stop(); return; }
+    btn.disabled = true;
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); if (closed) { st.getTracks().forEach(t => t.stop()); return; }
+      const parts = []; mr = new MediaRecorder(st); mr.ondataavailable = e => parts.push(e.data);
+      mr.onstop = () => { st.getTracks().forEach(t => t.stop()); btn.textContent = "Начать запись"; if (closed) return; const u = URL.createObjectURL(new Blob(parts, { type: mr.mimeType })); urls.push(u); const a = el("audio"); a.controls = true; a.src = u; a.style.width = "100%"; list.prepend(a); };
+      mr.start(); btn.textContent = "Остановить";
+    } catch (e) { toast("Нет доступа к микрофону"); } finally { btn.disabled = false; }
+  }, "pri");
+  root.append(el("div", "sm", "Записи пропадут после закрытия приложения."), btn, list);
+  return () => { closed = true; stop(); urls.forEach(u => URL.revokeObjectURL(u)); };
 } });
 
 /* ===== Запуск ===== */
@@ -514,11 +788,11 @@ function wire() {
   window.addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.vos === "open" && typeof e.data.app === "string") openApp(e.data.app); });
 }
 async function start() {
-  wire(); wallResize(); applyMode(); tickClock(); setInterval(tickClock, 15000); requestAnimationFrame(wallDraw);
+  wire(); wireSkin(); wireLock(); wallResize(); applyMode(); tickClock(); setInterval(tickClock, 15000); requestAnimationFrame(wallDraw);
   await readSession(); renderHome(); paintUser(); refreshMeta();
   setInterval(() => { readSession(); refreshMeta(); }, 30000);
   const b = $("boot"); const quick = (() => { try { return sessionStorage.getItem("vos_boot") === "1"; } catch (e) { return false; } })(); try { sessionStorage.setItem("vos_boot", "1"); } catch (e) {}
-  setTimeout(() => { b.style.opacity = 0; setTimeout(() => b.classList.add("hide"), 800); }, quick ? 150 : 1800);
+  setTimeout(() => { b.style.opacity = 0; setTimeout(() => b.classList.add("hide"), 800); }, !CF.greet ? 0 : 2200);
   if (new URLSearchParams(location.search).get("app")) openApp(new URLSearchParams(location.search).get("app"));
 }
 window.VOS = { openApp, closeWin, goHome, minWin, wins, get active() { return activeId; }, get mob() { return mob; }, CF, SES, meta, applyMode, readSession, refreshMeta, renderLauncher, allApps };

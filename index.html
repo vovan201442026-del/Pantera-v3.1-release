@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
+<script>if (window.top === window.self && !/[?&]chat\b/.test(location.search)) location.replace("os.html");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7f5f0">
@@ -451,11 +452,11 @@ html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
 </div></div>
 <div id="lab" class="hide"><div class="box wide">
  <h2 style="font:400 26px var(--mast);margin:0 0 4px">Лаборатория</h2>
- <p class="cv" style="margin-bottom:10px">Новые функции сначала появляются у Pro. Потом учитель открывает их всем.</p>
+ <p class="cv" style="margin-bottom:10px">Новые функции сначала появляются у Pro. Потом админ открывает их всем.</p>
  <div id="labl"></div>
  <div class="sec">Идея для Vesper</div>
  <input id="labidea" type="text" maxlength="200" placeholder="Что добавить или улучшить?" autocomplete="off">
- <button class="btn" id="labsend" type="button">Отправить учителю</button><p class="cv" id="labm"></p>
+ <button class="btn" id="labsend" type="button">Отправить админу</button><p class="cv" id="labm"></p>
  <button class="btn alt" id="labc" type="button" style="margin-top:12px">Закрыть</button>
 </div></div>
 <div id="dig" class="hide"><div class="box wide">
@@ -465,7 +466,7 @@ html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
 </div></div>
 <div id="cls" class="hide"><div class="box wide">
  <h2 style="font:400 26px var(--mast);margin:0 0 4px">Класс</h2>
- <p class="cv" style="margin-bottom:10px">События класса. Ответь, придёшь ли ты: учитель видит, сколько человек идёт.</p>
+ <p class="cv" style="margin-bottom:10px">События класса. Ответь, придёшь ли ты: админ видит, сколько человек идёт.</p>
  <button class="btn alt hide" id="evnew" type="button">+ Событие</button>
  <div id="evform" class="hide">
   <label for="evt">Название</label><input id="evt" type="text" maxlength="60" autocomplete="off">
@@ -565,9 +566,9 @@ html,body{max-width:100%;overflow-x:clip}#app{min-width:0;overflow-x:clip}
  <h2>Vesper</h2><div class="sub" style="margin:6px 0 10px" id="nver"></div><p class="beta">Мессенджер в раннем тестировании: возможны ошибки, сообщайте о них</p>
 <div id="thanks"></div>
 <h3>Версия 3.4.5 «ВесперОС»</h3><ul><li>🖥 ВесперОС: рабочий стол класса с окнами. Внутри Vesper, Vesper X, календарь, объявления, заметки, калькулятор, таймер, холст и настройки. Pro заходят первыми (кнопка «🖥 ВесперОС»).</li></ul>
-<h3>Версия 3.4.4 «Икс»</h3><ul><li>✨ Vesper X: новый мессенджер-небо класса (страница x.html). Pro и учитель заходят раньше всех, остальным он откроется 15 января.</li><li>🛠 Учитель может очистить общий чат целиком и забанить любого по имени, даже если его нет в списке.</li></ul>
-<h3>Версия 3.4.3 «Лаборатория»</h3><ul><li>🧪 Ранний доступ: новые функции сначала включаются у Pro, а потом учитель открывает их всем.</li><li>🗞 Дайджест «Что пропустил»: сводка с прошлого визита (бета для Pro).</li><li>💡 Pro могут отправить идею для Vesper учителю прямо из «Лаборатории».</li></ul>
-<h3>Версия 3.4.2 «Pro»</h3><ul><li>⭐ Vesper Pro: уровень для тех, кто сделал что-то хорошее для Vesper. Его выдаёт учитель, причина видна здесь, в благодарностях.</li><li>У Pro: золотая метка и кольцо на аватарке, тема «panther», вложения побольше (файл до 1 МБ, видео до 8 МБ), можно предлагать события для класса (после одобрения учителя).</li><li>Совместимость: сообщения от версий без «головы» чата теперь доходят сразу.</li></ul>
+<h3>Версия 3.4.4 «Икс»</h3><ul><li>✨ Vesper X: новый мессенджер-небо класса (страница x.html). Pro и админ заходят раньше всех, остальным он откроется 15 января.</li><li>🛠 Админ может очистить общий чат целиком и забанить любого по имени, даже если его нет в списке.</li></ul>
+<h3>Версия 3.4.3 «Лаборатория»</h3><ul><li>🧪 Ранний доступ: новые функции сначала включаются у Pro, а потом админ открывает их всем.</li><li>🗞 Дайджест «Что пропустил»: сводка с прошлого визита (бета для Pro).</li><li>💡 Pro могут отправить идею для Vesper админу прямо из «Лаборатории».</li></ul>
+<h3>Версия 3.4.2 «Pro»</h3><ul><li>⭐ Vesper Pro: уровень для тех, кто сделал что-то хорошее для Vesper. Его выдаёт админ, причина видна здесь, в благодарностях.</li><li>У Pro: золотая метка и кольцо на аватарке, тема «panther», вложения побольше (файл до 1 МБ, видео до 8 МБ), можно предлагать события для класса (после одобрения админа).</li><li>Совместимость: сообщения от версий без «головы» чата теперь доходят сразу.</li></ul>
 <h3>Версия 3.4.1</h3><ul><li>⚡ Оптимизация: чат в разы меньше качает из базы (экономит лимит Firebase), быстрее обновляется и не перекачивает фото при каждом опросе.</li><li>🐞 Исправления ошибок и мелких недочётов.</li></ul>
 <h3>Версия 3.4 «Класс»</h3><ul><li>📅 «Класс»: календарь событий с ответами «Иду / Не иду / Не знаю» и напоминанием за день.</li><li>📢 Объявления с отметкой «прочитано» и счётчиком «из 29».</li><li>🛠 Для админа: проверка безопасности, резервная копия чата (без личных переписок) и журнал действий.</li><li>🔒 Лимит регистраций по числу учеников, вход в свои старые аккаунты, исправления вёрстки на телефоне.</li></ul>
 <h3>Версия 3.3</h3><ul><li>✏️ Редактирование своих текстовых сообщений — нажми «Редактировать» у сообщения.</li><li>⭐ Избранное: сохраняй важные сообщения прямо на этом устройстве и открывай их из меню «⋯».</li><li>📝 Черновики: текст сообщения автоматически сохраняется для каждого чата и возвращается после переключения.</li><li>⚡ Быстрые действия: /таймер, /кальк и /средний доступны прямо из строки сообщения.</li><li>📤 Улучшенный экспорт: экспортируется текущий чат или переписка с Vesper AI.</li><li>🧹 Безопасное обновление: новая версия не сбрасывает существующие данные и настройки.</li></ul><h3>Версия 3.2</h3><ul><li>Мессенджер теперь называется Vesper, а валюта — «коины» 🪙</li><li>✨ Vesper AI — помощник по учёбе: вкладка «Чаты» → «Vesper AI», кнопка «✨ Vesper AI» вверху или команда /веспер вопрос</li><li>Новые команды: /кальк 2+2*3, /средний 5 4 5 3, /до 31.05, /факт, /комплимент Имя</li><li>Кнопки-подсказки в чате с Vesper AI</li><li>Vesper AI знает твоё невыполненное ДЗ и умеет делать мини-тест по нему; ответы красиво выделяют главное</li><li>Игры: /кнб камень, /виселица (буква — /б а), таблица /рекорды; новое достижение «Чемпион»</li><li>Порядок: ночью (22:00–7:00) общий чат отдыхает, защита от флуда, команда /жалоба текст — жалоба уходит админу</li><li>🔒 Замок приложения (PIN) и 📝 личный блокнот: хранится только на твоём телефоне, зашифрован PIN-кодом</li><li>📊 «Мой Vesper» — твоя статистика: сообщения, победы, серия дней, коины</li><li>Плавные переходы, конфетти за достижения, лёгкая вибрация меню</li><li>Больше оформления: «Стиль» → «Ещё оформление» (свой цвет, пузыри или газета, узоры фона, плотность списка, размер аватарок, цвет моих сообщений, без анимаций, стиль нижнего меню, перенос настроек на другой телефон), поиск по чатам, горячие клавиши Esc и Ctrl+K</li><li>25 новых возможностей: команды /время, /конвертер 5 км в м, /процент 20 от 150, /пароль, /символы текст, /дата 31.05, /возраст 01.09.2014, /секундомер, /напомни 10 сделать ДЗ, /помодоро, /шаблон, /цитата, /случайное, /экспорт, /сегодня; цитата дня, «Не беспокоить», авто-тема ночью, минимализм, вибрация, установка и обновление приложения, статус сети</li><li>⚔️ Дуэль знаний: два одноклассника отвечают на одни и те же 5 вопросов (от Vesper AI по вашему ДЗ или из базы), побеждает быстрый и точный. Строка в «Чатах» или команда /дуэль</li><li>🏆 Достижения с наградой в коинах: кнопка «⋯» → «Достижения»</li><li>🎯 Игры: /число (угадай число, ответы командой /ч 50) и /викторина (вопросы задаёт Vesper AI)</li><li>В «ДЗ» у каждого задания кнопка «✨ Спросить» — вопрос Vesper AI уже подставлен</li><li>На вкладке «Общий чат» появляется точка, когда есть новое, а у «ДЗ» — число заданий со сроком сегодня или завтра</li><li>Объявления: крестик теперь значит «прочитал», админ видит счёт командой /прочитали</li><li>Звонки обновлены: шумо- и эхоподавление, экран не гаснет во время звонка, кнопка 🔄 переключает камеру, при пропаже связи звонок не обрывается сразу, а ждёт восстановления</li><li>Переписка с Vesper AI хранится только на твоём устройстве; кнопка «Очистить» стирает её</li><li>Vesper AI может ошибаться — важное проверяй, а личные данные ему не пиши</li></ul><h3>Какие телефоны подходят</h3><ul><li>iPhone и iPad: iOS 14.5 и новее. Уведомления в приложении на экране «Домой» работают с iOS 16.4</li><li>Android: Chrome 87 и новее (обычно Android 7 и выше). Если чат выглядит криво, обнови Chrome в Google Play</li><li>Открывай чат в самом Chrome или Safari: во встроенном браузере других приложений звонки и голосовые могут не работать</li></ul>
@@ -623,6 +624,7 @@ function consentOk() { const c = getConsent(); return !!(c && c.status === "give
 
 const $ = id => document.getElementById(id);
 const vipCache = {};
+const banKey = n => "n_" + vipKey(n).replace(/[.$#\[\]\/]/g, "_");
 const vipKey = n => String(n == null ? "" : n).toLowerCase().replace(/\s+/g, "");
 async function isVip(n) {
   const k = vipKey(n);
@@ -730,7 +732,7 @@ async function register0() {
   if (fn.length < 2 || ln.length < 2) { $("err").textContent = "Введи имя и фамилию"; return }
   const nick = fn + " " + ln;
   if (await needPw(nick) && !(await pwOk($("apw").value))) { $("pwrow").classList.remove("hide"); $("err").textContent = "Для этого имени нужен пароль"; return }
-  if (!(await isVip(nick)) && await classFull(nick)) { $("err").textContent = "Мест нет: в классе уже " + CLASS_SIZE + " участников. Напиши учителю."; return; }
+  if (!(await isVip(nick)) && await classFull(nick)) { $("err").textContent = "Мест нет: в классе уже " + CLASS_SIZE + " участников. Напиши админу."; return; }
   store.set("dp_nick", nick);
   if (!store.get("dp_uid")) store.set("dp_uid", Math.random().toString(36).slice(2) + Date.now().toString(36));
   if (await isVip(nick)) {   // имя главного админа защищено паролем (проверен выше): баны по имени и старые флаги на него не действуют
@@ -1374,7 +1376,7 @@ async function refreshLists() {
     const [u, mt, ib, bn, hw, pr, co, eq, ti, ad, si, sc, tk] = await Promise.all([dbGet("users"), dbGet("meta/" + uid), dbGet("inbox/" + uid, 1), dbGet("bans"), dbGetC("hw", 60000), dbGetC("profiles", 180000), dbGetC("coins", 60000), dbGetC("equipped", 120000), dbGetC("titles", 180000), dbGetC("admins", 120000), dbGetC("storyidx", 60000), dbGetC("schedule", 120000), dbGetC("ticker", 120000)]);
     hwData = hw || {}; profiles = pr || {}; coinsData = co || {}; equipData = eq || {}; titleData = ti || {}; adminsData = ad || {}; storyIdx = si || {}; renderStories(); schedData = sc || null; if (view === "hw") renderSched(); tickData = tk || {}; renderTicker(); fetchAvatars();
     bansList = bn || {};
-    if (!isMainAdmin() && (bansList[uid] || bansList["n_" + vipKey(me)])) { kickBanned(); return; }
+    if (!isMainAdmin() && (bansList[uid] || bansList[banKey(me)])) { kickBanned(); return; }
     users = u || {};
     if (DEMO) users["demo-bot"] = { nick: "Анна Тестова", ts: Date.now() };
     myMeta = mt || {};
@@ -1426,7 +1428,7 @@ async function isBanned(nick) {
   const flagged = store.get("dp_ban");
   if (flagged) { if (b[flagged]) return true; store.del("dp_ban"); }
   const u = store.get("dp_uid");
-  return !!(u && b[u]) || !!(nick && b["n_" + vipKey(nick)]);
+  return !!(u && b[u]) || !!(nick && b[banKey(nick)]);
 }
 function kickBanned() {
   clearInterval(timer); clearInterval(t2); clearInterval(t3); me = null;
@@ -2069,7 +2071,7 @@ function evCard(k, e, past) {
   const w = document.createElement("div"); w.className = "w"; w.textContent = fmtWhen(evTime(e)) + (e.p ? " · " + e.p : ""); card.appendChild(w);
   if (e.n) { const n = document.createElement("div"); n.className = "sm"; n.textContent = e.n; card.appendChild(n); }
   if (e.pend) {
-    const pd = document.createElement("div"); pd.className = "sm"; pd.style.margin = "6px 0"; pd.textContent = "⏳ Предложено" + (e.by ? ": " + e.by : "") + ". Ждёт одобрения учителя"; card.appendChild(pd);
+    const pd = document.createElement("div"); pd.className = "sm"; pd.style.margin = "6px 0"; pd.textContent = "⏳ Предложено" + (e.by ? ": " + e.by : "") + ". Ждёт одобрения админа"; card.appendChild(pd);
     if (isAdmin()) { const ap = document.createElement("button"); ap.type = "button"; ap.className = "pbtn"; ap.textContent = "Одобрить"; ap.onclick = async () => { await dbPatch({ ["events/" + k + "/pend"]: null }); delete e.pend; logAdmin("Событие одобрено: " + (e.t || "")); renderClass(); }; card.appendChild(ap); }
     else return card;
   }
@@ -2117,7 +2119,7 @@ async function saveEvent() {
   const t = $("evt").value.trim(), d = $("evd").value, tm = $("evtm").value || "09:00";
   if (!t || !d) { $("everr").textContent = "Укажи название и дату"; return; }
   const rec = { t, d: d + "T" + tm, p: $("evp").value.trim(), n: $("evn").value.trim(), by: me, ts: Date.now() };
-  if (!isAdmin()) rec.pend = 1;   // предложение от Pro: показывается всем только после одобрения учителя
+  if (!isAdmin()) rec.pend = 1;   // предложение от Pro: показывается всем только после одобрения админа
   if (!(await dbPatch({ ["events/" + mkKey()]: rec }))) { $("everr").textContent = "Не удалось сохранить"; return; }
   logAdmin((isAdmin() ? "Событие: " : "Предложено событие: ") + t); ["evt", "evd", "evtm", "evp", "evn"].forEach(i => $(i).value = ""); $("evform").classList.add("hide");
   await loadClass(); renderClass();
@@ -2230,12 +2232,12 @@ async function revokePro(nick, id) {
 { const rl = refreshLists; refreshLists = async function () { const r = await rl.apply(this, arguments); loadPro(); return r; }; }
 
 
-/* ===== 3.4.3 Лаборатория: ранний доступ (бета сначала для Pro, потом учитель открывает всем) ===== */
+/* ===== 3.4.3 Лаборатория: ранний доступ (бета сначала для Pro, потом админ открывает всем) ===== */
 // Чтобы добавить новую бета-функцию: впишите её сюда и оберните её код в featureOn("имя").
 const FEATURES = {
   digest: { title: "Дайджест «Что пропустил»", desc: "Сводка с прошлого визита: новые сообщения, объявление, события на неделе.", def: "pro" },
   os: { title: "ВесперОС", desc: "Рабочий стол класса: окна, календарь, заметки, калькулятор, таймер и другие приложения в одном месте. Открыть можно из кнопки «🖥 ВесперОС».", def: "pro" },
-  vx: { title: "Vesper X", desc: "Мессенджер-небо класса. До 15 января открыт Pro и учителю; «Открыто всем» откроет его раньше срока.", def: "pro" }
+  vx: { title: "Vesper X", desc: "Мессенджер-небо класса. До 15 января открыт Pro и админу; «Открыто всем» откроет его раньше срока.", def: "pro" }
 };
 let flagsData = {};
 const lvPrev = +store.get("dp_lv") || 0;   // время прошлого визита
@@ -2270,7 +2272,7 @@ async function sendIdea() {
   const key = "dp_idea_" + new Date().toISOString().slice(0, 10), n = +store.get(key) || 0;
   if (n >= 3) { $("labm").textContent = "Сегодня уже 3 идеи, спасибо! Продолжим завтра."; return; }
   let ok = false; try { ok = await dbPatch({ ["ideas/" + mkKey()]: { n: me, t: t.slice(0, 200), ts: Date.now() } }); } catch (e) {}
-  if (ok) { store.set(key, String(n + 1)); $("labidea").value = ""; $("labm").textContent = "Спасибо! Идея отправлена учителю."; } else $("labm").textContent = "Не удалось отправить, попробуй позже.";
+  if (ok) { store.set(key, String(n + 1)); $("labidea").value = ""; $("labm").textContent = "Спасибо! Идея отправлена админу."; } else $("labm").textContent = "Не удалось отправить, попробуй позже.";
 }
 async function renderAdminLab() {
   const box = $("adtlab"); box.textContent = "";
@@ -2357,7 +2359,7 @@ async function banUser(id, nick) {
   if (!confirm("Забанить " + nick + "?")) return;
   banBusy = true;
   try {
-    const ts = Date.now(), k = "n_" + vipKey(nick), nameIsVip = !!vipCache[vipKey(nick)];
+    const ts = Date.now(), k = banKey(nick), nameIsVip = !!vipCache[vipKey(nick)];
     const patch = { ["bans/" + id]: { nick, ts }, ["users/" + id]: null };
     if (!nameIsVip) patch["bans/" + k] = { nick, ts };   // имя главного админа по имени не баним: только конкретный аккаунт
     let ok = false;
@@ -3407,7 +3409,7 @@ setTimeout(dayHook, 5000); setInterval(dayHook, 3600000);
 
 /* ===== 3.2: игры, анимации, порядок, умный Vesper AI ===== */
 var kg = null;
-const WORDS32 = ["школа", "учитель", "тетрадь", "каникулы", "математика", "география", "алгебра", "планета", "космос", "компьютер", "библиотека", "перемена", "портфель", "линейка", "история", "природа", "музыка", "дружба", "спорт", "приключение"];
+const WORDS32 = ["школа", "учебник", "тетрадь", "каникулы", "математика", "география", "алгебра", "планета", "космос", "компьютер", "библиотека", "перемена", "портфель", "линейка", "история", "природа", "музыка", "дружба", "спорт", "приключение"];
 const kgMask = () => kg.w.split("").map(ch => kg.got.includes(ch) ? ch : "_").join(" ");
 function winGame() {
   const w = (+store.get("dp_wins") || 0) + 1; store.set("dp_wins", String(w)); if (w >= 3) achGive("champ");
@@ -3986,6 +3988,24 @@ addEventListener("keydown", e => {
   if (vxBtn) vxBtn.addEventListener("click", openVX);
   if (vxClose) vxClose.addEventListener("click", closeVX);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && vxOv.classList.contains("on")) closeVX(); });
+})();
+</script>
+<style>
+#down35,#off35{position:fixed;z-index:30;border:1px solid var(--tx);background:var(--panel);color:var(--tx);padding:6px 14px;font:inherit;font-size:15px}
+#down35{right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));min-height:44px;cursor:pointer}
+#off35{left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));white-space:nowrap}
+</style>
+<button id="down35" type="button" class="hide">↓ Вниз</button>
+<div id="off35" role="status" class="hide">Нет интернета</div>
+<script>
+(function () {
+  const m = document.getElementById("msgs"), d = document.getElementById("down35"), o = document.getElementById("off35");
+  const upd = () => d.classList.toggle("hide", !m.offsetParent || m.scrollHeight - m.scrollTop - m.clientHeight < 300);
+  m.addEventListener("scroll", upd, { passive: true });
+  setInterval(upd, 1000);
+  d.onclick = () => { m.scrollTop = m.scrollHeight; upd(); };
+  const net = () => o.classList.toggle("hide", navigator.onLine);
+  addEventListener("online", net); addEventListener("offline", net); net();
 })();
 </script>
 </body></html>
